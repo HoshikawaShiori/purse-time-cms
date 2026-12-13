@@ -1,0 +1,144 @@
+{
+  "topStart": [
+    {
+      "label": "Collections",
+      "href": "/gallery"
+    },
+    {
+      "label": "Featured",
+      "href": "/#featured",
+      "spyTarget": "featured"
+    }
+  ],
+  "topEnd": [
+    {
+      "label": "The Maison",
+      "href": "/about"
+    },
+    {
+      "label": "Contact",
+      "href": "/#contact",
+      "spyTarget": "contact"
+    }
+  ],
+  "modalPrimary": [
+    {
+      "label": "Showroom",
+      "href": "/"
+    },
+    {
+      "label": "Collection Gallery",
+      "href": "/gallery"
+    },
+    {
+      "label": "Featured Pieces",
+      "href": "/#featured"
+    },
+    {
+      "label": "The Maison",
+      "href": "/about"
+    },
+    {
+      "label": "Private Inquiry",
+      "href": "#inquiry",
+      "action": "open_inquiry"
+    }
+  ],
+  "modalGroups": [
+    {
+      "heading": "Browse by Maison",
+      "links": [
+        {
+          "label": "Hermès",
+          "href": "/gallery?maison=hermes"
+        },
+        {
+          "label": "Chanel",
+          "href": "/gallery?maison=chanel"
+        },
+        {
+          "label": "Bottega Veneta",
+          "href": "/gallery?maison=bottega"
+        },
+        {
+          "label": "Loewe",
+          "href": "/gallery?maison=loewe"
+        }
+      ]
+    },
+    {
+      "heading": "Browse by Silhouette",
+      "links": [
+        {
+          "label": "Top Handle",
+          "href": "/gallery?silhouette=top-handle"
+        },
+        {
+          "label": "Flap Bags",
+          "href": "/gallery?silhouette=flap"
+        },
+        {
+          "label": "Camera & Crossbody",
+          "href": "/gallery?silhouette=crossbody"
+        }
+      ]
+    },
+    {
+      "heading": "Featured Dossiers",
+      "links": [
+        {
+          "label": "Hermès Kelly 25",
+          "href": "/product/hermes-kelly-25-red-calfskin"
+        },
+        {
+          "label": "Chanel Classic Camera Bag",
+          "href": "/product/chanel-classic-camera-bag-black"
+        },
+        {
+          "label": "Loewe Goya Flap",
+          "href": "/product/loewe-goya-flap-teal-calfskin"
+        }
+      ]
+    }
+  ],
+  "footerGroups": [
+    {
+      "heading": "Collections",
+      "links": [
+        {
+          "label": "Hermès",
+          "href": "/gallery?maison=hermes"
+        },
+        {
+          "label": "Chanel",
+          "href": "/gallery?maison=chanel"
+        },
+        {
+          "label": "Bottega Veneta",
+          "href": "/gallery?maison=bottega"
+        },
+        {
+          "label": "Loewe",
+          "href": "/gallery?maison=loewe"
+        }
+      ]
+    },
+    {
+      "heading": "Showroom",
+      "links": [
+        {
+          "label": "The Maison",
+          "href": "/about"
+        },
+        {
+          "label": "Full gallery",
+          "href": "/gallery"
+        },
+        {
+          "label": "Contact",
+          "href": "/#contact"
+        }
+      ]
+    }
+  ]
+}

@@ -1,0 +1,14 @@
+{
+  "brandName": "Purse TIME",
+  "tagline": "Multi-brand handbag showroom",
+  "footerTagline": "Handbag showroom and inquiries",
+  "copyright": "© 2026 Purse TIME",
+  "disclaimer": "Brand names belong to their respective houses.",
+  "modalFooterLeft": "Purse TIME — Multi-brand handbag showroom",
+  "modalFooterRight": "Direct email inquiries only · No online checkout",
+  "logos": {
+    "black": "/assets/logo/purse-time-logo-black-512.png",
+    "white": "/assets/logo/purse-time-logo-white-512.png",
+    "color": "/assets/logo/purse-time-logo-color-512.png"
+  }
+}

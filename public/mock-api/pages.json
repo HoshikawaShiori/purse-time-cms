@@ -1,0 +1,87 @@
+[
+  {
+    "id": "page-home",
+    "name": "Homepage Showroom",
+    "slug": "/",
+    "title": "Purse TIME — Handbag Showroom",
+    "description": "A showroom of rare handbags from Hermès, Chanel, Bottega Veneta and Loewe. Browse the pieces and inquire about the one you want.",
+    "pageVariant": "home",
+    "seoMetadata": {
+      "title": "Purse TIME — Handbag Showroom",
+      "description": "A showroom of rare handbags from Hermès, Chanel, Bottega Veneta and Loewe. Browse the pieces and inquire about the one you want.",
+      "canonicalPath": "/",
+      "ogTitle": "Purse TIME — Handbag Showroom",
+      "ogDescription": "A quiet multi-brand handbag showroom. Browse curated pieces and send direct inquiries.",
+      "ogImage": "https://images.unsplash.com/photo-1584917865442-de89df76afd3?auto=format&fit=crop&w=1200&q=85",
+      "ogType": "website",
+      "twitterCard": "summary_large_image"
+    },
+    "status": "published",
+    "publishedAt": "2026-12-13T12:00:00Z",
+    "createdAt": "2026-12-13T12:00:00Z",
+    "updatedAt": "2026-12-13T12:00:00Z"
+  },
+  {
+    "id": "page-gallery",
+    "name": "Collection Gallery",
+    "slug": "/gallery",
+    "title": "Collection Gallery — Purse TIME",
+    "description": "Explore the complete Purse TIME handbag gallery. Filter by maison, silhouette, and hardware, or sort by year and title.",
+    "pageVariant": "inner",
+    "seoMetadata": {
+      "title": "Collection Gallery — Purse TIME",
+      "description": "Explore the complete Purse TIME handbag gallery. Filter by maison, silhouette, and hardware, or sort by year and title.",
+      "canonicalPath": "/gallery",
+      "ogTitle": "Collection Gallery — Purse TIME",
+      "ogDescription": "Filter curated handbags by maison, silhouette, or hardware.",
+      "ogImage": "https://images.unsplash.com/photo-1548036328-c9fa89d128fa?auto=format&fit=crop&w=1200&q=85",
+      "ogType": "website",
+      "twitterCard": "summary_large_image"
+    },
+    "status": "published",
+    "publishedAt": "2026-12-13T12:00:00Z",
+    "createdAt": "2026-12-13T12:00:00Z",
+    "updatedAt": "2026-12-13T12:00:00Z"
+  },
+  {
+    "id": "page-product",
+    "name": "Product Dossier",
+    "slug": "/product",
+    "title": "Handbag Dossier — Purse TIME",
+    "description": "Product details, image gallery, and direct inquiry for a curated handbag at Purse TIME.",
+    "pageVariant": "inner",
+    "seoMetadata": {
+      "title": "Handbag Dossier — Purse TIME",
+      "description": "Product details, image gallery, and direct inquiry for a curated handbag at Purse TIME.",
+      "canonicalPath": "/product",
+      "ogType": "product",
+      "twitterCard": "summary_large_image"
+    },
+    "status": "published",
+    "publishedAt": "2026-12-13T12:00:00Z",
+    "createdAt": "2026-12-13T12:00:00Z",
+    "updatedAt": "2026-12-13T12:00:00Z"
+  },
+  {
+    "id": "page-about",
+    "name": "The Maison",
+    "slug": "/about",
+    "title": "The Maison — Purse TIME",
+    "description": "About Purse TIME: a quiet multi-brand handbag showroom presenting curated pieces plainly, with direct email inquiries.",
+    "pageVariant": "inner",
+    "seoMetadata": {
+      "title": "The Maison — Purse TIME",
+      "description": "About Purse TIME: a quiet multi-brand handbag showroom presenting curated pieces plainly, with direct email inquiries.",
+      "canonicalPath": "/about",
+      "ogTitle": "The Maison — Purse TIME",
+      "ogDescription": "A quiet multi-brand handbag showroom built for collectors who prefer clear photographs and plain-spoken details.",
+      "ogImage": "https://images.unsplash.com/photo-1591561954557-26941169b49e?auto=format&fit=crop&w=1200&q=85",
+      "ogType": "article",
+      "twitterCard": "summary_large_image"
+    },
+    "status": "published",
+    "publishedAt": "2026-12-13T12:00:00Z",
+    "createdAt": "2026-12-13T12:00:00Z",
+    "updatedAt": "2026-12-13T12:00:00Z"
+  }
+]

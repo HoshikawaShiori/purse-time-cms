@@ -1,0 +1,52 @@
+{
+  "page": {
+    "id": "page-gallery",
+    "name": "Collection Gallery",
+    "slug": "/gallery",
+    "title": "Collection Gallery — Purse TIME",
+    "description": "Explore the complete Purse TIME handbag gallery. Filter by maison, silhouette, and hardware, or sort by year and title.",
+    "pageVariant": "inner",
+    "seoMetadata": {
+      "title": "Collection Gallery — Purse TIME",
+      "description": "Explore the complete Purse TIME handbag gallery. Filter by maison, silhouette, and hardware, or sort by year and title.",
+      "canonicalPath": "/gallery",
+      "ogTitle": "Collection Gallery — Purse TIME",
+      "ogDescription": "Filter curated handbags by maison, silhouette, or hardware.",
+      "ogImage": "https://images.unsplash.com/photo-1548036328-c9fa89d128fa?auto=format&fit=crop&w=1200&q=85",
+      "ogType": "website",
+      "twitterCard": "summary_large_image"
+    },
+    "status": "published",
+    "publishedAt": "2026-12-13T12:00:00Z",
+    "createdAt": "2026-12-13T12:00:00Z",
+    "updatedAt": "2026-12-13T12:00:00Z"
+  },
+  "elements": [
+    {
+      "id": "inst-gallery-catalog",
+      "pageId": "page-gallery",
+      "elementTypeId": "el-type-catalog-gallery",
+      "componentKey": "catalog_gallery",
+      "position": 1,
+      "isEnabled": true,
+      "content": {
+        "title": "The Showroom Collection",
+        "lead": "Explore every piece currently in the showroom. Filter by maison, silhouette, or hardware, then open any piece for full details or an inquiry.",
+        "emptyTitle": "No pieces match these filters",
+        "emptyCopy": "Try broadening your maison, silhouette, or hardware selection to view available pieces.",
+        "emptyResetLabel": "Show all pieces"
+      },
+      "settings": {
+        "anchorId": "gallery",
+        "enableFilters": true,
+        "enableSort": true,
+        "dataSource": {
+          "entity": "products",
+          "sort": "curated"
+        }
+      },
+      "createdAt": "2026-12-13T12:00:00Z",
+      "updatedAt": "2026-12-13T12:00:00Z"
+    }
+  ]
+}

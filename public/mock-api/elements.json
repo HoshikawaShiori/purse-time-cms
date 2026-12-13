@@ -1,0 +1,728 @@
+[
+  {
+    "id": "el-type-hero",
+    "name": "Full-Bleed Hero",
+    "slug": "hero",
+    "componentKey": "hero",
+    "category": "hero",
+    "description": "Full-viewport campaign hero with masked focal photography and negative-space typography.",
+    "defaultConfig": {
+      "content": {
+        "title": "Sculpted in rarity",
+        "intro": "A curated handbag showroom.",
+        "image": "https://images.unsplash.com/photo-1584917865442-de89df76afd3?auto=format&fit=crop&w=2000&q=85",
+        "imageAlt": "Featured handbag photograph"
+      },
+      "settings": {
+        "anchorId": "top",
+        "objectPosition": "50% 42%"
+      }
+    },
+    "configurationSchema": {
+      "content": [
+        {
+          "key": "title",
+          "label": "Headline",
+          "type": "text",
+          "required": true
+        },
+        {
+          "key": "intro",
+          "label": "Introduction",
+          "type": "textarea",
+          "required": true
+        },
+        {
+          "key": "image",
+          "label": "Campaign image URL",
+          "type": "image",
+          "required": true
+        },
+        {
+          "key": "imageAlt",
+          "label": "Image alt text",
+          "type": "text",
+          "required": true
+        }
+      ],
+      "settings": [
+        {
+          "key": "anchorId",
+          "label": "Section anchor ID",
+          "type": "text"
+        },
+        {
+          "key": "objectPosition",
+          "label": "Image focal point",
+          "type": "text"
+        }
+      ]
+    },
+    "isActive": true,
+    "version": 1,
+    "createdAt": "2026-12-13T12:00:00Z",
+    "updatedAt": "2026-12-13T12:00:00Z"
+  },
+  {
+    "id": "el-type-centered-about",
+    "name": "Centered About Trio",
+    "slug": "centered-about",
+    "componentKey": "centered_about",
+    "category": "editorial",
+    "description": "Balanced 3-column composition with left heading, centered 4:5 portrait, and right narrative + CTA.",
+    "defaultConfig": {
+      "content": {
+        "title": "A showroom for handbags worth keeping",
+        "image": "https://images.unsplash.com/photo-1591561954557-26941169b49e?auto=format&fit=crop&w=1000&q=85",
+        "imageAlt": "Editorial handbag portrait",
+        "body": "Editorial introduction copy.",
+        "ctaLabel": "Read more",
+        "ctaHref": "/about"
+      },
+      "settings": {
+        "anchorId": "about"
+      }
+    },
+    "configurationSchema": {
+      "content": [
+        {
+          "key": "title",
+          "label": "Heading",
+          "type": "text",
+          "required": true
+        },
+        {
+          "key": "image",
+          "label": "Center portrait URL",
+          "type": "image",
+          "required": true
+        },
+        {
+          "key": "imageAlt",
+          "label": "Image alt text",
+          "type": "text",
+          "required": true
+        },
+        {
+          "key": "body",
+          "label": "Paragraph",
+          "type": "textarea",
+          "required": true
+        },
+        {
+          "key": "ctaLabel",
+          "label": "CTA label",
+          "type": "text"
+        },
+        {
+          "key": "ctaHref",
+          "label": "CTA link",
+          "type": "url"
+        }
+      ],
+      "settings": [
+        {
+          "key": "anchorId",
+          "label": "Section anchor ID",
+          "type": "text"
+        }
+      ]
+    },
+    "isActive": true,
+    "version": 1,
+    "createdAt": "2026-12-13T12:00:00Z",
+    "updatedAt": "2026-12-13T12:00:00Z"
+  },
+  {
+    "id": "el-type-collection-nav",
+    "name": "Gallery Collection Navigation",
+    "slug": "collection-nav",
+    "componentKey": "collection_nav",
+    "category": "navigation",
+    "description": "Sticky intro block paired with a 12-column asymmetric gallery of maison exploration tiles.",
+    "defaultConfig": {
+      "content": {
+        "title": "Browse by maison",
+        "lead": "Choose a house.",
+        "maisons": []
+      },
+      "settings": {
+        "anchorId": "collections",
+        "interactionMode": "filter"
+      }
+    },
+    "configurationSchema": {
+      "content": [
+        {
+          "key": "title",
+          "label": "Section heading",
+          "type": "text",
+          "required": true
+        },
+        {
+          "key": "lead",
+          "label": "Lead copy",
+          "type": "textarea"
+        },
+        {
+          "key": "ctaLabel",
+          "label": "CTA label",
+          "type": "text"
+        },
+        {
+          "key": "ctaHref",
+          "label": "CTA link",
+          "type": "url"
+        },
+        {
+          "key": "maisons",
+          "label": "Maison items",
+          "type": "list",
+          "required": true
+        }
+      ],
+      "settings": [
+        {
+          "key": "anchorId",
+          "label": "Section anchor ID",
+          "type": "text"
+        },
+        {
+          "key": "interactionMode",
+          "label": "Tile click behavior",
+          "type": "select",
+          "options": [
+            {
+              "label": "Filter on-page carousel",
+              "value": "filter"
+            },
+            {
+              "label": "Navigate to gallery page",
+              "value": "link"
+            }
+          ]
+        }
+      ]
+    },
+    "isActive": true,
+    "version": 1,
+    "createdAt": "2026-12-13T12:00:00Z",
+    "updatedAt": "2026-12-13T12:00:00Z"
+  },
+  {
+    "id": "el-type-featured-carousel",
+    "name": "Featured Pieces Carousel",
+    "slug": "featured-carousel",
+    "componentKey": "featured_carousel",
+    "category": "catalog",
+    "description": "Horizontal snap-scrolling editorial handbag showcase with range counter and inquiry trigger.",
+    "defaultConfig": {
+      "content": {
+        "title": "Featured pieces",
+        "lead": "Handbags currently featured in the showroom.",
+        "resetLabel": "Show all maisons"
+      },
+      "settings": {
+        "anchorId": "featured",
+        "featuredOnly": true,
+        "enableMaisonFilter": true
+      }
+    },
+    "configurationSchema": {
+      "content": [
+        {
+          "key": "title",
+          "label": "Heading",
+          "type": "text",
+          "required": true
+        },
+        {
+          "key": "lead",
+          "label": "Default status copy",
+          "type": "text"
+        },
+        {
+          "key": "resetLabel",
+          "label": "Filter reset label",
+          "type": "text"
+        }
+      ],
+      "settings": [
+        {
+          "key": "anchorId",
+          "label": "Section anchor ID",
+          "type": "text"
+        },
+        {
+          "key": "featuredOnly",
+          "label": "Featured pieces only",
+          "type": "boolean"
+        },
+        {
+          "key": "enableMaisonFilter",
+          "label": "Sync with Collection Nav filter",
+          "type": "boolean"
+        }
+      ]
+    },
+    "isActive": true,
+    "version": 1,
+    "createdAt": "2026-12-13T12:00:00Z",
+    "updatedAt": "2026-12-13T12:00:00Z"
+  },
+  {
+    "id": "el-type-editorial-split",
+    "name": "Full-Width Editorial Split",
+    "slug": "editorial-split",
+    "componentKey": "editorial_split",
+    "category": "editorial",
+    "description": "Two-column full-width band pairing left-aligned copy with a large edge-to-edge photograph.",
+    "defaultConfig": {
+      "content": {
+        "title": "Condition is the first thing we look at",
+        "paragraphs": [
+          "Editorial story paragraph."
+        ],
+        "image": "https://images.unsplash.com/photo-1594223274512-ad4803739b7c?auto=format&fit=crop&w=1800&q=85",
+        "imageAlt": "Editorial photograph"
+      },
+      "settings": {
+        "anchorId": "condition",
+        "imagePosition": "right"
+      }
+    },
+    "configurationSchema": {
+      "content": [
+        {
+          "key": "title",
+          "label": "Heading",
+          "type": "text",
+          "required": true
+        },
+        {
+          "key": "paragraphs",
+          "label": "Body paragraphs",
+          "type": "list",
+          "required": true
+        },
+        {
+          "key": "image",
+          "label": "Feature image URL",
+          "type": "image",
+          "required": true
+        },
+        {
+          "key": "imageAlt",
+          "label": "Image alt text",
+          "type": "text",
+          "required": true
+        },
+        {
+          "key": "ctaLabel",
+          "label": "Optional link label",
+          "type": "text"
+        },
+        {
+          "key": "ctaHref",
+          "label": "Optional link URL",
+          "type": "url"
+        }
+      ],
+      "settings": [
+        {
+          "key": "anchorId",
+          "label": "Section anchor ID",
+          "type": "text"
+        },
+        {
+          "key": "imagePosition",
+          "label": "Image placement",
+          "type": "select",
+          "options": [
+            {
+              "label": "Right",
+              "value": "right"
+            },
+            {
+              "label": "Left",
+              "value": "left"
+            }
+          ]
+        }
+      ]
+    },
+    "isActive": true,
+    "version": 1,
+    "createdAt": "2026-12-13T12:00:00Z",
+    "updatedAt": "2026-12-13T12:00:00Z"
+  },
+  {
+    "id": "el-type-contact-band",
+    "name": "Contact Invitation Band",
+    "slug": "contact-band",
+    "componentKey": "contact_band",
+    "category": "conversion",
+    "description": "Deep navy full-width contact invitation with single primary inquiry CTA.",
+    "defaultConfig": {
+      "content": {
+        "title": "Ask about a piece",
+        "body": "Tell us which handbag interests you, and we will reply by email.",
+        "ctaLabel": "Send an inquiry"
+      },
+      "settings": {
+        "anchorId": "contact",
+        "ctaAction": "open_inquiry"
+      }
+    },
+    "configurationSchema": {
+      "content": [
+        {
+          "key": "title",
+          "label": "Heading",
+          "type": "text",
+          "required": true
+        },
+        {
+          "key": "body",
+          "label": "Invitation copy",
+          "type": "textarea",
+          "required": true
+        },
+        {
+          "key": "ctaLabel",
+          "label": "Button label",
+          "type": "text",
+          "required": true
+        },
+        {
+          "key": "ctaHref",
+          "label": "Link URL (if action is link)",
+          "type": "url"
+        }
+      ],
+      "settings": [
+        {
+          "key": "anchorId",
+          "label": "Section anchor ID",
+          "type": "text"
+        },
+        {
+          "key": "ctaAction",
+          "label": "Button action",
+          "type": "select",
+          "options": [
+            {
+              "label": "Open inquiry modal",
+              "value": "open_inquiry"
+            },
+            {
+              "label": "Navigate to URL",
+              "value": "link"
+            }
+          ]
+        }
+      ]
+    },
+    "isActive": true,
+    "version": 1,
+    "createdAt": "2026-12-13T12:00:00Z",
+    "updatedAt": "2026-12-13T12:00:00Z"
+  },
+  {
+    "id": "el-type-about-hero",
+    "name": "Editorial Page Hero",
+    "slug": "about-hero",
+    "componentKey": "about_hero",
+    "category": "hero",
+    "description": "Two-column opening editorial statement paired with a sharp 4:5 portrait.",
+    "defaultConfig": {
+      "content": {
+        "title": "About Purse TIME",
+        "lead": "Lead statement.",
+        "subcopy": "Supporting paragraph.",
+        "image": "https://images.unsplash.com/photo-1591561954557-26941169b49e?auto=format&fit=crop&w=1200&q=85",
+        "imageAlt": "Showroom handbag"
+      },
+      "settings": {}
+    },
+    "configurationSchema": {
+      "content": [
+        {
+          "key": "title",
+          "label": "Page H1",
+          "type": "text",
+          "required": true
+        },
+        {
+          "key": "lead",
+          "label": "Lead paragraph",
+          "type": "textarea",
+          "required": true
+        },
+        {
+          "key": "subcopy",
+          "label": "Secondary paragraph",
+          "type": "textarea"
+        },
+        {
+          "key": "image",
+          "label": "Portrait image URL",
+          "type": "image",
+          "required": true
+        },
+        {
+          "key": "imageAlt",
+          "label": "Image alt text",
+          "type": "text",
+          "required": true
+        }
+      ],
+      "settings": [
+        {
+          "key": "anchorId",
+          "label": "Section anchor ID",
+          "type": "text"
+        }
+      ]
+    },
+    "isActive": true,
+    "version": 1,
+    "createdAt": "2026-12-13T12:00:00Z",
+    "updatedAt": "2026-12-13T12:00:00Z"
+  },
+  {
+    "id": "el-type-principles-grid",
+    "name": "Editorial Principles Grid",
+    "slug": "principles-grid",
+    "componentKey": "principles_grid",
+    "category": "editorial",
+    "description": "Hairline-ruled multi-column typographic principles section.",
+    "defaultConfig": {
+      "content": {
+        "title": "How we present each piece",
+        "items": []
+      },
+      "settings": {
+        "columns": 3
+      }
+    },
+    "configurationSchema": {
+      "content": [
+        {
+          "key": "title",
+          "label": "Heading",
+          "type": "text",
+          "required": true
+        },
+        {
+          "key": "items",
+          "label": "Principle entries",
+          "type": "list",
+          "required": true
+        }
+      ],
+      "settings": [
+        {
+          "key": "anchorId",
+          "label": "Section anchor ID",
+          "type": "text"
+        },
+        {
+          "key": "columns",
+          "label": "Desktop columns",
+          "type": "select",
+          "options": [
+            {
+              "label": "2 columns",
+              "value": "2"
+            },
+            {
+              "label": "3 columns",
+              "value": "3"
+            }
+          ]
+        }
+      ]
+    },
+    "isActive": true,
+    "version": 1,
+    "createdAt": "2026-12-13T12:00:00Z",
+    "updatedAt": "2026-12-13T12:00:00Z"
+  },
+  {
+    "id": "el-type-houses-index",
+    "name": "Houses Directory Index",
+    "slug": "houses-index",
+    "componentKey": "houses_index",
+    "category": "navigation",
+    "description": "Hairline-divided directory of represented houses linking to filtered gallery views.",
+    "defaultConfig": {
+      "content": {
+        "title": "Houses in the showroom",
+        "houses": []
+      },
+      "settings": {}
+    },
+    "configurationSchema": {
+      "content": [
+        {
+          "key": "title",
+          "label": "Heading",
+          "type": "text",
+          "required": true
+        },
+        {
+          "key": "ctaLabel",
+          "label": "Header CTA label",
+          "type": "text"
+        },
+        {
+          "key": "ctaHref",
+          "label": "Header CTA URL",
+          "type": "url"
+        },
+        {
+          "key": "houses",
+          "label": "House rows",
+          "type": "list",
+          "required": true
+        }
+      ],
+      "settings": [
+        {
+          "key": "anchorId",
+          "label": "Section anchor ID",
+          "type": "text"
+        }
+      ]
+    },
+    "isActive": true,
+    "version": 1,
+    "createdAt": "2026-12-13T12:00:00Z",
+    "updatedAt": "2026-12-13T12:00:00Z"
+  },
+  {
+    "id": "el-type-catalog-gallery",
+    "name": "Filterable Catalog Gallery",
+    "slug": "catalog_gallery",
+    "componentKey": "catalog_gallery",
+    "category": "catalog",
+    "description": "Full showroom grid with maison chips, silhouette/hardware filters, sorting, and URL query sync.",
+    "defaultConfig": {
+      "content": {
+        "title": "The Showroom Collection",
+        "lead": "Explore every piece currently in the showroom.",
+        "emptyTitle": "No pieces match these filters",
+        "emptyCopy": "Try broadening your selection to view available pieces.",
+        "emptyResetLabel": "Show all pieces"
+      },
+      "settings": {
+        "enableFilters": true,
+        "enableSort": true
+      }
+    },
+    "configurationSchema": {
+      "content": [
+        {
+          "key": "title",
+          "label": "Page H1",
+          "type": "text",
+          "required": true
+        },
+        {
+          "key": "lead",
+          "label": "Intro copy",
+          "type": "textarea"
+        },
+        {
+          "key": "emptyTitle",
+          "label": "Empty state title",
+          "type": "text"
+        },
+        {
+          "key": "emptyCopy",
+          "label": "Empty state copy",
+          "type": "textarea"
+        }
+      ],
+      "settings": [
+        {
+          "key": "enableFilters",
+          "label": "Show filter controls",
+          "type": "boolean"
+        },
+        {
+          "key": "enableSort",
+          "label": "Show sort dropdown",
+          "type": "boolean"
+        }
+      ]
+    },
+    "isActive": true,
+    "version": 1,
+    "createdAt": "2026-12-13T12:00:00Z",
+    "updatedAt": "2026-12-13T12:00:00Z"
+  },
+  {
+    "id": "el-type-product-detail",
+    "name": "Product Detail Dossier",
+    "slug": "product-detail",
+    "componentKey": "product_detail",
+    "category": "catalog",
+    "description": "Single-piece handbag dossier with 4-photo interactive gallery, specs, inquiry CTA, and related pieces.",
+    "defaultConfig": {
+      "content": {
+        "backLabel": "Back to collection gallery",
+        "backHref": "/gallery",
+        "inquireLabel": "Inquire about this piece",
+        "inquireNote": "Nothing is sold online. Your inquiry goes directly to our showroom with this piece attached.",
+        "relatedTitle": "More from the showroom",
+        "relatedCtaLabel": "View full collection",
+        "relatedCtaHref": "/gallery"
+      },
+      "settings": {
+        "relatedCount": 3
+      }
+    },
+    "configurationSchema": {
+      "content": [
+        {
+          "key": "backLabel",
+          "label": "Back link label",
+          "type": "text"
+        },
+        {
+          "key": "backHref",
+          "label": "Back link URL",
+          "type": "url"
+        },
+        {
+          "key": "inquireLabel",
+          "label": "Inquiry button label",
+          "type": "text"
+        },
+        {
+          "key": "inquireNote",
+          "label": "Note beneath CTA",
+          "type": "textarea"
+        },
+        {
+          "key": "relatedTitle",
+          "label": "Related section heading",
+          "type": "text"
+        }
+      ],
+      "settings": [
+        {
+          "key": "relatedCount",
+          "label": "Related pieces count",
+          "type": "number"
+        }
+      ]
+    },
+    "isActive": true,
+    "version": 1,
+    "createdAt": "2026-12-13T12:00:00Z",
+    "updatedAt": "2026-12-13T12:00:00Z"
+  }
+]

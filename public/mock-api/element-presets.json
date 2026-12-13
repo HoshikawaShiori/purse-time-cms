@@ -1,0 +1,42 @@
+[
+  {
+    "id": "preset-editorial-condition",
+    "elementTypeId": "el-type-editorial-split",
+    "componentKey": "editorial_split",
+    "name": "Editorial — Right-Hand Feature Photo",
+    "description": "Left-aligned editorial story paired with a full-height photograph on the right.",
+    "content": {
+      "title": "Condition is the first thing we look at",
+      "paragraphs": [
+        "Every piece is examined for leather, stitching and hardware before it appears here."
+      ],
+      "image": "https://images.unsplash.com/photo-1594223274512-ad4803739b7c?auto=format&fit=crop&w=1800&q=85",
+      "imageAlt": "Curated handbag photograph",
+      "ctaLabel": "Browse the collection",
+      "ctaHref": "/gallery"
+    },
+    "settings": {
+      "imagePosition": "right"
+    },
+    "createdAt": "2026-12-13T12:00:00Z",
+    "updatedAt": "2026-12-13T12:00:00Z"
+  },
+  {
+    "id": "preset-contact-inquiry",
+    "elementTypeId": "el-type-contact-band",
+    "componentKey": "contact_band",
+    "name": "Deep Navy Inquiry Invitation",
+    "description": "Brand navy contact band triggering the showroom email inquiry dialog.",
+    "content": {
+      "title": "Ask about a piece",
+      "body": "Tell us which handbag interests you, or what you are looking for, and we will reply by email.",
+      "ctaLabel": "Send an inquiry"
+    },
+    "settings": {
+      "anchorId": "contact",
+      "ctaAction": "open_inquiry"
+    },
+    "createdAt": "2026-12-13T12:00:00Z",
+    "updatedAt": "2026-12-13T12:00:00Z"
+  }
+]

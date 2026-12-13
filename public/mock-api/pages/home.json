@@ -1,0 +1,190 @@
+{
+  "page": {
+    "id": "page-home",
+    "name": "Homepage Showroom",
+    "slug": "/",
+    "title": "Purse TIME — Handbag Showroom",
+    "description": "A showroom of rare handbags from Hermès, Chanel, Bottega Veneta and Loewe. Browse the pieces and inquire about the one you want.",
+    "pageVariant": "home",
+    "seoMetadata": {
+      "title": "Purse TIME — Handbag Showroom",
+      "description": "A showroom of rare handbags from Hermès, Chanel, Bottega Veneta and Loewe. Browse the pieces and inquire about the one you want.",
+      "canonicalPath": "/",
+      "ogTitle": "Purse TIME — Handbag Showroom",
+      "ogDescription": "A quiet multi-brand handbag showroom. Browse curated pieces and send direct inquiries.",
+      "ogImage": "https://images.unsplash.com/photo-1584917865442-de89df76afd3?auto=format&fit=crop&w=1200&q=85",
+      "ogType": "website",
+      "twitterCard": "summary_large_image"
+    },
+    "status": "published",
+    "publishedAt": "2026-12-13T12:00:00Z",
+    "createdAt": "2026-12-13T12:00:00Z",
+    "updatedAt": "2026-12-13T12:00:00Z"
+  },
+  "elements": [
+    {
+      "id": "inst-home-hero",
+      "pageId": "page-home",
+      "elementTypeId": "el-type-hero",
+      "componentKey": "hero",
+      "position": 1,
+      "isEnabled": true,
+      "content": {
+        "title": "Sculpted in rarity",
+        "intro": "A showroom of rare handbags from Hermès, Chanel, Bottega Veneta and Loewe. Browse the pieces, then ask us about the one you want.",
+        "image": "https://images.unsplash.com/photo-1584917865442-de89df76afd3?auto=format&fit=crop&w=2000&q=85",
+        "imageAlt": "Red top-handle handbag in polished calfskin with a palladium clasp"
+      },
+      "settings": {
+        "anchorId": "top",
+        "objectPosition": "50% 42%"
+      },
+      "createdAt": "2026-12-13T12:00:00Z",
+      "updatedAt": "2026-12-13T12:00:00Z"
+    },
+    {
+      "id": "inst-home-about",
+      "pageId": "page-home",
+      "elementTypeId": "el-type-centered-about",
+      "componentKey": "centered_about",
+      "position": 2,
+      "isEnabled": true,
+      "content": {
+        "title": "A showroom for handbags worth keeping",
+        "image": "https://images.unsplash.com/photo-1591561954557-26941169b49e?auto=format&fit=crop&w=1000&q=85",
+        "imageAlt": "Close view of stitching and hardware on a leather handbag",
+        "body": "We choose each piece for its condition, its history and the craft behind it, then show it here with the details a collector needs. Nothing is sold online. Every conversation starts with an inquiry.",
+        "ctaLabel": "Read about the showroom",
+        "ctaHref": "/about"
+      },
+      "settings": {
+        "anchorId": "about"
+      },
+      "createdAt": "2026-12-13T12:00:00Z",
+      "updatedAt": "2026-12-13T12:00:00Z"
+    },
+    {
+      "id": "inst-home-collections",
+      "pageId": "page-home",
+      "elementTypeId": "el-type-collection-nav",
+      "componentKey": "collection_nav",
+      "position": 3,
+      "isEnabled": true,
+      "content": {
+        "title": "Browse by maison",
+        "lead": "Choose a house to see its pieces in the selection below, or open the full gallery to filter and sort.",
+        "ctaLabel": "Open full gallery",
+        "ctaHref": "/gallery",
+        "maisons": [
+          {
+            "maisonKey": "hermes",
+            "name": "Hermès",
+            "description": "Calfskin and exotic leathers, top-handle and flap forms",
+            "countLabel": "3 pieces",
+            "image": "https://images.unsplash.com/photo-1575032617751-6ddec2089882?auto=format&fit=crop&w=1100&q=85",
+            "href": "/gallery?maison=hermes"
+          },
+          {
+            "maisonKey": "chanel",
+            "name": "Chanel",
+            "description": "Quilted leather with gilt hardware",
+            "countLabel": "2 pieces",
+            "image": "https://images.unsplash.com/photo-1548036328-c9fa89d128fa?auto=format&fit=crop&w=900&q=85",
+            "href": "/gallery?maison=chanel"
+          },
+          {
+            "maisonKey": "bottega",
+            "name": "Bottega Veneta",
+            "description": "Hand-woven leather in bright, saturated colour",
+            "countLabel": "1 piece",
+            "image": "https://images.unsplash.com/photo-1590874103328-eac38a683ce7?auto=format&fit=crop&w=1300&q=85",
+            "href": "/gallery?maison=bottega"
+          },
+          {
+            "maisonKey": "loewe",
+            "name": "Loewe",
+            "description": "Graphic colour and compact flap shapes",
+            "countLabel": "2 pieces",
+            "image": "https://images.unsplash.com/photo-1566150905458-1bf1fc113f0d?auto=format&fit=crop&w=800&q=85",
+            "href": "/gallery?maison=loewe"
+          }
+        ]
+      },
+      "settings": {
+        "anchorId": "collections",
+        "interactionMode": "filter"
+      },
+      "createdAt": "2026-12-13T12:00:00Z",
+      "updatedAt": "2026-12-13T12:00:00Z"
+    },
+    {
+      "id": "inst-home-featured",
+      "pageId": "page-home",
+      "elementTypeId": "el-type-featured-carousel",
+      "componentKey": "featured_carousel",
+      "position": 4,
+      "isEnabled": true,
+      "content": {
+        "title": "Featured pieces",
+        "lead": "Six handbags currently featured in the showroom.",
+        "resetLabel": "Show all maisons"
+      },
+      "settings": {
+        "anchorId": "featured",
+        "featuredOnly": true,
+        "enableMaisonFilter": true,
+        "dataSource": {
+          "entity": "products",
+          "featuredOnly": true,
+          "sort": "curated",
+          "limit": 6
+        }
+      },
+      "createdAt": "2026-12-13T12:00:00Z",
+      "updatedAt": "2026-12-13T12:00:00Z"
+    },
+    {
+      "id": "inst-home-editorial",
+      "pageId": "page-home",
+      "elementTypeId": "el-type-editorial-split",
+      "componentKey": "editorial_split",
+      "position": 5,
+      "isEnabled": true,
+      "content": {
+        "title": "Condition is the first thing we look at",
+        "paragraphs": [
+          "Every piece is examined for leather, stitching and hardware before it appears here. We describe what we find plainly, wear included, so a conversation starts from the facts."
+        ],
+        "image": "https://images.unsplash.com/photo-1594223274512-ad4803739b7c?auto=format&fit=crop&w=1800&q=85",
+        "imageAlt": "Teal leather flap bag photographed in soft daylight",
+        "ctaLabel": "View all eight pieces",
+        "ctaHref": "/gallery"
+      },
+      "settings": {
+        "anchorId": "condition",
+        "imagePosition": "right"
+      },
+      "createdAt": "2026-12-13T12:00:00Z",
+      "updatedAt": "2026-12-13T12:00:00Z"
+    },
+    {
+      "id": "inst-home-contact",
+      "pageId": "page-home",
+      "elementTypeId": "el-type-contact-band",
+      "componentKey": "contact_band",
+      "position": 6,
+      "isEnabled": true,
+      "content": {
+        "title": "Ask about a piece",
+        "body": "Tell us which handbag interests you, or what you are looking for, and we will reply by email.",
+        "ctaLabel": "Send an inquiry"
+      },
+      "settings": {
+        "anchorId": "contact",
+        "ctaAction": "open_inquiry"
+      },
+      "createdAt": "2026-12-13T12:00:00Z",
+      "updatedAt": "2026-12-13T12:00:00Z"
+    }
+  ]
+}

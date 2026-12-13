@@ -1,0 +1,49 @@
+{
+  "page": {
+    "id": "page-product",
+    "name": "Product Dossier",
+    "slug": "/product",
+    "title": "Handbag Dossier — Purse TIME",
+    "description": "Product details, image gallery, and direct inquiry for a curated handbag at Purse TIME.",
+    "pageVariant": "inner",
+    "seoMetadata": {
+      "title": "Handbag Dossier — Purse TIME",
+      "description": "Product details, image gallery, and direct inquiry for a curated handbag at Purse TIME.",
+      "canonicalPath": "/product",
+      "ogType": "product",
+      "twitterCard": "summary_large_image"
+    },
+    "status": "published",
+    "publishedAt": "2026-12-13T12:00:00Z",
+    "createdAt": "2026-12-13T12:00:00Z",
+    "updatedAt": "2026-12-13T12:00:00Z"
+  },
+  "elements": [
+    {
+      "id": "inst-product-detail",
+      "pageId": "page-product",
+      "elementTypeId": "el-type-product-detail",
+      "componentKey": "product_detail",
+      "position": 1,
+      "isEnabled": true,
+      "content": {
+        "backLabel": "Back to collection gallery",
+        "backHref": "/gallery",
+        "inquireLabel": "Inquire about this piece",
+        "inquireNote": "Nothing is sold online. Your inquiry goes directly to our showroom with this piece attached.",
+        "relatedTitle": "More from the showroom",
+        "relatedCtaLabel": "View full collection",
+        "relatedCtaHref": "/gallery"
+      },
+      "settings": {
+        "relatedCount": 3,
+        "dataSource": {
+          "entity": "products",
+          "relatedLimit": 3
+        }
+      },
+      "createdAt": "2026-12-13T12:00:00Z",
+      "updatedAt": "2026-12-13T12:00:00Z"
+    }
+  ]
+}

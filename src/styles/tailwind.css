@@ -1,0 +1,228 @@
+@import "tailwindcss";
+
+/* Purse TIME — Tailwind v4 Design Tokens
+   Palette: #D44A6C (Rose), #122A55 (Navy), #1D1C1C (Charcoal), #B47C2E (Gold)
+   Typography: Dancing Script + Libre Baskerville
+   Sharp corners everywhere except the floating navbar (.nav -> rounded-[20px]) */
+
+@theme {
+  --font-script: "Dancing Script", cursive;
+  --font-serif: "Libre Baskerville", Georgia, serif;
+
+  /* Core Brand Palette */
+  --color-rose: #D44A6C;
+  --color-rose-deep: #B53555;
+  --color-navy: #122A55;
+  --color-charcoal: #1D1C1C;
+  --color-gold: #B47C2E;
+  --color-gold-deep: #8A5B1C;
+  --color-gold-soft: #E5B974;
+  --color-rose-soft: #F2A0B5;
+  --color-error: #B5263B;
+
+  /* Semantic Light/Dark Tokens (bound to CSS custom properties below) */
+  --color-bg: var(--bg);
+  --color-surface: var(--surface);
+  --color-raised: var(--raised);
+  --color-subtle: var(--subtle);
+  --color-ink: var(--ink);
+  --color-ink-2: var(--ink-2);
+  --color-ink-3: var(--ink-3);
+  --color-heading: var(--heading);
+  --color-accent-ink: var(--accent-ink);
+  --color-gold-ink: var(--gold-ink);
+  --color-hairline: var(--hairline);
+  --color-control: var(--control-line);
+
+  --color-hero: var(--hero-bg);
+  --color-hero-ink: var(--hero-ink);
+  --color-hero-ink-2: var(--hero-ink-2);
+
+  --color-night: #122A55;
+  --color-night-ink: #FAF8F5;
+  --color-night-ink-2: #D4DCE8;
+  --color-night-line: rgba(180, 124, 46, 0.32);
+
+  --color-btn: var(--btn-bg);
+  --color-btn-hover: var(--btn-bg-hover);
+  --color-btn-ink: var(--btn-ink);
+
+  --ease-showroom: cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+:root {
+  color-scheme: light dark;
+
+  /* Light Mode Semantic Values */
+  --bg: #FAF8F5;
+  --surface: #FFFFFF;
+  --raised: #EFEBE3;
+  --subtle: #F3EFE8;
+  --ink: #1D1C1C;
+  --ink-2: #4A4745;
+  --ink-3: #635E5A;
+  --heading: #122A55;
+  --accent-ink: #A83252;
+  --gold-ink: #8A5B1C;
+  --hairline: rgba(18, 42, 85, 0.14);
+  --control-line: rgba(18, 42, 85, 0.36);
+
+  --hero-bg: #F4F0E8;
+  --hero-ink: #1D1C1C;
+  --hero-ink-2: #4A4745;
+  --hero-scrim-top: rgba(244, 240, 232, 0.78);
+
+  --btn-bg: #122A55;
+  --btn-bg-hover: #B53555;
+  --btn-ink: #FAF8F5;
+
+  --nav-h: 76px;
+}
+
+@media (prefers-color-scheme: dark) {
+  :root {
+    --bg: #1D1C1C;
+    --surface: #262424;
+    --raised: #302E2E;
+    --subtle: #161A26;
+    --ink: #F5F2EC;
+    --ink-2: #CBC6BD;
+    --ink-3: #A9A399;
+    --heading: #FAF8F5;
+    --accent-ink: #EC7A96;
+    --gold-ink: #D9A75C;
+    --hairline: rgba(180, 124, 46, 0.24);
+    --control-line: rgba(245, 242, 236, 0.36);
+
+    --hero-bg: #1D1C1C;
+    --hero-ink: #FAF8F5;
+    --hero-ink-2: #D6D1C8;
+    --hero-scrim-top: rgba(29, 28, 28, 0.68);
+
+    --btn-bg: #B53555;
+    --btn-bg-hover: #8A5B1C;
+    --btn-ink: #FFFFFF;
+  }
+}
+
+@media (max-width: 820px) {
+  :root {
+    --nav-h: 64px;
+  }
+}
+
+@layer base {
+  html {
+    scroll-behavior: smooth;
+    -webkit-font-smoothing: antialiased;
+    scrollbar-color: #B47C2E var(--bg);
+  }
+
+  html.is-locked {
+    overflow: hidden;
+  }
+
+  body {
+    font-family: var(--font-serif);
+    font-size: 0.9375rem;
+    line-height: 1.7;
+    color: var(--ink);
+    background-color: var(--bg);
+    caret-color: #D44A6C;
+    font-variant-numeric: tabular-nums;
+  }
+
+  ::selection {
+    background: rgba(212, 74, 108, 0.22);
+    color: var(--ink);
+  }
+
+  :focus-visible {
+    outline: 2px solid #D44A6C;
+    outline-offset: 3px;
+  }
+
+  section[id] {
+    scroll-margin-top: calc(var(--nav-h) + 24px);
+  }
+
+  dialog::backdrop {
+    background: rgba(18, 42, 85, 0.62);
+  }
+}
+
+/* Minimal custom utilities that Tailwind cannot express natively */
+@keyframes rise {
+  from {
+    opacity: 0;
+    transform: translateY(12px);
+  }
+}
+
+@keyframes dialog-in {
+  from {
+    opacity: 0;
+    transform: translateY(12px);
+  }
+}
+
+@keyframes nav-modal-in {
+  from {
+    opacity: 0;
+    transform: translateY(-10px);
+  }
+}
+
+.no-scrollbar {
+  scrollbar-width: none;
+}
+.no-scrollbar::-webkit-scrollbar {
+  display: none;
+}
+
+.hero-mask-desktop {
+  -webkit-mask-image: linear-gradient(90deg, transparent 0%, #000 34%);
+  mask-image: linear-gradient(90deg, transparent 0%, #000 34%);
+}
+
+@media (max-width: 820px) {
+  .hero-mask-desktop {
+    -webkit-mask-image: linear-gradient(180deg, #000 62%, transparent 100%);
+    mask-image: linear-gradient(180deg, #000 62%, transparent 100%);
+  }
+}
+
+.select-chevron {
+  background-image: linear-gradient(45deg, transparent 50%, var(--ink-2) 50%),
+    linear-gradient(135deg, var(--ink-2) 50%, transparent 50%);
+  background-position: calc(100% - 16px) 50%, calc(100% - 11px) 50%;
+  background-size: 5px 5px, 5px 5px;
+  background-repeat: no-repeat;
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .animate-rise {
+    animation: rise 900ms var(--ease-showroom) both;
+  }
+  .animate-rise-delay {
+    animation: rise 900ms var(--ease-showroom) 120ms both;
+  }
+  dialog.dialog-anim[open] {
+    animation: dialog-in 320ms var(--ease-showroom);
+  }
+  dialog.nav-modal-anim[open] {
+    animation: nav-modal-in 320ms var(--ease-showroom);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+  *,
+  *::before,
+  *::after {
+    transition-duration: 1ms !important;
+    animation-duration: 1ms !important;
+  }
+}

@@ -1,0 +1,113 @@
+import React from 'react';
+import { useNavigate } from 'react-router-dom';
+import { useShowroom } from '../../../context/ShowroomContext';
+import type { CollectionNavContent, CollectionNavSettings } from '../../../types/cms';
+import { sanitizeUrl } from '../../../utils/url';
+import { ArrowRightIcon } from '../../common/Icons';
+import { SmartLink } from '../../common/SmartLink';
+import type { SectionComponentProps } from '../HeroSection/HeroSection';
+
+const SLOT_LAYOUT = [
+  'col-span-2 md:col-span-7',
+  'col-span-1 md:col-span-5 md:mt-32',
+  'col-span-1 md:col-span-8',
+  'col-span-2 md:col-span-4 md:self-end',
+];
+
+const SLOT_ASPECT = [
+  'aspect-[4/3] md:aspect-[4/5]',
+  'aspect-[3/4] md:aspect-square',
+  'aspect-[3/4] md:aspect-[3/2]',
+  'aspect-[4/3] md:aspect-[3/4]',
+];
+
+export const CollectionNavSection: React.FC<
+  SectionComponentProps<CollectionNavContent, CollectionNavSettings>
+> = ({ instanceId, content, settings }) => {
+  const { homeMaisonFilter, setHomeMaisonFilter } = useShowroom();
+  const navigate = useNavigate();
+  const headingId = `${instanceId}-title`;
+  const mode = settings?.interactionMode ?? 'filter';
+
+  const handleTileClick = (maisonKey: 'hermes' | 'chanel' | 'bottega' | 'loewe', href?: string) => {
+    if (mode === 'link') {
+      navigate(href || `/gallery?maison=${maisonKey}`);
+      return;
+    }
+    setHomeMaisonFilter(maisonKey);
+    const featuredEl = document.getElementById('featured');
+    if (featuredEl) {
+      const reduced = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+      featuredEl.scrollIntoView({ behavior: reduced ? 'auto' : 'smooth', block: 'start' });
+    }
+  };
+
+  return (
+    <section
+      id={settings?.anchorId || 'collections'}
+      aria-labelledby={headingId}
+      className="border-y border-hairline bg-subtle py-20 md:py-24 lg:py-32"
+    >
+      <div className="mx-auto grid w-full max-w-[1304px] grid-cols-1 items-start gap-12 px-5 md:px-8 lg:grid-cols-[minmax(260px,320px)_1fr] lg:gap-16">
+        <div className="lg:sticky lg:top-[calc(var(--nav-h)+48px)]">
+          <h2
+            id={headingId}
+            className="font-script text-[clamp(2.5rem,1.7rem+2.2vw,3.5rem)] leading-[1.12] font-semibold text-heading text-balance"
+          >
+            {content.title}
+          </h2>
+          {content.lead && <p className="mt-4 max-w-[42ch] text-base text-ink-2">{content.lead}</p>}
+          {content.ctaLabel && content.ctaHref && (
+            <SmartLink
+              href={content.ctaHref}
+              className="group mt-6 inline-flex min-h-11 items-center gap-2.5 font-bold text-heading underline decoration-gold decoration-[1.5px] underline-offset-[6px] transition-colors duration-150 ease-showroom hover:text-accent-ink hover:decoration-current"
+            >
+              {content.ctaLabel}
+              <ArrowRightIcon className="transition-transform duration-150 ease-showroom group-hover:translate-x-1" />
+            </SmartLink>
+          )}
+        </div>
+
+        <ul className="grid grid-cols-2 gap-x-4 gap-y-10 md:grid-cols-12 md:gap-x-8 md:gap-y-16" role="list">
+          {(content.maisons ?? []).map((item, idx) => {
+            const slotIdx = idx % 4;
+            const isPressed = mode === 'filter' && homeMaisonFilter === item.maisonKey;
+            return (
+              <li key={item.maisonKey} className={SLOT_LAYOUT[slotIdx]}>
+                <button
+                  type="button"
+                  aria-pressed={isPressed}
+                  aria-controls={mode === 'filter' ? 'carouselTrack' : undefined}
+                  onClick={() => handleTileClick(item.maisonKey, item.href)}
+                  className="group grid w-full cursor-pointer gap-1.5 text-left"
+                >
+                  <span
+                    className={`mb-4 block overflow-hidden bg-raised ${SLOT_ASPECT[slotIdx]} ${
+                      isPressed ? 'outline-2 outline-offset-4 outline-rose' : ''
+                    }`}
+                  >
+                    <img
+                      src={sanitizeUrl(item.image, '')}
+                      alt=""
+                      width={1100}
+                      height={1375}
+                      loading="lazy"
+                      className="h-full w-full object-cover transition-transform duration-700 ease-showroom group-hover:scale-[1.03]"
+                    />
+                  </span>
+                  <span className="font-serif text-lg leading-[1.3] font-bold text-heading transition-colors duration-150 ease-showroom group-hover:text-accent-ink md:text-xl">
+                    {item.name}
+                  </span>
+                  <span className="max-w-[36ch] text-sm text-ink-2 md:text-[0.9375rem]">
+                    {item.description}
+                  </span>
+                  <span className="mt-1.5 text-sm font-bold text-gold-ink">{item.countLabel}</span>
+                </button>
+              </li>
+            );
+          })}
+        </ul>
+      </div>
+    </section>
+  );
+};
