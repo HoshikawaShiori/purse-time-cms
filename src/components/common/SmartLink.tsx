@@ -1,5 +1,6 @@
 import React from 'react';
 import { Link, type LinkProps } from 'react-router-dom';
+import { pageService } from '../../services/pages/pageService';
 import { isExternalUrl, sanitizeUrl } from '../../utils/url';
 
 interface SmartLinkProps extends Omit<LinkProps, 'to'> {
@@ -7,9 +8,16 @@ interface SmartLinkProps extends Omit<LinkProps, 'to'> {
 }
 
 /**
- * Renders an internal React Router <Link> or a sanitized external <a>.
+ * Renders an internal React Router <Link> (with hover/focus route prefetching)
+ * or a sanitized external <a>.
  */
-export const SmartLink: React.FC<SmartLinkProps> = ({ href, children, ...rest }) => {
+export const SmartLink: React.FC<SmartLinkProps> = ({
+  href,
+  children,
+  onMouseEnter,
+  onFocus,
+  ...rest
+}) => {
   const safeHref = sanitizeUrl(href, '/');
 
   if (isExternalUrl(safeHref) || safeHref.startsWith('#')) {
@@ -26,7 +34,18 @@ export const SmartLink: React.FC<SmartLinkProps> = ({ href, children, ...rest })
   }
 
   return (
-    <Link to={safeHref} {...rest}>
+    <Link
+      to={safeHref}
+      onMouseEnter={(e) => {
+        pageService.prefetchRoute(safeHref);
+        onMouseEnter?.(e);
+      }}
+      onFocus={(e) => {
+        pageService.prefetchRoute(safeHref);
+        onFocus?.(e);
+      }}
+      {...rest}
+    >
       {children}
     </Link>
   );

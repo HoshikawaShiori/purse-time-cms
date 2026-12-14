@@ -43,15 +43,15 @@ export const NavModal: React.FC = () => {
       }}
       className="nav-modal-anim fixed inset-0 m-0 h-dvh max-h-none w-screen max-w-none overflow-y-auto border-0 bg-night p-0 text-night-ink"
     >
-      <div className="mx-auto flex min-h-full w-full max-w-[1304px] flex-col px-5 md:px-8">
-        <div className="flex items-center justify-between border-b border-night-line py-5">
+      <div className="mx-auto flex min-h-full w-full max-w-[1304px] flex-col px-6 md:px-8">
+        <div className="sticky top-0 z-10 flex items-center justify-between border-b border-night-line bg-night py-4 md:py-5">
           <SmartLink
             href="/"
             aria-label={`${brandName} home`}
             onClick={closeNavModal}
-            className="inline-flex items-center gap-3.5"
+            className="inline-flex items-center gap-4"
           >
-            <img src={whiteLogo} alt={brandName} width={512} height={512} className="h-14 w-14 object-contain" />
+            <img src={whiteLogo} alt={brandName} width={512} height={512} className="h-12 w-12 object-contain md:h-14 md:w-14" />
           </SmartLink>
           <button
             ref={closeBtnRef}
@@ -59,22 +59,22 @@ export const NavModal: React.FC = () => {
             id="navModalClose"
             aria-label="Close navigation menu"
             onClick={handleClose}
-            className="inline-flex h-11 min-w-11 cursor-pointer items-center justify-center gap-2 border border-night-line px-3 text-[0.8125rem] font-bold text-night-ink transition-colors duration-150 ease-showroom hover:border-rose hover:bg-rose hover:text-white"
+            className="inline-flex h-11 min-w-11 cursor-pointer items-center justify-center gap-2 border border-night-line px-4 text-sm font-medium text-night-ink transition-colors duration-150 ease-showroom hover:border-rose hover:bg-rose hover:text-white"
           >
             <span>Close</span>
             <CloseIcon />
           </button>
         </div>
 
-        <div className="grid flex-1 grid-cols-1 items-start gap-10 py-8 md:grid-cols-[minmax(0,7fr)_minmax(0,5fr)] md:items-center md:gap-16 md:py-14">
-          <nav className="grid gap-2" aria-label="Primary pages">
+        <div className="grid flex-1 grid-cols-1 items-start gap-8 py-6 md:grid-cols-[minmax(0,7fr)_minmax(0,5fr)] md:items-center md:gap-12 md:py-8 lg:gap-16 lg:py-12">
+          <nav className="grid gap-1" aria-label="Primary pages">
             {(navigation?.modalPrimary ?? []).map((item) =>
               item.action === 'open_inquiry' ? (
                 <button
                   key={item.label}
                   type="button"
                   onClick={() => openInquiry(null)}
-                  className="inline-flex cursor-pointer items-baseline gap-4 py-2 text-left font-script text-[clamp(2.5rem,1.8rem+2.4vw,4rem)] font-semibold leading-[1.1] text-night-ink transition-all duration-150 ease-showroom hover:translate-x-1.5 hover:text-rose-soft"
+                  className="inline-flex cursor-pointer items-baseline gap-4 py-1.5 text-left font-script text-[clamp(2.25rem,1.6rem+2.2vw,3.75rem)] leading-[1.08] font-normal text-night-ink transition-[color,transform] duration-150 ease-showroom hover:translate-x-1 hover:text-rose-soft"
                 >
                   {item.label}
                 </button>
@@ -84,7 +84,7 @@ export const NavModal: React.FC = () => {
                   href={item.href}
                   aria-current={location.pathname === item.href ? 'page' : undefined}
                   onClick={closeNavModal}
-                  className="inline-flex items-baseline gap-4 py-2 font-script text-[clamp(2.5rem,1.8rem+2.4vw,4rem)] font-semibold leading-[1.1] text-night-ink transition-all duration-150 ease-showroom hover:translate-x-1.5 hover:text-rose-soft aria-[current=page]:text-rose-soft"
+                  className="inline-flex items-baseline gap-4 py-1.5 font-script text-[clamp(2.25rem,1.6rem+2.2vw,3.75rem)] leading-[1.08] font-normal text-night-ink transition-[color,transform] duration-150 ease-showroom hover:translate-x-1 hover:text-rose-soft aria-[current=page]:text-rose-soft"
                 >
                   {item.label}
                 </SmartLink>
@@ -92,17 +92,19 @@ export const NavModal: React.FC = () => {
             )}
           </nav>
 
-          <div className="grid gap-7 border-t border-night-line pt-8 md:gap-9 md:border-t-0 md:border-l md:pt-0 md:pl-12">
+          <div className="grid gap-5 border-t border-night-line pt-6 md:gap-5 md:border-t-0 md:border-l md:pt-0 md:pl-10 lg:gap-6 lg:pl-12">
             {(navigation?.modalGroups ?? []).map((group) => (
               <div key={group.heading}>
-                <h2 className="mb-3 font-serif text-sm font-bold text-gold-soft">{group.heading}</h2>
+                <h2 className="mb-2 font-serif text-sm font-medium text-gold-soft">
+                  {group.heading}
+                </h2>
                 <ul className="grid gap-0.5" role="list">
                   {group.links.map((link) => (
                     <li key={link.label}>
                       <SmartLink
                         href={link.href}
                         onClick={closeNavModal}
-                        className="inline-flex min-h-10 items-center text-[0.9375rem] text-night-ink-2 transition-all duration-150 ease-showroom hover:translate-x-1 hover:text-white"
+                        className="inline-flex min-h-10 items-center text-[0.9375rem] font-normal text-night-ink-2 transition-colors duration-150 ease-showroom hover:text-white md:min-h-8"
                       >
                         {link.label}
                       </SmartLink>
@@ -114,7 +116,7 @@ export const NavModal: React.FC = () => {
           </div>
         </div>
 
-        <div className="flex flex-wrap items-center justify-between gap-4 border-t border-night-line pt-5 pb-7 text-[0.8125rem] text-night-ink-2">
+        <div className="flex flex-wrap items-center justify-between gap-4 border-t border-night-line py-4 text-xs text-night-ink-2">
           <p>{siteSettings?.modalFooterLeft ?? 'Purse TIME — Multi-brand handbag showroom'}</p>
           <p>{siteSettings?.modalFooterRight ?? 'Direct email inquiries only · No online checkout'}</p>
         </div>

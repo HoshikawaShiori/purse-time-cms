@@ -13,8 +13,35 @@ import type { InquiryPayload, InquiryResult, NavigationConfig, SiteSettings } fr
 import { applyProductQuery, normalizeSlug } from '../utils/catalogQuery';
 import type { DataProvider, MediaAsset } from './types';
 
+const isBrowser = typeof window !== 'undefined';
+const pageCache = new Map<string, ResolvedPage | null>();
+const pageInFlight = new Map<string, Promise<ResolvedPage | null>>();
+let productsRawCache: ProductRecord[] | null = null;
+let productsRawInFlight: Promise<ProductRecord[]> | null = null;
+
+export function peekCachedPageBySlug(slug: string): ResolvedPage | null | undefined {
+  if (!isBrowser) return undefined;
+  return pageCache.get(normalizeSlug(slug));
+}
+
 function endpoint(path: string): string {
   return env.apiStaticJson ? `${path}.json` : path;
+}
+
+async function fetchAllProductsStatic(): Promise<ProductRecord[]> {
+  if (isBrowser && productsRawCache) return productsRawCache;
+  if (isBrowser && productsRawInFlight) return productsRawInFlight;
+  const req = httpClient
+    .get<ProductRecord[]>('/products.json')
+    .then(({ data }) => {
+      if (isBrowser) productsRawCache = data;
+      return data;
+    })
+    .finally(() => {
+      productsRawInFlight = null;
+    });
+  if (isBrowser) productsRawInFlight = req;
+  return req;
 }
 
 /**
@@ -33,21 +60,35 @@ export const apiProvider: DataProvider = {
 
   async getPublishedPageBySlug(slug: string) {
     const normalized = normalizeSlug(slug);
-    const slugSegment = normalized === '/' ? 'home' : encodeURIComponent(normalized.replace(/^\//, ''));
-    try {
-      const { data } = await httpClient.get<ResolvedPage>(endpoint(`/pages/${slugSegment}`), {
-        params: env.apiStaticJson ? undefined : { status: 'published' },
-      });
-      if (!data || data.page?.status !== 'published') {
-        return null;
-      }
-      return data;
-    } catch (err) {
-      if (err instanceof ApiRequestError && err.status === 404) {
-        return null;
-      }
-      throw err;
+    if (isBrowser && pageCache.has(normalized)) {
+      return pageCache.get(normalized) ?? null;
     }
+    if (isBrowser && pageInFlight.has(normalized)) {
+      return pageInFlight.get(normalized)!;
+    }
+
+    const slugSegment = normalized === '/' ? 'home' : encodeURIComponent(normalized.replace(/^\//, ''));
+    const req = (async (): Promise<ResolvedPage | null> => {
+      try {
+        const { data } = await httpClient.get<ResolvedPage>(endpoint(`/pages/${slugSegment}`), {
+          params: env.apiStaticJson ? undefined : { status: 'published' },
+        });
+        const result = !data || data.page?.status !== 'published' ? null : data;
+        if (isBrowser) pageCache.set(normalized, result);
+        return result;
+      } catch (err) {
+        if (err instanceof ApiRequestError && err.status === 404) {
+          if (isBrowser) pageCache.set(normalized, null);
+          return null;
+        }
+        throw err;
+      } finally {
+        pageInFlight.delete(normalized);
+      }
+    })();
+
+    if (isBrowser) pageInFlight.set(normalized, req);
+    return req;
   },
 
   async getPageRevisions(pageId: string) {
@@ -109,7 +150,7 @@ export const apiProvider: DataProvider = {
 
   async listProducts(filters?: CatalogFilterParams) {
     if (env.apiStaticJson) {
-      const { data } = await httpClient.get<ProductRecord[]>('/products.json');
+      const data = await fetchAllProductsStatic();
       return applyProductQuery(data, filters);
     }
     const { data } = await httpClient.get<ProductRecord[]>('/products', { params: filters });
@@ -118,7 +159,7 @@ export const apiProvider: DataProvider = {
 
   async getProductById(id: string) {
     if (env.apiStaticJson) {
-      const { data } = await httpClient.get<ProductRecord[]>('/products.json');
+      const data = await fetchAllProductsStatic();
       const normalized = id.trim().toLowerCase();
       return data.find((p) => p.id.toLowerCase() === normalized) ?? null;
     }
@@ -134,7 +175,7 @@ export const apiProvider: DataProvider = {
   async getProductBySlug(slug: string) {
     const normalized = slug.trim().toLowerCase().replace(/^\/+|\/+$/g, '');
     if (env.apiStaticJson) {
-      const { data } = await httpClient.get<ProductRecord[]>('/products.json');
+      const data = await fetchAllProductsStatic();
       return (
         data.find((p) => p.slug.toLowerCase() === normalized) ??
         data.find((p) => p.id.toLowerCase() === normalized) ??

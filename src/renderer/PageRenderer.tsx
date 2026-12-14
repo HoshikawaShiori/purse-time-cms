@@ -1,7 +1,57 @@
-import React from 'react';
+import React, { useEffect, useRef, useState } from 'react';
 import { UnknownElementFallback } from '../components/common/StateFeedback';
 import { resolveSectionComponent } from '../registry/sectionRegistry';
 import type { PageElementInstance } from '../types/cms';
+
+/**
+ * Lazy scroll-reveal wrapper for below-the-fold CMS sections.
+ * Renders fully visible during SSR and under reduced-motion; smoothly reveals on scroll in browser.
+ */
+const SectionReveal: React.FC<{ immediate: boolean; children: React.ReactNode }> = ({
+  immediate,
+  children,
+}) => {
+  const ref = useRef<HTMLDivElement | null>(null);
+  const [hidden, setHidden] = useState(false);
+
+  useEffect(() => {
+    if (immediate) return;
+    if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+    const el = ref.current;
+    if (!el || typeof IntersectionObserver === 'undefined') return;
+
+    const rect = el.getBoundingClientRect();
+    if (rect.top <= window.innerHeight * 0.96) return;
+
+    setHidden(true);
+    const observer = new IntersectionObserver(
+      ([entry]) => {
+        if (entry?.isIntersecting) {
+          setHidden(false);
+          observer.disconnect();
+        }
+      },
+      { rootMargin: '0px 0px -6% 0px', threshold: 0.04 }
+    );
+    observer.observe(el);
+    return () => observer.disconnect();
+  }, [immediate]);
+
+  if (immediate) {
+    return <>{children}</>;
+  }
+
+  return (
+    <div
+      ref={ref}
+      className={`transition-[opacity,transform] duration-400 ease-showroom ${
+        hidden ? 'translate-y-3 opacity-0' : 'translate-y-0 opacity-100'
+      }`}
+    >
+      {children}
+    </div>
+  );
+};
 
 interface SectionBoundaryProps {
   instanceId: string;
@@ -68,7 +118,7 @@ export const PageRenderer: React.FC<PageRendererProps> = ({ elements }) => {
 
   return (
     <>
-      {ordered.map((instance) => {
+      {ordered.map((instance, idx) => {
         const Component = resolveSectionComponent(instance.componentKey);
         if (!Component) {
           return (
@@ -91,11 +141,13 @@ export const PageRenderer: React.FC<PageRendererProps> = ({ elements }) => {
             instanceId={instance.id}
             componentKey={instance.componentKey}
           >
-            <Component
-              instanceId={instance.id}
-              content={safeContent}
-              settings={safeSettings}
-            />
+            <SectionReveal immediate={idx === 0}>
+              <Component
+                instanceId={instance.id}
+                content={safeContent}
+                settings={safeSettings}
+              />
+            </SectionReveal>
           </SectionErrorBoundary>
         );
       })}

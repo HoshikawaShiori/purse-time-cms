@@ -4,6 +4,7 @@ import { useShowroom } from '../../../context/ShowroomContext';
 import type { CollectionNavContent, CollectionNavSettings } from '../../../types/cms';
 import { sanitizeUrl } from '../../../utils/url';
 import { ArrowRightIcon } from '../../common/Icons';
+import { BrandHeadingText } from '../../common/BrandHeadingText';
 import { SmartLink } from '../../common/SmartLink';
 import type { SectionComponentProps } from '../HeroSection/HeroSection';
 
@@ -48,19 +49,19 @@ export const CollectionNavSection: React.FC<
       aria-labelledby={headingId}
       className="border-y border-hairline bg-subtle py-20 md:py-24 lg:py-32"
     >
-      <div className="mx-auto grid w-full max-w-[1304px] grid-cols-1 items-start gap-12 px-5 md:px-8 lg:grid-cols-[minmax(260px,320px)_1fr] lg:gap-16">
+      <div className="mx-auto grid w-full max-w-[1304px] grid-cols-1 items-start gap-12 px-6 md:px-8 lg:grid-cols-[minmax(260px,320px)_1fr] lg:gap-16">
         <div className="lg:sticky lg:top-[calc(var(--nav-h)+48px)]">
           <h2
             id={headingId}
-            className="font-script text-[clamp(2.5rem,1.7rem+2.2vw,3.5rem)] leading-[1.12] font-semibold text-heading text-balance"
+            className="font-script text-[clamp(2.75rem,2rem+2.4vw,4rem)] leading-[1.08] font-normal text-heading text-balance"
           >
-            {content.title}
+            <BrandHeadingText text={content.title} />
           </h2>
           {content.lead && <p className="mt-4 max-w-[42ch] text-base text-ink-2">{content.lead}</p>}
           {content.ctaLabel && content.ctaHref && (
             <SmartLink
               href={content.ctaHref}
-              className="group mt-6 inline-flex min-h-11 items-center gap-2.5 font-bold text-heading underline decoration-gold decoration-[1.5px] underline-offset-[6px] transition-colors duration-150 ease-showroom hover:text-accent-ink hover:decoration-current"
+              className="group mt-6 inline-flex min-h-11 items-center gap-2 font-medium text-heading underline decoration-gold decoration-[1px] underline-offset-[6px] transition-colors duration-150 ease-showroom hover:text-accent-ink hover:decoration-current"
             >
               {content.ctaLabel}
               <ArrowRightIcon className="transition-transform duration-150 ease-showroom group-hover:translate-x-1" />
@@ -79,11 +80,13 @@ export const CollectionNavSection: React.FC<
                   aria-pressed={isPressed}
                   aria-controls={mode === 'filter' ? 'carouselTrack' : undefined}
                   onClick={() => handleTileClick(item.maisonKey, item.href)}
-                  className="group grid w-full cursor-pointer gap-1.5 text-left"
+                  className="group grid w-full cursor-pointer gap-1 text-left"
                 >
                   <span
-                    className={`mb-4 block overflow-hidden bg-raised ${SLOT_ASPECT[slotIdx]} ${
-                      isPressed ? 'outline-2 outline-offset-4 outline-rose' : ''
+                    className={`mb-4 block overflow-hidden border bg-raised transition-colors duration-150 ease-showroom ${SLOT_ASPECT[slotIdx]} ${
+                      isPressed
+                        ? 'border-rose outline-1 outline-offset-4 outline-rose'
+                        : 'border-hairline group-hover:border-gold'
                     }`}
                   >
                     <img
@@ -92,16 +95,16 @@ export const CollectionNavSection: React.FC<
                       width={1100}
                       height={1375}
                       loading="lazy"
-                      className="h-full w-full object-cover transition-transform duration-700 ease-showroom group-hover:scale-[1.03]"
+                      className="h-full w-full object-cover"
                     />
                   </span>
-                  <span className="font-serif text-lg leading-[1.3] font-bold text-heading transition-colors duration-150 ease-showroom group-hover:text-accent-ink md:text-xl">
+                  <span className="font-serif text-lg leading-[1.3] font-medium text-heading transition-colors duration-150 ease-showroom group-hover:text-accent-ink md:text-xl">
                     {item.name}
                   </span>
                   <span className="max-w-[36ch] text-sm text-ink-2 md:text-[0.9375rem]">
                     {item.description}
                   </span>
-                  <span className="mt-1.5 text-sm font-bold text-gold-ink">{item.countLabel}</span>
+                  <span className="mt-1 text-sm font-medium text-gold-ink">{item.countLabel}</span>
                 </button>
               </li>
             );

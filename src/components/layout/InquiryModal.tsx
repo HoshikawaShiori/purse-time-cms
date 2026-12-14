@@ -1,13 +1,18 @@
 import React, { useEffect, useRef, useState } from 'react';
 import { useShowroom } from '../../context/ShowroomContext';
 import { catalogService } from '../../services/catalog/catalogService';
+import { BrandHeadingText } from '../common/BrandHeadingText';
 import { CloseIcon } from '../common/Icons';
 
 const BLANK_IMG = "data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='1' height='1'/%3E";
 const EMAIL_RE = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
 
+/**
+ * Branded full-screen Contact & Piece Inquiry modal.
+ * Opens directly from global Contact links (Header, Footer, NavModal) or from any handbag card/dossier.
+ */
 export const InquiryModal: React.FC = () => {
-  const { inquiryOpen, inquiryPiece, closeInquiry } = useShowroom();
+  const { inquiryOpen, inquiryPiece, closeInquiry, siteSettings } = useShowroom();
   const dialogRef = useRef<HTMLDialogElement | null>(null);
   const nameRef = useRef<HTMLInputElement | null>(null);
   const emailRef = useRef<HTMLInputElement | null>(null);
@@ -44,18 +49,6 @@ export const InquiryModal: React.FC = () => {
       dialog.close();
     }
   }, [inquiryOpen, inquiryPiece]);
-
-  const handleBackdropClick = (e: React.MouseEvent<HTMLDialogElement>) => {
-    const dialog = dialogRef.current;
-    if (!dialog || e.target !== dialog) return;
-    const rect = dialog.getBoundingClientRect();
-    const inside =
-      e.clientX >= rect.left &&
-      e.clientX <= rect.right &&
-      e.clientY >= rect.top &&
-      e.clientY <= rect.bottom;
-    if (!inside) closeInquiry();
-  };
 
   const handleSubmit = async (e: React.FormEvent) => {
     e.preventDefault();
@@ -98,183 +91,221 @@ export const InquiryModal: React.FC = () => {
     }
   };
 
-  const isGeneral = !inquiryPiece;
+  const whiteLogo = siteSettings?.logos.white ?? '/assets/logo/purse-time-logo-white-512.png';
+  const brandName = siteSettings?.brandName ?? 'Purse TIME';
   const inputClass =
-    'min-h-12 w-full border border-control bg-surface px-3.5 py-3 text-ink transition-[border-color,box-shadow] duration-150 ease-showroom hover:border-gold focus-visible:border-rose focus-visible:shadow-[0_0_0_3px_rgba(212,74,108,0.22)] focus-visible:outline-none aria-[invalid=true]:border-error';
+    'min-h-12 w-full border border-control bg-surface px-4 py-3 text-ink transition-colors duration-150 ease-showroom hover:border-gold focus-visible:border-rose focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-rose aria-[invalid=true]:border-error';
 
   return (
     <dialog
       ref={dialogRef}
       id="inquiry"
       aria-labelledby="inquiryTitle"
-      onClick={handleBackdropClick}
       onCancel={(e) => {
         e.preventDefault();
         closeInquiry();
       }}
-      className={`dialog-anim m-auto max-h-[calc(100dvh-32px)] overflow-hidden border border-gold bg-surface p-0 text-ink shadow-[0_32px_64px_-24px_rgba(18,42,85,0.45)] ${
-        isGeneral ? 'w-[min(560px,calc(100vw-32px))]' : 'w-[min(880px,calc(100vw-32px))]'
-      }`}
+      className="nav-modal-anim fixed inset-0 m-0 h-dvh max-h-none w-screen max-w-none overflow-y-auto border-0 bg-bg p-0 text-ink"
     >
-      <div
-        className={`grid max-h-[calc(100dvh-34px)] overflow-y-auto md:overflow-hidden ${
-          isGeneral ? 'grid-cols-1' : 'grid-cols-1 md:grid-cols-[300px_1fr]'
-        }`}
-      >
-        {!isGeneral && (
-          <aside
-            id="inquiryPiece"
-            className="grid grid-cols-[64px_1fr] items-center gap-3 border-b border-hairline bg-subtle py-4 pr-16 pl-5 md:grid-cols-1 md:content-start md:gap-4 md:border-r md:border-b-0 md:p-6"
-          >
-            <img
-              id="inquiryImage"
-              src={inquiryPiece?.image ?? BLANK_IMG}
-              alt={inquiryPiece?.fullName ?? ''}
-              width={600}
-              height={750}
-              className="aspect-square w-16 bg-raised object-cover md:aspect-[4/5] md:w-full"
-            />
-            <div>
-              <p id="inquiryPieceName" className="font-serif text-lg leading-snug font-bold text-heading">
-                {inquiryPiece.fullName}
-              </p>
-              <p id="inquiryPieceMeta" className="hidden text-sm text-ink-2 md:block">
-                {inquiryPiece.origin} · {inquiryPiece.spec}
-              </p>
+      <div className="flex min-h-full flex-col">
+        {/* Branded sticky header bar */}
+        <div className="sticky top-0 z-20 border-b border-night-line bg-night text-night-ink">
+          <div className="mx-auto flex w-full max-w-[1304px] items-center justify-between px-6 py-4 md:px-8">
+            <div className="inline-flex items-center gap-3">
+              <img
+                src={whiteLogo}
+                alt={brandName}
+                width={512}
+                height={512}
+                className="h-11 w-11 object-contain md:h-12 md:w-12"
+              />
+              <span className="hidden text-sm font-normal text-night-ink-2 sm:inline">
+                {inquiryPiece ? 'Piece inquiry' : 'Showroom contact'}
+              </span>
+            </div>
+            <button
+              type="button"
+              id="inquiryClose"
+              aria-label="Close contact modal"
+              onClick={closeInquiry}
+              className="inline-flex h-11 min-w-11 cursor-pointer items-center justify-center gap-2 border border-night-line px-4 text-sm font-medium text-night-ink transition-colors duration-150 ease-showroom hover:border-rose hover:bg-rose hover:text-white"
+            >
+              <span>Close</span>
+              <CloseIcon />
+            </button>
+          </div>
+        </div>
+
+        {/* Full-screen two-column editorial split */}
+        <div className="grid flex-1 grid-cols-1 lg:grid-cols-[minmax(0,5fr)_minmax(0,7fr)]">
+          {/* Left branded midnight-navy column */}
+          <aside className="flex flex-col justify-between border-b border-night-line bg-night px-6 py-10 text-night-ink md:px-10 md:py-12 lg:border-r lg:border-b-0 lg:px-12 lg:py-16">
+            {inquiryPiece ? (
+              <div id="inquiryPiece" className="mx-auto w-full max-w-[380px] lg:mx-0">
+                <p className="mb-4 text-xs font-medium text-gold-soft">Selected piece</p>
+                <div className="grid grid-cols-[96px_1fr] items-center gap-4 lg:grid-cols-1 lg:gap-5">
+                  <div className="aspect-[4/5] overflow-hidden border border-night-line bg-charcoal">
+                    <img
+                      id="inquiryImage"
+                      src={inquiryPiece.image ?? BLANK_IMG}
+                      alt={inquiryPiece.fullName}
+                      width={600}
+                      height={750}
+                      className="h-full w-full object-cover"
+                    />
+                  </div>
+                  <div>
+                    <p id="inquiryPieceName" className="font-serif text-xl leading-snug font-medium text-night-ink">
+                      {inquiryPiece.fullName}
+                    </p>
+                    <p id="inquiryPieceMeta" className="mt-1.5 text-sm text-night-ink-2">
+                      {inquiryPiece.origin} · {inquiryPiece.spec}
+                    </p>
+                  </div>
+                </div>
+              </div>
+            ) : (
+              <div className="mx-auto flex w-full max-w-[440px] flex-1 flex-col justify-center lg:mx-0">
+                <p className="mb-3 text-xs font-medium text-gold-soft">Direct showroom correspondence</p>
+                <h2 className="pl-1 font-script text-[clamp(3rem,2.2rem+2.6vw,4.75rem)] leading-[1.06] font-normal text-night-ink text-balance md:pl-0">
+                  <BrandHeadingText text="Purse TIME" />
+                </h2>
+                <p className="mt-5 max-w-[38ch] text-base leading-[1.7] text-night-ink-2">
+                  Tell us which handbag caught your eye, or describe the house, silhouette, or leather
+                  you are looking for. Every inquiry is answered directly by email.
+                </p>
+              </div>
+            )}
+
+            <div className="mt-8 border-t border-night-line pt-5 text-xs text-night-ink-2 lg:mt-12">
+              <p>{siteSettings?.modalFooterRight ?? 'Direct email inquiries only · No online checkout'}</p>
             </div>
           </aside>
-        )}
 
-        <div className="relative p-5 md:overflow-y-auto md:p-10">
-          <button
-            type="button"
-            id="inquiryClose"
-            aria-label="Close"
-            onClick={closeInquiry}
-            className="absolute top-2.5 right-2.5 inline-grid h-11 w-11 cursor-pointer place-items-center border border-transparent text-ink transition-colors duration-150 ease-showroom hover:border-gold hover:bg-raised md:top-4 md:right-4"
-          >
-            <CloseIcon />
-          </button>
-
-          {!doneMessage ? (
-            <div id="inquiryFormView">
-              <h2
-                id="inquiryTitle"
-                className="pr-12 font-script text-4xl leading-[1.15] font-semibold text-heading text-balance"
-              >
-                {inquiryPiece ? `Inquire about the ${inquiryPiece.fullName}` : 'Send an inquiry'}
-              </h2>
-              <p id="inquiryLead" className="mt-2 text-[0.9375rem] text-ink-2">
-                {inquiryPiece
-                  ? 'This piece is attached to your message. We reply by email.'
-                  : 'Tell us what you are looking for. We reply by email.'}
-              </p>
-
-              <form id="inquiryForm" noValidate onSubmit={handleSubmit} className="mt-6 grid gap-4 md:mt-7 md:gap-5">
-                <div className="grid gap-1.5">
-                  <label htmlFor="fieldName" className="text-sm font-bold text-heading">
-                    Name
-                  </label>
-                  <input
-                    ref={nameRef}
-                    id="fieldName"
-                    name="name"
-                    type="text"
-                    autoComplete="name"
-                    required
-                    value={name}
-                    aria-invalid={nameError || undefined}
-                    aria-describedby="errorName"
-                    onChange={(e) => {
-                      setName(e.target.value);
-                      if (nameError && e.target.value.trim() !== '') setNameError(false);
-                    }}
-                    className={inputClass}
-                  />
-                  <p id="errorName" hidden={!nameError} className="text-sm text-error">
-                    Enter your name so we know who to reply to.
+          {/* Right inquiry form column */}
+          <div className="flex items-center justify-center bg-bg px-6 py-10 md:px-10 md:py-14 lg:px-16">
+            <div className="w-full max-w-[520px]">
+              {!doneMessage ? (
+                <div id="inquiryFormView">
+                  <h2
+                    id="inquiryTitle"
+                    className="pl-1 font-script text-[clamp(2.75rem,2rem+2vw,4rem)] leading-[1.08] font-normal text-heading text-balance md:pl-0"
+                  >
+                    {inquiryPiece ? `Inquire about the ${inquiryPiece.fullName}` : 'Send an inquiry'}
+                  </h2>
+                  <p id="inquiryLead" className="mt-3 text-base text-ink-2">
+                    {inquiryPiece
+                      ? 'This piece is attached to your message. We reply by email.'
+                      : 'Leave your details and a short note. We will reply directly by email.'}
                   </p>
-                </div>
 
-                <div className="grid gap-1.5">
-                  <label htmlFor="fieldEmail" className="text-sm font-bold text-heading">
-                    Email
-                  </label>
-                  <input
-                    ref={emailRef}
-                    id="fieldEmail"
-                    name="email"
-                    type="email"
-                    autoComplete="email"
-                    inputMode="email"
-                    required
-                    value={email}
-                    aria-invalid={emailError || undefined}
-                    aria-describedby="errorEmail"
-                    onChange={(e) => {
-                      setEmail(e.target.value);
-                      if (emailError && EMAIL_RE.test(e.target.value.trim())) setEmailError(false);
-                    }}
-                    className={inputClass}
-                  />
-                  <p id="errorEmail" hidden={!emailError} className="text-sm text-error">
-                    Enter an email address like name@example.com.
+                  <form id="inquiryForm" noValidate onSubmit={handleSubmit} className="mt-8 grid gap-5">
+                    <div className="grid gap-2">
+                      <label htmlFor="fieldName" className="text-sm font-medium text-heading">
+                        Name
+                      </label>
+                      <input
+                        ref={nameRef}
+                        id="fieldName"
+                        name="name"
+                        type="text"
+                        autoComplete="name"
+                        required
+                        value={name}
+                        aria-invalid={nameError || undefined}
+                        aria-describedby="errorName"
+                        onChange={(e) => {
+                          setName(e.target.value);
+                          if (nameError && e.target.value.trim() !== '') setNameError(false);
+                        }}
+                        className={inputClass}
+                      />
+                      <p id="errorName" hidden={!nameError} className="text-sm text-error">
+                        Enter your name so we know who to reply to.
+                      </p>
+                    </div>
+
+                    <div className="grid gap-2">
+                      <label htmlFor="fieldEmail" className="text-sm font-medium text-heading">
+                        Email
+                      </label>
+                      <input
+                        ref={emailRef}
+                        id="fieldEmail"
+                        name="email"
+                        type="email"
+                        autoComplete="email"
+                        inputMode="email"
+                        required
+                        value={email}
+                        aria-invalid={emailError || undefined}
+                        aria-describedby="errorEmail"
+                        onChange={(e) => {
+                          setEmail(e.target.value);
+                          if (emailError && EMAIL_RE.test(e.target.value.trim())) setEmailError(false);
+                        }}
+                        className={inputClass}
+                      />
+                      <p id="errorEmail" hidden={!emailError} className="text-sm text-error">
+                        Enter an email address like name@example.com.
+                      </p>
+                    </div>
+
+                    <div className="grid gap-2">
+                      <label htmlFor="fieldMessage" className="text-sm font-medium text-heading">
+                        Message <span className="font-normal text-ink-3">(optional)</span>
+                      </label>
+                      <textarea
+                        id="fieldMessage"
+                        name="message"
+                        rows={4}
+                        value={message}
+                        onChange={(e) => setMessage(e.target.value)}
+                        className={`${inputClass} min-h-28 resize-y`}
+                      />
+                    </div>
+
+                    {submitError && (
+                      <p className="text-sm text-error" role="alert">
+                        {submitError}
+                      </p>
+                    )}
+
+                    <button
+                      type="submit"
+                      id="inquirySubmit"
+                      disabled={submitting}
+                      className="mt-2 inline-flex min-h-12 w-full cursor-pointer items-center justify-center bg-btn px-8 text-[0.9375rem] font-medium tracking-[0.01em] text-btn-ink transition-colors duration-150 ease-showroom hover:bg-btn-hover active:scale-[0.98] disabled:cursor-progress disabled:opacity-65 md:w-auto md:justify-self-start"
+                    >
+                      {submitting ? 'Sending…' : 'Send inquiry'}
+                    </button>
+                  </form>
+                </div>
+              ) : (
+                <div id="inquiryDone" role="status" aria-live="polite">
+                  <h2
+                    id="inquiryDoneTitle"
+                    ref={doneTitleRef}
+                    tabIndex={-1}
+                    className="font-script text-[clamp(2.75rem,2rem+2vw,4rem)] leading-[1.08] font-normal text-heading focus:outline-none"
+                  >
+                    Inquiry sent
+                  </h2>
+                  <p id="inquiryDoneText" className="mt-3 text-base text-ink-2">
+                    {doneMessage}
                   </p>
+                  <button
+                    type="button"
+                    id="inquiryDoneClose"
+                    onClick={closeInquiry}
+                    className="mt-8 inline-flex min-h-12 w-full cursor-pointer items-center justify-center bg-btn px-8 text-[0.9375rem] font-medium tracking-[0.01em] text-btn-ink transition-colors duration-150 ease-showroom hover:bg-btn-hover active:scale-[0.98] md:w-auto"
+                  >
+                    Close
+                  </button>
                 </div>
-
-                <div className="grid gap-1.5">
-                  <label htmlFor="fieldMessage" className="text-sm font-bold text-heading">
-                    Message <span className="font-normal text-ink-3">(optional)</span>
-                  </label>
-                  <textarea
-                    id="fieldMessage"
-                    name="message"
-                    rows={4}
-                    value={message}
-                    onChange={(e) => setMessage(e.target.value)}
-                    className={`${inputClass} min-h-[88px] resize-y md:min-h-28`}
-                  />
-                </div>
-
-                {submitError && (
-                  <p className="text-sm text-error" role="alert">
-                    {submitError}
-                  </p>
-                )}
-
-                <button
-                  type="submit"
-                  id="inquirySubmit"
-                  disabled={submitting}
-                  className="mt-1 inline-flex min-h-12 w-full cursor-pointer items-center justify-center bg-btn px-6 font-bold tracking-[0.02em] text-btn-ink transition-colors duration-150 ease-showroom hover:bg-btn-hover active:scale-[0.98] disabled:cursor-progress disabled:opacity-65 md:w-auto md:justify-self-start"
-                >
-                  {submitting ? 'Sending…' : 'Send inquiry'}
-                </button>
-              </form>
+              )}
             </div>
-          ) : (
-            <div id="inquiryDone" role="status" aria-live="polite">
-              <h2
-                id="inquiryDoneTitle"
-                ref={doneTitleRef}
-                tabIndex={-1}
-                className="pr-12 font-script text-4xl leading-[1.15] font-semibold text-heading focus:outline-none"
-              >
-                Inquiry sent
-              </h2>
-              <p id="inquiryDoneText" className="mt-2 text-[0.9375rem] text-ink-2">
-                {doneMessage}
-              </p>
-              <button
-                type="button"
-                id="inquiryDoneClose"
-                onClick={closeInquiry}
-                className="mt-8 inline-flex min-h-12 w-full cursor-pointer items-center justify-center bg-btn px-6 font-bold tracking-[0.02em] text-btn-ink transition-colors duration-150 ease-showroom hover:bg-btn-hover active:scale-[0.98] md:w-auto"
-              >
-                Close
-              </button>
-            </div>
-          )}
+          </div>
         </div>
       </div>
     </dialog>

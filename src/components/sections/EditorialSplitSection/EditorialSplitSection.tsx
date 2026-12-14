@@ -2,6 +2,7 @@ import React from 'react';
 import type { EditorialSplitContent, EditorialSplitSettings } from '../../../types/cms';
 import { sanitizeUrl } from '../../../utils/url';
 import { ArrowRightIcon } from '../../common/Icons';
+import { BrandHeadingText } from '../../common/BrandHeadingText';
 import { SmartLink } from '../../common/SmartLink';
 import type { SectionComponentProps } from '../HeroSection/HeroSection';
 
@@ -19,15 +20,15 @@ export const EditorialSplitSection: React.FC<
       className="grid grid-cols-1 border-t border-hairline bg-surface md:min-h-[clamp(560px,78vh,760px)] md:grid-cols-[minmax(0,5fr)_minmax(0,7fr)]"
     >
       <div
-        className={`self-center px-5 pt-20 pb-12 md:py-24 md:pr-16 md:pl-[max(32px,calc((100vw-1240px)/2))] ${
+        className={`self-center px-6 pt-20 pb-12 md:py-24 md:pr-16 md:pl-[max(32px,calc((100vw-1240px)/2))] ${
           isImageLeft ? 'md:order-2 md:pr-[max(32px,calc((100vw-1240px)/2))] md:pl-16' : ''
         }`}
       >
         <h2
           id={headingId}
-          className="mb-6 font-script text-[clamp(2.5rem,1.8rem+2.4vw,3.75rem)] leading-[1.1] font-semibold text-heading text-balance"
+          className="mb-6 font-script text-[clamp(2.75rem,2rem+2.6vw,4.25rem)] leading-[1.06] font-normal text-heading text-balance"
         >
-          {content.title}
+          <BrandHeadingText text={content.title} />
         </h2>
         {(content.paragraphs ?? []).map((para, index) => (
           <p
@@ -40,7 +41,7 @@ export const EditorialSplitSection: React.FC<
         {content.ctaLabel && content.ctaHref && (
           <SmartLink
             href={content.ctaHref}
-            className="group mt-6 inline-flex min-h-11 items-center gap-2.5 font-bold text-heading underline decoration-gold decoration-[1.5px] underline-offset-[6px] transition-colors duration-150 ease-showroom hover:text-accent-ink hover:decoration-current"
+            className="group mt-6 inline-flex min-h-11 items-center gap-2 font-medium text-heading underline decoration-gold decoration-[1px] underline-offset-[6px] transition-colors duration-150 ease-showroom hover:text-accent-ink hover:decoration-current"
           >
             {content.ctaLabel}
             <ArrowRightIcon className="transition-transform duration-150 ease-showroom group-hover:translate-x-1" />

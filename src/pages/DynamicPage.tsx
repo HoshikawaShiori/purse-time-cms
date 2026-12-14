@@ -1,7 +1,6 @@
 import React, { useCallback, useEffect, useState } from 'react';
 import { useLocation } from 'react-router-dom';
 import { PageErrorState, PageLoadingState } from '../components/common/StateFeedback';
-import { SiteLayout } from '../components/layout/SiteLayout';
 import { env } from '../config/env';
 import { useShowroom } from '../context/ShowroomContext';
 import { PageRenderer } from '../renderer/PageRenderer';
@@ -22,13 +21,25 @@ export const DynamicPage: React.FC<DynamicPageProps> = ({ slugOverride, ssrPage 
   const { setActiveSpyId } = useShowroom();
   const targetSlug = slugOverride ?? (location.pathname || '/');
 
-  const initialMatch = ssrPage && ssrPage.page.slug === targetSlug ? ssrPage : null;
+  const initialMatch =
+    (ssrPage && ssrPage.page.slug === targetSlug ? ssrPage : null) ??
+    pageService.peekCachedPage(targetSlug) ??
+    null;
   const [resolved, setResolved] = useState<ResolvedPage | null>(initialMatch);
   const [loading, setLoading] = useState(!initialMatch);
   const [notFound, setNotFound] = useState(false);
   const [error, setError] = useState<string | null>(null);
 
   const loadPage = useCallback(async () => {
+    const cached = pageService.peekCachedPage(targetSlug);
+    if (cached !== undefined) {
+      setResolved(cached);
+      setNotFound(!cached);
+      setError(null);
+      setLoading(false);
+      return;
+    }
+
     setLoading(true);
     setError(null);
     setNotFound(false);
@@ -48,15 +59,16 @@ export const DynamicPage: React.FC<DynamicPageProps> = ({ slugOverride, ssrPage 
   }, [targetSlug]);
 
   useEffect(() => {
-    if (initialMatch && resolved?.page.slug === targetSlug) {
+    if (resolved?.page.slug === targetSlug && !notFound) {
+      setLoading(false);
       return;
     }
     void loadPage();
-  }, [targetSlug, loadPage, initialMatch, resolved?.page.slug]);
+  }, [targetSlug, loadPage, resolved?.page.slug, notFound]);
 
-  /* Scroll to hash anchor or top on navigation */
+  /* Scroll smoothly to hash anchor, or cleanly to top once the target route is ready */
   useEffect(() => {
-    if (loading) return;
+    if (loading || resolved?.page.slug !== targetSlug) return;
     if (location.hash) {
       const id = location.hash.replace(/^#/, '');
       const target = document.getElementById(id);
@@ -67,7 +79,7 @@ export const DynamicPage: React.FC<DynamicPageProps> = ({ slugOverride, ssrPage 
       }
     }
     window.scrollTo({ top: 0, behavior: 'auto' });
-  }, [location.pathname, location.hash, loading]);
+  }, [location.pathname, location.hash, loading, resolved?.page.slug, targetSlug]);
 
   /* Homepage section scrollspy */
   useEffect(() => {
@@ -105,25 +117,20 @@ export const DynamicPage: React.FC<DynamicPageProps> = ({ slugOverride, ssrPage 
     };
   }, [resolved, setActiveSpyId]);
 
-  if (loading) {
-    return (
-      <SiteLayout pageVariant="inner">
-        <PageLoadingState />
-      </SiteLayout>
-    );
+  /* Only show full-page loading placeholder when there is no previous page to hold layout */
+  if (loading && !resolved) {
+    return <PageLoadingState />;
   }
 
-  if (error) {
-    return (
-      <SiteLayout pageVariant="inner">
-        <PageErrorState message={error} onRetry={() => void loadPage()} />
-      </SiteLayout>
-    );
+  if (error && !resolved) {
+    return <PageErrorState message={error} onRetry={() => void loadPage()} />;
   }
 
   if (notFound || !resolved) {
     return <NotFoundPage />;
   }
+
+  const isTransitioning = loading && resolved.page.slug !== targetSlug;
 
   const websiteJsonLd =
     resolved.page.slug === '/'
@@ -137,14 +144,21 @@ export const DynamicPage: React.FC<DynamicPageProps> = ({ slugOverride, ssrPage 
       : undefined;
 
   return (
-    <SiteLayout pageVariant={resolved.page.pageVariant}>
+    <>
       <SeoHead
         seo={{
           ...resolved.page.seoMetadata,
           jsonLd: resolved.page.seoMetadata.jsonLd ?? websiteJsonLd,
         }}
       />
-      <PageRenderer elements={resolved.elements} />
-    </SiteLayout>
+      <div
+        key={resolved.page.slug}
+        className={`animate-page-in transition-opacity duration-200 ease-showroom ${
+          isTransitioning ? 'opacity-80' : 'opacity-100'
+        }`}
+      >
+        <PageRenderer elements={resolved.elements} />
+      </div>
+    </>
   );
 };

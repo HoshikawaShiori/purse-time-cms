@@ -1,5 +1,6 @@
 import React from 'react';
 import type { AboutHeroContent, AboutHeroSettings } from '../../../types/cms';
+import { BrandHeadingText } from '../../common/BrandHeadingText';
 import { sanitizeUrl } from '../../../utils/url';
 import type { SectionComponentProps } from '../HeroSection/HeroSection';
 
@@ -15,19 +16,19 @@ export const AboutHeroSection: React.FC<
       aria-labelledby={headingId}
       className="pt-[calc(var(--nav-h)+40px)] pb-20 md:pt-[calc(var(--nav-h)+72px)] md:pb-24 lg:pb-32"
     >
-      <div className="mx-auto grid w-full max-w-[1304px] grid-cols-1 items-center gap-10 px-5 md:px-8 lg:grid-cols-[minmax(0,7fr)_minmax(0,5fr)] lg:gap-16">
+      <div className="mx-auto grid w-full max-w-[1304px] grid-cols-1 items-center gap-12 px-6 md:px-8 lg:grid-cols-[minmax(0,7fr)_minmax(0,5fr)] lg:gap-16">
         <div>
           <h1
             id={headingId}
-            className="font-script text-[clamp(3.25rem,2.2rem+3.4vw,5.25rem)] leading-[1.05] font-bold text-heading text-balance"
+            className="font-script text-[clamp(3.5rem,2.4rem+3.6vw,5.75rem)] leading-[1.04] font-normal text-heading text-balance"
           >
-            {content.title}
+            <BrandHeadingText text={content.title} />
           </h1>
           {content.lead && (
-            <p className="mt-6 max-w-[44ch] text-lg leading-[1.7] text-ink">{content.lead}</p>
+            <p className="mt-6 max-w-[44ch] text-lg leading-[1.65] font-normal text-ink">{content.lead}</p>
           )}
           {content.subcopy && (
-            <p className="mt-[18px] max-w-[46ch] text-[0.975rem] leading-[1.7] text-ink-2">
+            <p className="mt-4 max-w-[46ch] text-base leading-[1.65] text-ink-2">
               {content.subcopy}
             </p>
           )}

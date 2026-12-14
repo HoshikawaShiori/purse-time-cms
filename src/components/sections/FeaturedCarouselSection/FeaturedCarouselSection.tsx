@@ -4,6 +4,7 @@ import { useProductsQuery } from '../../../hooks/useProductsQuery';
 import type { MaisonKey } from '../../../types/catalog';
 import type { FeaturedCarouselContent, FeaturedCarouselSettings } from '../../../types/cms';
 import { ArrowLeftIcon, ArrowRightIcon } from '../../common/Icons';
+import { BrandHeadingText } from '../../common/BrandHeadingText';
 import { SmartLink } from '../../common/SmartLink';
 import type { SectionComponentProps } from '../HeroSection/HeroSection';
 
@@ -106,14 +107,16 @@ export const FeaturedCarouselSection: React.FC<
       raf = requestAnimationFrame(updateCarousel);
     };
     carousel.addEventListener('scroll', onScrollOrResize, { passive: true });
+    carousel.addEventListener('scrollend', onScrollOrResize);
     window.addEventListener('resize', onScrollOrResize);
     updateCarousel();
     return () => {
       cancelAnimationFrame(raf);
       carousel.removeEventListener('scroll', onScrollOrResize);
+      carousel.removeEventListener('scrollend', onScrollOrResize);
       window.removeEventListener('resize', onScrollOrResize);
     };
-  }, [updateCarousel]);
+  }, [updateCarousel, items.length]);
 
   const scrollByStep = (dir: -1 | 1) => {
     const carousel = carouselRef.current;
@@ -151,13 +154,13 @@ export const FeaturedCarouselSection: React.FC<
       aria-labelledby={headingId}
       className="py-20 md:py-24 lg:py-32"
     >
-      <div className="mx-auto mb-8 flex w-full max-w-[1304px] flex-col items-start justify-between gap-6 px-5 md:mb-12 md:flex-row md:items-end md:gap-8 md:px-8">
+      <div className="mx-auto mb-8 flex w-full max-w-[1304px] flex-col items-start justify-between gap-6 px-6 md:mb-12 md:flex-row md:items-end md:gap-8 md:px-8">
         <div>
           <h2
             id={headingId}
-            className="font-script text-[clamp(2.5rem,1.7rem+2.2vw,3.5rem)] leading-[1.12] font-semibold text-heading text-balance"
+            className="font-script text-[clamp(2.75rem,2rem+2.4vw,4rem)] leading-[1.08] font-normal text-heading text-balance"
           >
-            {content.title}
+            <BrandHeadingText text={content.title} />
           </h2>
           <p id="filterStatus" aria-live="polite" className="mt-4 max-w-[42ch] text-base text-ink-2">
             {statusCopy}
@@ -170,7 +173,7 @@ export const FeaturedCarouselSection: React.FC<
                 setHomeMaisonFilter('all');
                 carouselRef.current?.focus({ preventScroll: true });
               }}
-              className="mt-2 min-h-11 cursor-pointer font-bold text-accent-ink underline underline-offset-[5px]"
+              className="mt-2 min-h-11 cursor-pointer font-medium text-accent-ink underline decoration-gold decoration-[1px] underline-offset-[5px]"
             >
               {content.resetLabel || 'Show all maisons'}
             </button>
@@ -189,7 +192,7 @@ export const FeaturedCarouselSection: React.FC<
           >
             <ArrowLeftIcon />
           </button>
-          <span id="carouselCount" aria-hidden="true" className="min-w-[76px] text-center text-sm text-ink-3">
+          <span id="carouselCount" aria-hidden="true" className="min-w-20 text-center text-sm text-ink-3">
             {counterText}
           </span>
           <button
@@ -207,20 +210,20 @@ export const FeaturedCarouselSection: React.FC<
       </div>
 
       {error ? (
-        <div className="mx-auto w-full max-w-[1304px] px-5 md:px-8" role="alert">
+        <div className="mx-auto w-full max-w-[1304px] px-6 md:px-8" role="alert">
           <div className="border border-hairline bg-subtle p-8">
             <p className="text-ink-2">{error}</p>
             <button
               type="button"
               onClick={refetch}
-              className="mt-4 inline-flex min-h-11 cursor-pointer items-center bg-btn px-5 text-sm font-bold text-btn-ink hover:bg-btn-hover"
+              className="mt-4 inline-flex min-h-11 cursor-pointer items-center bg-btn px-5 text-sm font-medium text-btn-ink hover:bg-btn-hover"
             >
               Retry
             </button>
           </div>
         </div>
       ) : loading && items.length === 0 ? (
-        <div className="mx-auto w-full max-w-[1304px] px-5 md:px-8" aria-busy="true">
+        <div className="mx-auto w-full max-w-[1304px] px-6 md:px-8" aria-busy="true">
           <p className="text-ink-2">Loading featured pieces…</p>
         </div>
       ) : (
@@ -250,28 +253,28 @@ export const FeaturedCarouselSection: React.FC<
                   href={`/product/${encodeURIComponent(item.slug)}`}
                   className="group block"
                 >
-                  <div className="mb-5 aspect-[4/5] overflow-hidden bg-raised">
+                  <div className="mb-4 aspect-[4/5] overflow-hidden border border-hairline bg-raised transition-colors duration-150 ease-showroom group-hover:border-gold">
                     <img
                       src={item.image}
                       alt={item.alt}
                       width={900}
                       height={1125}
                       loading="lazy"
-                      className="h-full w-full object-cover transition-transform duration-700 ease-showroom group-hover:scale-[1.03]"
+                      className="h-full w-full object-cover"
                     />
                   </div>
-                  <h3 className="font-serif text-xl leading-[1.3] font-bold text-heading transition-colors duration-150 ease-showroom group-hover:text-accent-ink">
+                  <h3 className="font-serif text-xl leading-[1.3] font-medium text-heading transition-colors duration-150 ease-showroom group-hover:text-accent-ink">
                     {item.title}
                   </h3>
                 </SmartLink>
-                <p className="mt-1.5 text-[0.9375rem] text-ink-2">
+                <p className="mt-1 text-[0.9375rem] text-ink-2">
                   {item.maison} · {item.origin}
                 </p>
-                <p className="text-[0.9375rem] text-ink-2">{item.spec}</p>
+                <p className="text-sm text-ink-3">{item.spec}</p>
                 <button
                   type="button"
                   onClick={() => openInquiry(item)}
-                  className="mt-[18px] min-h-11 cursor-pointer self-start border border-control px-5 text-sm font-bold text-heading transition-colors duration-150 ease-showroom hover:border-rose hover:bg-rose hover:text-white"
+                  className="mt-4 min-h-11 cursor-pointer self-start border border-control px-5 text-sm font-medium text-heading transition-colors duration-150 ease-showroom hover:border-rose hover:bg-rose hover:text-white active:scale-[0.98]"
                 >
                   Inquire about this piece
                 </button>

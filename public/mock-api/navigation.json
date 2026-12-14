@@ -17,8 +17,8 @@
     },
     {
       "label": "Contact",
-      "href": "/#contact",
-      "spyTarget": "contact"
+      "href": "#inquiry",
+      "action": "open_inquiry"
     }
   ],
   "modalPrimary": [
@@ -136,7 +136,8 @@
         },
         {
           "label": "Contact",
-          "href": "/#contact"
+          "href": "#inquiry",
+          "action": "open_inquiry"
         }
       ]
     }
