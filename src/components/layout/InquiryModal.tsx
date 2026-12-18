@@ -111,17 +111,22 @@ export const InquiryModal: React.FC = () => {
         {/* Branded sticky header bar */}
         <div className="sticky top-0 z-20 border-b border-night-line bg-night text-night-ink">
           <div className="mx-auto flex w-full max-w-[1304px] items-center justify-between px-6 py-4 md:px-8">
-            <div className="inline-flex items-center gap-3">
+            <div className="inline-flex items-center gap-4">
               <img
                 src={whiteLogo}
                 alt={brandName}
                 width={512}
                 height={512}
-                className="h-11 w-11 object-contain md:h-12 md:w-12"
+                className="h-14 w-14 object-contain md:h-16 md:w-16"
               />
-              <span className="hidden text-sm font-normal text-night-ink-2 sm:inline">
-                {inquiryPiece ? 'Piece inquiry' : 'Showroom contact'}
-              </span>
+              <div className="flex flex-col">
+                <span className="font-script text-3xl leading-none font-normal text-night-ink">
+                  <BrandHeadingText text={brandName} />
+                </span>
+                <span className="mt-1 hidden text-xs font-normal text-gold-soft sm:inline">
+                  {inquiryPiece ? 'Piece inquiry' : 'Showroom contact'}
+                </span>
+              </div>
             </div>
             <button
               type="button"
@@ -166,9 +171,17 @@ export const InquiryModal: React.FC = () => {
               </div>
             ) : (
               <div className="mx-auto flex w-full max-w-[440px] flex-1 flex-col justify-center lg:mx-0">
+                <img
+                  src={whiteLogo}
+                  alt=""
+                  aria-hidden="true"
+                  width={512}
+                  height={512}
+                  className="mb-6 h-24 w-24 object-contain opacity-95 md:h-28 md:w-28"
+                />
                 <p className="mb-3 text-xs font-medium text-gold-soft">Direct showroom correspondence</p>
                 <h2 className="pl-1 font-script text-[clamp(3rem,2.2rem+2.6vw,4.75rem)] leading-[1.06] font-normal text-night-ink text-balance md:pl-0">
-                  <BrandHeadingText text="Purse TIME" />
+                  <BrandHeadingText text={brandName} />
                 </h2>
                 <p className="mt-5 max-w-[38ch] text-base leading-[1.7] text-night-ink-2">
                   Tell us which handbag caught your eye, or describe the house, silhouette, or leather
@@ -275,6 +288,7 @@ export const InquiryModal: React.FC = () => {
                       type="submit"
                       id="inquirySubmit"
                       disabled={submitting}
+                      aria-busy={submitting || undefined}
                       className="mt-2 inline-flex min-h-12 w-full cursor-pointer items-center justify-center bg-btn px-8 text-[0.9375rem] font-medium tracking-[0.01em] text-btn-ink transition-colors duration-150 ease-showroom hover:bg-btn-hover active:scale-[0.98] disabled:cursor-progress disabled:opacity-65 md:w-auto md:justify-self-start"
                     >
                       {submitting ? 'Sending…' : 'Send inquiry'}

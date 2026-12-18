@@ -33,7 +33,9 @@ export const EditorialSplitSection: React.FC<
         {(content.paragraphs ?? []).map((para, index) => (
           <p
             key={index}
-            className={`max-w-[40ch] text-base text-ink-2 ${index > 0 ? 'mt-4' : ''}`}
+            className={`max-w-[42ch] text-base leading-[1.7] text-ink-2 ${
+              index === 0 ? 'editorial-dropcap' : 'mt-4'
+            }`}
           >
             {para}
           </p>

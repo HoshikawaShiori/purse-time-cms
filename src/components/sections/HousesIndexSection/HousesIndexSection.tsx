@@ -40,7 +40,7 @@ export const HousesIndexSection: React.FC<
             <li key={house.name}>
               <SmartLink
                 href={house.href}
-                className="group grid grid-cols-[1fr_auto] items-center gap-x-4 gap-y-2 border-b border-hairline py-6 transition-colors duration-150 ease-showroom hover:border-b-gold md:grid-cols-[minmax(180px,260px)_1fr_auto] md:gap-6"
+                className="group grid grid-cols-[1fr_auto] items-center gap-x-4 gap-y-2 border-b border-hairline px-3 py-6 transition-colors duration-150 ease-showroom hover:border-b-gold hover:bg-subtle/70 md:grid-cols-[minmax(180px,260px)_1fr_auto] md:gap-6 md:px-4"
               >
                 <span className="font-serif text-xl font-medium text-heading transition-colors duration-150 ease-showroom group-hover:text-accent-ink">
                   {house.name}

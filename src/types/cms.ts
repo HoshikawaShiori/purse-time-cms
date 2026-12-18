@@ -148,6 +148,8 @@ export interface HeroContent extends Record<string, unknown> {
   intro: string;
   image: string;
   imageAlt: string;
+  scrollCueLabel?: string;
+  scrollCueHref?: string;
 }
 
 export interface HeroSettings extends Record<string, unknown> {
@@ -311,5 +313,6 @@ export interface ProductDetailContent extends Record<string, unknown> {
 
 export interface ProductDetailSettings extends Record<string, unknown> {
   relatedCount?: number;
+  enableLightbox?: boolean;
   dataSource?: ProductDataSourceConfig;
 }

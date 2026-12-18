@@ -55,10 +55,10 @@ export const Header: React.FC<HeaderProps> = ({ pageVariant }) => {
       {/* ONLY rounded element on the entire site: rounded-[20px] */}
       <nav
         aria-label="Main"
-        className={`mx-auto grid h-16 max-w-[1240px] grid-cols-[44px_1fr_44px] items-center rounded-[20px] border transition-[background-color,border-color,box-shadow,transform,color] duration-150 ease-showroom md:h-20 md:grid-cols-[1fr_auto_1fr] ${
+        className={`mx-auto grid max-w-[1240px] grid-cols-[44px_1fr_44px] items-center rounded-[20px] border transition-[background-color,border-color,box-shadow,transform,color] duration-150 ease-showroom md:grid-cols-[1fr_auto_1fr] ${
           isFloating
-            ? '-translate-y-1 border-gold/30 bg-[#FAF8F5]/95 px-4 text-navy shadow-[0_8px_24px_rgba(0,0,0,0.08),0_1px_2px_rgba(0,0,0,0.04)] backdrop-blur-md md:px-8'
-            : 'border-transparent px-0'
+            ? 'h-16 -translate-y-1 border-gold/35 bg-[#FAF8F5]/95 px-4 text-navy shadow-[0_8px_24px_rgba(0,0,0,0.08),0_1px_2px_rgba(0,0,0,0.04)] backdrop-blur-md md:h-20 md:px-8'
+            : 'h-[72px] border-transparent px-0 md:h-24'
         }`}
       >
         <div className="hidden items-center gap-8 md:flex">
@@ -77,8 +77,8 @@ export const Header: React.FC<HeaderProps> = ({ pageVariant }) => {
         <SmartLink
           href={pageVariant === 'home' ? '#top' : '/'}
           aria-label={`${brandName}, back to showroom`}
-          className={`relative col-start-2 grid h-12 w-12 place-items-center justify-self-center transition-transform duration-200 ease-showroom md:col-start-auto md:h-16 md:w-16 ${
-            isFloating ? 'scale-[0.84]' : 'scale-100'
+          className={`relative col-start-2 grid h-14 w-14 place-items-center justify-self-center transition-transform duration-200 ease-showroom md:col-start-auto md:h-[88px] md:w-[88px] ${
+            isFloating ? 'scale-[0.82] md:scale-[0.78]' : 'scale-100'
           }`}
         >
           <img

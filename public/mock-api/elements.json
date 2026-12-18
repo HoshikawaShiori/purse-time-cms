@@ -5,13 +5,15 @@
     "slug": "hero",
     "componentKey": "hero",
     "category": "hero",
-    "description": "Full-viewport campaign hero with masked focal photography and negative-space typography.",
+    "description": "Full-viewport campaign hero with masked focal photography, negative-space typography, and brass-hairline scroll cue.",
     "defaultConfig": {
       "content": {
         "title": "Sculpted in rarity",
         "intro": "A curated handbag showroom.",
         "image": "https://images.unsplash.com/photo-1584917865442-de89df76afd3?auto=format&fit=crop&w=2000&q=85",
-        "imageAlt": "Featured handbag photograph"
+        "imageAlt": "Featured handbag photograph",
+        "scrollCueLabel": "Explore the showroom",
+        "scrollCueHref": "#about"
       },
       "settings": {
         "anchorId": "top",
@@ -43,6 +45,16 @@
           "label": "Image alt text",
           "type": "text",
           "required": true
+        },
+        {
+          "key": "scrollCueLabel",
+          "label": "Scroll cue label",
+          "type": "text"
+        },
+        {
+          "key": "scrollCueHref",
+          "label": "Scroll cue anchor",
+          "type": "url"
         }
       ],
       "settings": [
@@ -69,7 +81,7 @@
     "slug": "centered-about",
     "componentKey": "centered_about",
     "category": "editorial",
-    "description": "Balanced 3-column composition with left heading, centered 4:5 portrait, and right narrative + CTA.",
+    "description": "Balanced 3-column composition with left heading, centered archival-matted 4:5 portrait, and right narrative + CTA.",
     "defaultConfig": {
       "content": {
         "title": "A showroom for handbags worth keeping",
@@ -215,7 +227,7 @@
     "slug": "featured-carousel",
     "componentKey": "featured_carousel",
     "category": "catalog",
-    "description": "Horizontal snap-scrolling editorial handbag showcase with range counter and inquiry trigger.",
+    "description": "Dynamic horizontal snap-scrolling editorial handbag showcase with archival mat cards, range counter, and full-screen inquiry trigger.",
     "defaultConfig": {
       "content": {
         "title": "Featured pieces",
@@ -225,7 +237,12 @@
       "settings": {
         "anchorId": "featured",
         "featuredOnly": true,
-        "enableMaisonFilter": true
+        "enableMaisonFilter": true,
+        "dataSource": {
+          "entity": "products",
+          "featuredOnly": true,
+          "sort": "curated"
+        }
       }
     },
     "configurationSchema": {
@@ -276,7 +293,7 @@
     "slug": "editorial-split",
     "componentKey": "editorial_split",
     "category": "editorial",
-    "description": "Two-column full-width band pairing left-aligned copy with a large edge-to-edge photograph.",
+    "description": "Two-column full-width band pairing monograph drop-cap editorial copy with a large edge-to-edge photograph.",
     "defaultConfig": {
       "content": {
         "title": "Condition is the first thing we look at",
@@ -362,7 +379,7 @@
     "slug": "contact-band",
     "componentKey": "contact_band",
     "category": "conversion",
-    "description": "Deep navy full-width contact invitation with single primary inquiry CTA.",
+    "description": "Deep navy full-width contact invitation triggering the branded full-screen Purse TIME inquiry modal.",
     "defaultConfig": {
       "content": {
         "title": "Ask about a piece",
@@ -434,10 +451,10 @@
     "slug": "about-hero",
     "componentKey": "about_hero",
     "category": "hero",
-    "description": "Two-column opening editorial statement paired with a sharp 4:5 portrait.",
+    "description": "Two-column opening editorial statement paired with an archival-matted 4:5 portrait.",
     "defaultConfig": {
       "content": {
-        "title": "About Purse <span class=\"font-normal\">TIME</span>",
+        "title": "About Purse TIME",
         "lead": "Lead statement.",
         "subcopy": "Supporting paragraph.",
         "image": "https://images.unsplash.com/photo-1591561954557-26941169b49e?auto=format&fit=crop&w=1200&q=85",
@@ -475,6 +492,16 @@
           "label": "Image alt text",
           "type": "text",
           "required": true
+        },
+        {
+          "key": "scrollCueLabel",
+          "label": "Scroll cue label",
+          "type": "text"
+        },
+        {
+          "key": "scrollCueHref",
+          "label": "Scroll cue anchor",
+          "type": "url"
         }
       ],
       "settings": [
@@ -604,10 +631,10 @@
   {
     "id": "el-type-catalog-gallery",
     "name": "Filterable Catalog Gallery",
-    "slug": "catalog_gallery",
+    "slug": "catalog-gallery",
     "componentKey": "catalog_gallery",
     "category": "catalog",
-    "description": "Full showroom grid with maison chips, silhouette/hardware filters, sorting, and URL query sync.",
+    "description": "Dynamic showroom grid with archival mat cards, maison chips, silhouette/hardware filters, sorting, and URL query sync.",
     "defaultConfig": {
       "content": {
         "title": "The Showroom Collection",
@@ -618,7 +645,11 @@
       },
       "settings": {
         "enableFilters": true,
-        "enableSort": true
+        "enableSort": true,
+        "dataSource": {
+          "entity": "products",
+          "sort": "curated"
+        }
       }
     },
     "configurationSchema": {
@@ -669,7 +700,7 @@
     "slug": "product-detail",
     "componentKey": "product_detail",
     "category": "catalog",
-    "description": "Single-piece handbag dossier with 4-photo interactive gallery, specs, inquiry CTA, and related pieces.",
+    "description": "Dynamic slug-resolved handbag dossier with archival-matted 4-photo gallery, full-screen lightbox, drop-cap prose, specs, full-screen inquiry CTA, and related pieces.",
     "defaultConfig": {
       "content": {
         "backLabel": "Back to collection gallery",
@@ -681,7 +712,13 @@
         "relatedCtaHref": "/gallery"
       },
       "settings": {
-        "relatedCount": 3
+        "relatedCount": 3,
+        "enableLightbox": true,
+        "dataSource": {
+          "entity": "products",
+          "relatedLimit": 3,
+          "sort": "curated"
+        }
       }
     },
     "configurationSchema": {
@@ -717,6 +754,11 @@
           "key": "relatedCount",
           "label": "Related pieces count",
           "type": "number"
+        },
+        {
+          "key": "enableLightbox",
+          "label": "Enable full-screen image lightbox",
+          "type": "boolean"
         }
       ]
     },

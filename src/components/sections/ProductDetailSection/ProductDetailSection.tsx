@@ -151,6 +151,7 @@ export const ProductDetailSection: React.FC<
   const gallery = piece.gallery;
   const activePhoto = gallery[activeIndex] ?? gallery[0];
   const headingId = `${instanceId}-title`;
+  const enableLightbox = settings?.enableLightbox ?? true;
 
   const canonicalSlug = encodeURIComponent(piece.slug);
   const metaTitle = piece.metaTitle?.trim() || `${piece.title} — ${piece.maison} | Purse TIME`;
@@ -227,61 +228,76 @@ export const ProductDetailSection: React.FC<
               onKeyDown={handleKeyDown}
               className="grid gap-4"
             >
-              <div className="relative aspect-[4/5] overflow-hidden border border-hairline bg-raised">
-                <button
-                  ref={openTriggerRef}
-                  type="button"
-                  id="galleryOpenLightbox"
-                  aria-label={`Open full-screen view of ${activePhoto.alt}`}
-                  onClick={() => setLightboxOpen(true)}
-                  className="group relative block h-full w-full cursor-zoom-in text-left focus-visible:outline-2 focus-visible:outline-offset-[-2px] focus-visible:outline-rose"
-                >
-                  <img
-                    id="galleryMainImg"
-                    src={activePhoto.src}
-                    alt={activePhoto.alt}
-                    width={1400}
-                    height={1750}
-                    {...({ fetchpriority: 'high' } as Record<string, string>)}
-                    style={activePhoto.pos ? { objectPosition: activePhoto.pos } : undefined}
-                    className="h-full w-full object-cover transition-opacity duration-150 ease-showroom"
-                  />
-                  <span
-                    aria-hidden="true"
-                    className="absolute top-4 right-4 inline-flex h-10 items-center gap-2 border border-gold/35 bg-[#FAF8F5]/92 px-3 text-xs font-medium text-charcoal backdrop-blur-sm transition-colors duration-150 ease-showroom group-hover:border-rose group-hover:bg-rose group-hover:text-white"
-                  >
-                    <ExpandIcon />
-                    <span className="hidden sm:inline">View full size</span>
-                  </span>
-                </button>
-                <div className="absolute right-4 bottom-4 flex items-center gap-2 border border-gold/35 bg-[#FAF8F5]/92 p-1.5 text-charcoal backdrop-blur-sm">
-                  <button
-                    type="button"
-                    id="galleryPrev"
-                    aria-label="Previous photograph"
-                    disabled={activeIndex === 0}
-                    onClick={() => setActiveIndex((i) => Math.max(0, i - 1))}
-                    className="inline-grid h-10 w-10 cursor-pointer place-items-center border border-navy/25 text-navy transition-colors duration-150 hover:border-gold hover:bg-[#EFEBE3] disabled:cursor-default disabled:opacity-35"
-                  >
-                    <ArrowLeftIcon />
-                  </button>
-                  <span
-                    id="galleryCounter"
-                    aria-live="polite"
-                    className="min-w-14 text-center text-xs font-medium text-charcoal"
-                  >
-                    {activeIndex + 1} of {gallery.length}
-                  </span>
-                  <button
-                    type="button"
-                    id="galleryNext"
-                    aria-label="Next photograph"
-                    disabled={activeIndex === gallery.length - 1}
-                    onClick={() => setActiveIndex((i) => Math.min(gallery.length - 1, i + 1))}
-                    className="inline-grid h-10 w-10 cursor-pointer place-items-center border border-navy/25 text-navy transition-colors duration-150 hover:border-gold hover:bg-[#EFEBE3] disabled:cursor-default disabled:opacity-35"
-                  >
-                    <ArrowRightIcon />
-                  </button>
+              <div className="border border-hairline bg-surface p-2 md:p-3">
+                <div className="relative aspect-[4/5] overflow-hidden border border-gold/25 bg-raised">
+                  {enableLightbox ? (
+                    <button
+                      ref={openTriggerRef}
+                      type="button"
+                      id="galleryOpenLightbox"
+                      aria-label={`Open full-screen view of ${activePhoto.alt}`}
+                      onClick={() => setLightboxOpen(true)}
+                      className="group relative block h-full w-full cursor-zoom-in text-left focus-visible:outline-2 focus-visible:outline-offset-[-2px] focus-visible:outline-rose"
+                    >
+                      <img
+                        id="galleryMainImg"
+                        src={activePhoto.src}
+                        alt={activePhoto.alt}
+                        width={1400}
+                        height={1750}
+                        {...({ fetchpriority: 'high' } as Record<string, string>)}
+                        style={activePhoto.pos ? { objectPosition: activePhoto.pos } : undefined}
+                        className="h-full w-full object-cover transition-opacity duration-150 ease-showroom"
+                      />
+                      <span
+                        aria-hidden="true"
+                        className="absolute top-4 right-4 inline-flex h-10 items-center gap-2 border border-gold/35 bg-[#FAF8F5]/92 px-3 text-xs font-medium text-charcoal backdrop-blur-sm transition-colors duration-150 ease-showroom group-hover:border-rose group-hover:bg-rose group-hover:text-white"
+                      >
+                        <ExpandIcon />
+                        <span className="hidden sm:inline">View full size</span>
+                      </span>
+                    </button>
+                  ) : (
+                    <img
+                      id="galleryMainImg"
+                      src={activePhoto.src}
+                      alt={activePhoto.alt}
+                      width={1400}
+                      height={1750}
+                      {...({ fetchpriority: 'high' } as Record<string, string>)}
+                      style={activePhoto.pos ? { objectPosition: activePhoto.pos } : undefined}
+                      className="h-full w-full object-cover transition-opacity duration-150 ease-showroom"
+                    />
+                  )}
+                  <div className="absolute right-4 bottom-4 flex items-center gap-2 border border-gold/35 bg-[#FAF8F5]/92 p-1.5 text-charcoal backdrop-blur-sm">
+                    <button
+                      type="button"
+                      id="galleryPrev"
+                      aria-label="Previous photograph"
+                      disabled={activeIndex === 0}
+                      onClick={() => setActiveIndex((i) => Math.max(0, i - 1))}
+                      className="inline-grid h-10 w-10 cursor-pointer place-items-center border border-navy/25 text-navy transition-colors duration-150 hover:border-gold hover:bg-[#EFEBE3] disabled:cursor-default disabled:opacity-35"
+                    >
+                      <ArrowLeftIcon />
+                    </button>
+                    <span
+                      id="galleryCounter"
+                      aria-live="polite"
+                      className="min-w-14 text-center text-xs font-medium text-charcoal"
+                    >
+                      {activeIndex + 1} of {gallery.length}
+                    </span>
+                    <button
+                      type="button"
+                      id="galleryNext"
+                      aria-label="Next photograph"
+                      disabled={activeIndex === gallery.length - 1}
+                      onClick={() => setActiveIndex((i) => Math.min(gallery.length - 1, i + 1))}
+                      className="inline-grid h-10 w-10 cursor-pointer place-items-center border border-navy/25 text-navy transition-colors duration-150 hover:border-gold hover:bg-[#EFEBE3] disabled:cursor-default disabled:opacity-35"
+                    >
+                      <ArrowRightIcon />
+                    </button>
+                  </div>
                 </div>
               </div>
 
@@ -335,9 +351,11 @@ export const ProductDetailSection: React.FC<
                 {piece.title}
               </h1>
 
-              <div className="mt-4 grid max-w-[48ch] gap-3 text-[0.9375rem] leading-[1.6] text-ink-2">
+              <div className="mt-4 grid max-w-[48ch] gap-3 text-[0.9375rem] leading-[1.65] text-ink-2">
                 {piece.description.map((paragraph, i) => (
-                  <p key={i}>{paragraph}</p>
+                  <p key={i} className={i === 0 ? 'editorial-dropcap' : undefined}>
+                    {paragraph}
+                  </p>
                 ))}
               </div>
 
@@ -401,15 +419,18 @@ export const ProductDetailSection: React.FC<
                     href={`/product/${encodeURIComponent(item.slug)}`}
                     className="group flex h-full flex-col"
                   >
-                    <div className="mb-4 aspect-[4/5] overflow-hidden border border-hairline bg-raised transition-colors duration-150 ease-showroom group-hover:border-gold">
-                      <img
-                        src={item.image}
-                        alt={item.fullName}
-                        width={900}
-                        height={1125}
-                        loading="lazy"
-                        className="h-full w-full object-cover"
-                      />
+                    <div className="mb-4 border border-hairline bg-surface p-2 transition-colors duration-150 ease-showroom group-hover:border-gold">
+                      <div className="aspect-[4/5] overflow-hidden bg-raised">
+                        <img
+                          src={item.image}
+                          alt={item.fullName}
+                          width={900}
+                          height={1125}
+                          loading="lazy"
+                          decoding="async"
+                          className="h-full w-full object-cover"
+                        />
+                      </div>
                     </div>
                     <h3 className="font-serif text-lg font-medium text-heading transition-colors duration-150 ease-showroom group-hover:text-accent-ink">
                       {item.title}

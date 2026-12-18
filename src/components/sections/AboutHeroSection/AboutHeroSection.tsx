@@ -35,15 +35,17 @@ export const AboutHeroSection: React.FC<
         </div>
 
         {imgSrc && (
-          <figure className="aspect-[4/5] max-w-[460px] overflow-hidden border border-hairline bg-raised lg:max-w-none">
-            <img
-              src={imgSrc}
-              alt={content.imageAlt || ''}
-              width={1200}
-              height={1500}
-              {...({ fetchpriority: 'high' } as Record<string, string>)}
-              className="h-full w-full object-cover"
-            />
+          <figure className="max-w-[460px] border border-hairline bg-surface p-2.5 md:p-3 lg:max-w-none">
+            <div className="aspect-[4/5] overflow-hidden border border-gold/25 bg-raised">
+              <img
+                src={imgSrc}
+                alt={content.imageAlt || ''}
+                width={1200}
+                height={1500}
+                {...({ fetchpriority: 'high' } as Record<string, string>)}
+                className="h-full w-full object-cover"
+              />
+            </div>
           </figure>
         )}
       </div>

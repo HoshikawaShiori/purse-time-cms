@@ -26,7 +26,7 @@
     "elementTypeId": "el-type-contact-band",
     "componentKey": "contact_band",
     "name": "Deep Navy Inquiry Invitation",
-    "description": "Brand navy contact band triggering the showroom email inquiry dialog.",
+    "description": "Brand navy contact band triggering the full-screen inquiry modal.",
     "content": {
       "title": "Ask about a piece",
       "body": "Tell us which handbag interests you, or what you are looking for, and we will reply by email.",

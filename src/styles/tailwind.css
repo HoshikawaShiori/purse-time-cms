@@ -79,7 +79,7 @@
   --btn-bg-hover: #B53555;
   --btn-ink: #FAF8F5;
 
-  --nav-h: 80px;
+  --nav-h: 96px;
 }
 
 @media (prefers-color-scheme: dark) {
@@ -113,13 +113,14 @@
 
 @media (max-width: 767px) {
   :root {
-    --nav-h: 64px;
+    --nav-h: 72px;
   }
 }
 
 @layer base {
   html {
     scroll-behavior: smooth;
+    scroll-padding-top: calc(var(--nav-h) + 32px);
     -webkit-font-smoothing: antialiased;
     scrollbar-color: #B47C2E var(--bg);
   }
@@ -157,6 +158,18 @@
   dialog::backdrop {
     background: rgba(18, 22, 32, 0.64);
   }
+}
+
+/* Editorial monograph drop-cap for opening archival prose paragraphs */
+.editorial-dropcap::first-letter {
+  float: left;
+  font-family: var(--font-serif);
+  font-size: 3.25rem;
+  line-height: 0.84;
+  padding-top: 0.12em;
+  padding-right: 0.16em;
+  color: var(--gold-ink);
+  font-weight: 400;
 }
 
 /* Minimal animations — one easing curve, 160–420ms durations */

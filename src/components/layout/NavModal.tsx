@@ -1,6 +1,7 @@
 import React, { useEffect, useRef } from 'react';
 import { useLocation } from 'react-router-dom';
 import { useShowroom } from '../../context/ShowroomContext';
+import { BrandHeadingText } from '../common/BrandHeadingText';
 import { CloseIcon } from '../common/Icons';
 import { SmartLink } from '../common/SmartLink';
 
@@ -51,7 +52,16 @@ export const NavModal: React.FC = () => {
             onClick={closeNavModal}
             className="inline-flex items-center gap-4"
           >
-            <img src={whiteLogo} alt={brandName} width={512} height={512} className="h-12 w-12 object-contain md:h-14 md:w-14" />
+            <img
+              src={whiteLogo}
+              alt={brandName}
+              width={512}
+              height={512}
+              className="h-14 w-14 object-contain md:h-16 md:w-16"
+            />
+            <span className="font-script text-3xl leading-none font-normal text-night-ink md:text-4xl">
+              <BrandHeadingText text={brandName} />
+            </span>
           </SmartLink>
           <button
             ref={closeBtnRef}

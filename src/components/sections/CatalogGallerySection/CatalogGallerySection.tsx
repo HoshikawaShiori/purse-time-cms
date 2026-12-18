@@ -256,15 +256,18 @@ export const CatalogGallerySection: React.FC<
                   href={`/product/${encodeURIComponent(item.slug)}`}
                   className="group block"
                 >
-                  <div className="mb-4 aspect-[4/5] overflow-hidden border border-hairline bg-raised transition-colors duration-150 ease-showroom group-hover:border-gold">
-                    <img
-                      src={item.image}
-                      alt={item.alt}
-                      width={900}
-                      height={1125}
-                      loading="lazy"
-                      className="h-full w-full object-cover"
-                    />
+                  <div className="mb-4 border border-hairline bg-surface p-2 transition-colors duration-150 ease-showroom group-hover:border-gold">
+                    <div className="aspect-[4/5] overflow-hidden bg-raised">
+                      <img
+                        src={item.image}
+                        alt={item.alt}
+                        width={900}
+                        height={1125}
+                        loading="lazy"
+                        decoding="async"
+                        className="h-full w-full object-cover"
+                      />
+                    </div>
                   </div>
                   <h2 className="font-serif text-xl leading-[1.3] font-medium text-heading transition-colors duration-150 ease-showroom group-hover:text-accent-ink">
                     {item.title}

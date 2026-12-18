@@ -1,5 +1,6 @@
 import React from 'react';
 import { useShowroom } from '../../context/ShowroomContext';
+import { BrandHeadingText } from '../common/BrandHeadingText';
 import { SmartLink } from '../common/SmartLink';
 
 export const Footer: React.FC = () => {
@@ -14,11 +15,20 @@ export const Footer: React.FC = () => {
           <SmartLink
             href="/"
             aria-label={`${brandName}, back to showroom`}
-            className="inline-block h-16 w-16"
+            className="group inline-flex items-center gap-4"
           >
-            <img src={whiteLogo} alt={brandName} width={512} height={512} className="h-full w-full object-contain" />
+            <img
+              src={whiteLogo}
+              alt={brandName}
+              width={512}
+              height={512}
+              className="h-20 w-20 shrink-0 object-contain md:h-24 md:w-24"
+            />
+            <span className="font-script text-4xl leading-none font-normal text-night-ink transition-colors duration-150 ease-showroom group-hover:text-gold-soft md:text-[2.75rem]">
+              <BrandHeadingText text={brandName} />
+            </span>
           </SmartLink>
-          <p className="mt-4 text-sm text-night-ink-2">
+          <p className="mt-4 max-w-[32ch] text-sm text-night-ink-2">
             {siteSettings?.footerTagline ?? 'Handbag showroom and inquiries'}
           </p>
         </div>

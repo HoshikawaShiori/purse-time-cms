@@ -60,6 +60,13 @@ export const HeroSection: React.FC<SectionComponentProps<HeroContent, HeroSettin
               {content.intro}
             </p>
           )}
+          <a
+            href={sanitizeUrl(content.scrollCueHref || '#about', '#about')}
+            className="group mt-10 hidden items-center gap-3 text-sm font-medium text-hero-ink-2 transition-colors duration-200 ease-showroom hover:text-heading md:inline-flex"
+          >
+            <span className="inline-block h-px w-8 bg-gold transition-[width] duration-200 ease-showroom group-hover:w-12" aria-hidden="true" />
+            <span>{content.scrollCueLabel || 'Explore the showroom'}</span>
+          </a>
         </div>
       </div>
     </section>

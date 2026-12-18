@@ -33,7 +33,9 @@
         "title": "Sculpted in rarity",
         "intro": "A showroom of rare handbags from Hermès, Chanel, Bottega Veneta and Loewe. Browse the pieces, then ask us about the one you want.",
         "image": "https://images.unsplash.com/photo-1584917865442-de89df76afd3?auto=format&fit=crop&w=2000&q=85",
-        "imageAlt": "Red top-handle handbag in polished calfskin with a palladium clasp"
+        "imageAlt": "Red top-handle handbag in polished calfskin with a palladium clasp",
+        "scrollCueLabel": "Explore the showroom",
+        "scrollCueHref": "#about"
       },
       "settings": {
         "anchorId": "top",

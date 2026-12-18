@@ -37,6 +37,7 @@
       },
       "settings": {
         "relatedCount": 3,
+        "enableLightbox": true,
         "dataSource": {
           "entity": "products",
           "relatedLimit": 3

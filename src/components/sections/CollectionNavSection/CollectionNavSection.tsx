@@ -95,6 +95,7 @@ export const CollectionNavSection: React.FC<
                       width={1100}
                       height={1375}
                       loading="lazy"
+                      decoding="async"
                       className="h-full w-full object-cover"
                     />
                   </span>
