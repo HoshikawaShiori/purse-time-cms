@@ -1,5 +1,18 @@
 @import "tailwindcss";
 
+/* Allow explicit [data-theme="dark" | "light"] scoping (for live Light/Dark previews)
+   while keeping automatic prefers-color-scheme support everywhere else. */
+@custom-variant dark {
+  &:where([data-theme="dark"], [data-theme="dark"] *) {
+    @slot;
+  }
+  @media (prefers-color-scheme: dark) {
+    &:where(:not([data-theme="light"]):not([data-theme="light"] *)) {
+      @slot;
+    }
+  }
+}
+
 /* Purse TIME — Tailwind v4 Design Tokens
    Brand Palette (from logo): #D44A6C / #B53555 (Rose Lacquer), #122A55 (Midnight Navy),
    #1A1918 (Obsidian Leather), #B47C2E / #8A5B1C (Burnished Brass)
@@ -9,6 +22,8 @@
 @theme {
   --font-script: "Pinyon Script", cursive;
   --font-serif: "Newsreader", Georgia, serif;
+  --font-sans: "Fira Sans", system-ui, -apple-system, sans-serif;
+  --font-mono: "Fira Code", ui-monospace, SFMono-Regular, monospace;
 
   /* Core Brand Palette */
   --color-rose: #D44A6C;
@@ -82,8 +97,36 @@
   --nav-h: 96px;
 }
 
+[data-theme="light"] {
+  color-scheme: light;
+
+  --bg: #FAF8F5;
+  --surface: #FFFFFF;
+  --raised: #F0EBE2;
+  --subtle: #F4F0E8;
+  --ink: #1A1918;
+  --ink-2: #4E4A45;
+  --ink-3: #6E6861;
+  --heading: #122A55;
+  --accent-ink: #A83252;
+  --gold-ink: #8A5B1C;
+  --error: #B5263B;
+  --hairline: rgba(26, 25, 24, 0.1);
+  --control-line: rgba(18, 42, 85, 0.32);
+
+  --hero-bg: #F4F0E8;
+  --hero-ink: #1A1918;
+  --hero-ink-2: #4E4A45;
+  --hero-scrim-top: rgba(244, 240, 232, 0.88);
+  --hero-scrim-mid: rgba(244, 240, 232, 0.56);
+
+  --btn-bg: #122A55;
+  --btn-bg-hover: #B53555;
+  --btn-ink: #FAF8F5;
+}
+
 @media (prefers-color-scheme: dark) {
-  :root {
+  :root:not([data-theme="light"]) {
     /* Dark Mode — Cohesive Obsidian Leather Ramp */
     --bg: #1A1918;
     --surface: #22211F;
@@ -109,6 +152,34 @@
     --btn-bg-hover: #DFB572;
     --btn-ink: #1A1918;
   }
+}
+
+[data-theme="dark"] {
+  color-scheme: dark;
+
+  --bg: #1A1918;
+  --surface: #22211F;
+  --raised: #2B2926;
+  --subtle: #141312;
+  --ink: #F2EDE4;
+  --ink-2: #B8B1A6;
+  --ink-3: #8F887E;
+  --heading: #FAF8F5;
+  --accent-ink: #EC7A96;
+  --gold-ink: #DFB572;
+  --error: #F2798F;
+  --hairline: rgba(242, 237, 228, 0.1);
+  --control-line: rgba(242, 237, 228, 0.28);
+
+  --hero-bg: #1A1918;
+  --hero-ink: #FAF8F5;
+  --hero-ink-2: #C7C0B5;
+  --hero-scrim-top: rgba(26, 25, 24, 0.88);
+  --hero-scrim-mid: rgba(26, 25, 24, 0.52);
+
+  --btn-bg: #FAF8F5;
+  --btn-bg-hover: #DFB572;
+  --btn-ink: #1A1918;
 }
 
 @media (max-width: 767px) {
@@ -160,8 +231,82 @@
   }
 }
 
+/* Safe rich-text HTML styling for WYSIWYG CMS prose */
+.rich-prose p + p {
+  margin-top: 0.85rem;
+}
+.rich-prose strong,
+.rich-prose b {
+  font-weight: 600;
+  color: inherit;
+}
+.rich-prose em,
+.rich-prose i {
+  font-style: italic;
+}
+.rich-prose u {
+  text-decoration: underline;
+  text-underline-offset: 4px;
+}
+.rich-prose s,
+.rich-prose del {
+  text-decoration: line-through;
+}
+.rich-prose a {
+  color: inherit;
+  text-decoration: underline;
+  text-decoration-color: #B47C2E;
+  text-underline-offset: 4px;
+}
+.rich-prose h2,
+.rich-prose h3,
+.rich-prose h4 {
+  font-family: var(--font-serif);
+  font-weight: 500;
+  line-height: 1.25;
+  margin-top: 1.15rem;
+  margin-bottom: 0.45rem;
+}
+.rich-prose h2 {
+  font-size: 1.45rem;
+}
+.rich-prose h3 {
+  font-size: 1.2rem;
+}
+.rich-prose ul {
+  list-style-type: disc;
+  padding-left: 1.25rem;
+  margin-top: 0.75rem;
+}
+.rich-prose ol {
+  list-style-type: decimal;
+  padding-left: 1.25rem;
+  margin-top: 0.75rem;
+}
+.rich-prose li + li {
+  margin-top: 0.3rem;
+}
+.rich-prose blockquote {
+  border-left: 2px solid #B47C2E;
+  padding-left: 1rem;
+  margin-top: 0.75rem;
+  font-style: italic;
+}
+.rich-prose code {
+  font-family: var(--font-mono);
+  font-size: 0.875em;
+  background: rgba(180, 124, 46, 0.12);
+  padding: 0.1em 0.35em;
+}
+.rich-prose hr {
+  border: 0;
+  border-top: 1px solid var(--hairline);
+  margin: 1.25rem 0;
+}
+
 /* Editorial monograph drop-cap for opening archival prose paragraphs */
-.editorial-dropcap::first-letter {
+.editorial-dropcap::first-letter,
+.rich-prose.editorial-dropcap > p:first-child::first-letter {
   float: left;
   font-family: var(--font-serif);
   font-size: 3.25rem;
@@ -226,11 +371,23 @@
 .logo-unscrolled-dark {
   opacity: 0;
 }
+[data-theme="light"] .logo-unscrolled-light {
+  opacity: 1;
+}
+[data-theme="light"] .logo-unscrolled-dark {
+  opacity: 0;
+}
+[data-theme="dark"] .logo-unscrolled-light {
+  opacity: 0;
+}
+[data-theme="dark"] .logo-unscrolled-dark {
+  opacity: 1;
+}
 @media (prefers-color-scheme: dark) {
-  .logo-unscrolled-light {
+  :root:not([data-theme="light"]) .logo-unscrolled-light {
     opacity: 0;
   }
-  .logo-unscrolled-dark {
+  :root:not([data-theme="light"]) .logo-unscrolled-dark {
     opacity: 1;
   }
 }

@@ -9,12 +9,23 @@ import type {
 import type { CatalogFilterParams, ProductRecord } from '../types/catalog';
 import type { InquiryPayload, InquiryResult, NavigationConfig, SiteSettings } from '../types/site';
 
+export type MediaKind = 'image' | 'video';
+export type MediaStorageProvider = 'local-mock' | 'external-url' | 'cdn';
+
 export interface MediaAsset {
   id: string;
   url: string;
   alt: string;
   width?: number;
   height?: number;
+  kind?: MediaKind;
+  mimeType?: string;
+  fileName?: string;
+  sizeBytes?: number;
+  storageProvider?: MediaStorageProvider;
+  cdnKey?: string;
+  posterUrl?: string;
+  createdAt?: string;
 }
 
 /**

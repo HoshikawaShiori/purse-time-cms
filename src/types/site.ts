@@ -1,8 +1,21 @@
+export type ActionBehavior = 'navigate' | 'scroll_section' | 'open_modal' | 'open_inquiry';
+
 export interface NavLinkItem {
   label: string;
   href: string;
   spyTarget?: string;
-  action?: 'open_inquiry';
+  /** Click behavior: navigate to URL (default), smooth-scroll to a section anchor, open a managed CMS modal, or open the built-in Inquiry modal. */
+  action?: ActionBehavior;
+  /** When action is 'navigate', open link in a new browser tab */
+  targetBlank?: boolean;
+  /** Target section anchor ID when action is 'scroll_section' (e.g. "featured", "contact") */
+  sectionId?: string;
+  /** Target CMS Modal global element ID (or "inquiry") when action is 'open_modal' */
+  modalId?: string;
+  /** Optional short badge or descriptor shown beside the link (e.g. "New", "4 pieces") */
+  badge?: string;
+  /** Optional nested links that render as a dropdown menu (Header) or expandable sub-menu (Side/Mobile Menu) */
+  children?: NavLinkItem[];
 }
 
 export interface NavLinkGroup {
@@ -18,6 +31,41 @@ export interface NavigationConfig {
   footerGroups: NavLinkGroup[];
 }
 
+export type CustomFontFormat = 'woff2' | 'woff' | 'truetype' | 'opentype' | 'stylesheet';
+
+export interface CustomFontAsset {
+  id: string;
+  name: string;
+  sourceType: 'upload' | 'url';
+  url: string;
+  format?: CustomFontFormat;
+  fileName?: string;
+  sizeBytes?: number;
+}
+
+export interface SiteTypographySettings {
+  headingFont?: string;
+  bodyFont?: string;
+  uiFont?: string;
+  baseFontSizePx?: number;
+  customFonts?: CustomFontAsset[];
+}
+
+export interface SiteColorSettings {
+  navy?: string;
+  rose?: string;
+  roseDeep?: string;
+  gold?: string;
+  background?: string;
+  surface?: string;
+  text?: string;
+  mutedText?: string;
+  darkBackground?: string;
+  darkSurface?: string;
+  darkText?: string;
+  darkMutedText?: string;
+}
+
 export interface SiteSettings {
   brandName: string;
   tagline: string;
@@ -31,6 +79,8 @@ export interface SiteSettings {
     white: string;
     color: string;
   };
+  typography?: SiteTypographySettings;
+  colors?: SiteColorSettings;
 }
 
 export interface InquiryPayload {
