@@ -124,7 +124,7 @@ export const InquiryModal: React.FC = () => {
                   <BrandHeadingText text={brandName} />
                 </span>
                 <span className="mt-1 hidden text-xs font-normal text-gold-soft sm:inline">
-                  {inquiryPiece ? 'Piece inquiry' : 'Showroom contact'}
+                  {inquiryPiece ? 'Bag inquiry' : 'Contact us'}
                 </span>
               </div>
             </div>
@@ -147,7 +147,7 @@ export const InquiryModal: React.FC = () => {
           <aside className="flex flex-col justify-between border-b border-night-line bg-night px-6 py-10 text-night-ink md:px-10 md:py-12 lg:border-r lg:border-b-0 lg:px-12 lg:py-16">
             {inquiryPiece ? (
               <div id="inquiryPiece" className="mx-auto w-full max-w-[380px] lg:mx-0">
-                <p className="mb-4 text-xs font-medium text-gold-soft">Selected piece</p>
+                <p className="mb-4 text-xs font-medium text-gold-soft">Selected bag</p>
                 <div className="grid grid-cols-[96px_1fr] items-center gap-4 lg:grid-cols-1 lg:gap-5">
                   <div className="aspect-[4/5] overflow-hidden border border-night-line bg-charcoal">
                     <img
@@ -179,19 +179,19 @@ export const InquiryModal: React.FC = () => {
                   height={512}
                   className="mb-6 h-24 w-24 object-contain opacity-95 md:h-28 md:w-28"
                 />
-                <p className="mb-3 text-xs font-medium text-gold-soft">Direct showroom correspondence</p>
+                <p className="mb-3 text-xs font-medium text-gold-soft">Direct email contact</p>
                 <h2 className="pl-1 font-script text-[clamp(3rem,2.2rem+2.6vw,4.75rem)] leading-[1.06] font-normal text-night-ink text-balance md:pl-0">
                   <BrandHeadingText text={brandName} />
                 </h2>
                 <p className="mt-5 max-w-[38ch] text-base leading-[1.7] text-night-ink-2">
-                  Tell us which handbag caught your eye, or describe the house, silhouette, or leather
-                  you are looking for. Every inquiry is answered directly by email.
+                  Tell us which handbag caught your eye, or what brand, style, or color you are
+                  looking for. We reply directly by email.
                 </p>
               </div>
             )}
 
             <div className="mt-8 border-t border-night-line pt-5 text-xs text-night-ink-2 lg:mt-12">
-              <p>{siteSettings?.modalFooterRight ?? 'Direct email inquiries only · No online checkout'}</p>
+              <p>{siteSettings?.modalFooterRight ?? 'Direct email replies only · No online checkout'}</p>
             </div>
           </aside>
 
@@ -204,11 +204,11 @@ export const InquiryModal: React.FC = () => {
                     id="inquiryTitle"
                     className="pl-1 font-script text-[clamp(2.75rem,2rem+2vw,4rem)] leading-[1.08] font-normal text-heading text-balance md:pl-0"
                   >
-                    {inquiryPiece ? `Inquire about the ${inquiryPiece.fullName}` : 'Send an inquiry'}
+                    {inquiryPiece ? `Ask about the ${inquiryPiece.fullName}` : 'Send an inquiry'}
                   </h2>
                   <p id="inquiryLead" className="mt-3 text-base text-ink-2">
                     {inquiryPiece
-                      ? 'This piece is attached to your message. We reply by email.'
+                      ? 'This bag is attached to your message. We reply by email.'
                       : 'Leave your details and a short note. We will reply directly by email.'}
                   </p>
 
@@ -224,6 +224,7 @@ export const InquiryModal: React.FC = () => {
                         type="text"
                         autoComplete="name"
                         required
+                        placeholder="Your full name"
                         value={name}
                         aria-invalid={nameError || undefined}
                         aria-describedby="errorName"
@@ -250,6 +251,7 @@ export const InquiryModal: React.FC = () => {
                         autoComplete="email"
                         inputMode="email"
                         required
+                        placeholder="you@example.com"
                         value={email}
                         aria-invalid={emailError || undefined}
                         aria-describedby="errorEmail"
@@ -272,6 +274,7 @@ export const InquiryModal: React.FC = () => {
                         id="fieldMessage"
                         name="message"
                         rows={4}
+                        placeholder="Ask about condition, measurements, straps, or availability…"
                         value={message}
                         onChange={(e) => setMessage(e.target.value)}
                         className={`${inputClass} min-h-28 resize-y`}

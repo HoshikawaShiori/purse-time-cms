@@ -1,7 +1,9 @@
 import React, { useEffect, useRef, useState } from 'react';
+import { ScopedElementFrame } from '../components/common/ScopedElementFrame';
+import { SectionWithHtmlOverride } from '../components/common/SectionWithHtmlOverride';
 import { UnknownElementFallback } from '../components/common/StateFeedback';
-import { resolveSectionComponent } from '../registry/sectionRegistry';
-import type { PageElementInstance } from '../types/cms';
+import { isRegisteredComponentKey } from '../registry/sectionRegistry';
+import type { ElementThemeOverride, PageElementInstance } from '../types/cms';
 
 /**
  * Lazy scroll-reveal wrapper for below-the-fold CMS sections.
@@ -90,6 +92,12 @@ class SectionErrorBoundary extends React.Component<SectionBoundaryProps, Section
 
 interface PageRendererProps {
   elements: PageElementInstance[];
+  /** Optional editor-only props to enable click-to-select directly on the live preview canvas. */
+  selectedElementId?: string | null;
+  onSelectElement?: (id: string) => void;
+  elementLabels?: Record<string, string>;
+  /** Skips scroll-reveal observer (recommended inside preview iframes). */
+  disableReveal?: boolean;
 }
 
 /**
@@ -98,8 +106,16 @@ interface PageRendererProps {
  * - Sorts deterministically by `position`
  * - Supports multiple independent instances of the same `componentKey`
  * - Handles unknown keys and invalid configs safely
+ * - When `onSelectElement` is supplied (Admin Page Editor only), wraps each section
+ *   with an unobtrusive click-to-select ring and section label pill.
  */
-export const PageRenderer: React.FC<PageRendererProps> = ({ elements }) => {
+export const PageRenderer: React.FC<PageRendererProps> = ({
+  elements,
+  selectedElementId,
+  onSelectElement,
+  elementLabels,
+  disableReveal = false,
+}) => {
   const ordered = [...elements]
     .filter((el) => el.isEnabled)
     .sort((a, b) => a.position - b.position);
@@ -119,8 +135,7 @@ export const PageRenderer: React.FC<PageRendererProps> = ({ elements }) => {
   return (
     <>
       {ordered.map((instance, idx) => {
-        const Component = resolveSectionComponent(instance.componentKey);
-        if (!Component) {
+        if (!isRegisteredComponentKey(instance.componentKey)) {
           return (
             <UnknownElementFallback
               key={instance.id}
@@ -134,6 +149,75 @@ export const PageRenderer: React.FC<PageRendererProps> = ({ elements }) => {
           instance.content && typeof instance.content === 'object' ? instance.content : {};
         const safeSettings =
           instance.settings && typeof instance.settings === 'object' ? instance.settings : {};
+        const customCss =
+          typeof safeSettings.customCss === 'string' ? safeSettings.customCss : undefined;
+        const themeOverride =
+          safeSettings.themeOverride && typeof safeSettings.themeOverride === 'object'
+            ? (safeSettings.themeOverride as ElementThemeOverride)
+            : undefined;
+
+        const rendered = (
+          <ScopedElementFrame
+            instanceId={instance.id}
+            customCss={customCss}
+            themeOverride={themeOverride}
+          >
+            <SectionWithHtmlOverride
+              componentKey={instance.componentKey}
+              instanceId={instance.id}
+              content={safeContent}
+              settings={safeSettings}
+            />
+          </ScopedElementFrame>
+        );
+
+        if (onSelectElement) {
+          const isSelected = selectedElementId === instance.id;
+          const label = elementLabels?.[instance.id] ?? instance.componentKey;
+          return (
+            <SectionErrorBoundary
+              key={instance.id}
+              instanceId={instance.id}
+              componentKey={instance.componentKey}
+            >
+              <div
+                role="button"
+                tabIndex={0}
+                aria-label={`Edit ${label} section`}
+                onClick={(e) => {
+                  const target = e.target as HTMLElement | null;
+                  if (target?.closest('a')) {
+                    e.preventDefault();
+                  }
+                  onSelectElement(instance.id);
+                }}
+                onKeyDown={(e) => {
+                  if (e.key === 'Enter' || e.key === ' ') {
+                    e.preventDefault();
+                    onSelectElement(instance.id);
+                  }
+                }}
+                className={`group/canvas relative cursor-pointer transition-shadow ${
+                  isSelected
+                    ? 'z-10 outline-2 -outline-offset-2 outline-[#B53555]'
+                    : 'hover:outline-2 hover:-outline-offset-2 hover:outline-[#B47C2E]/70'
+                }`}
+              >
+                <span
+                  aria-hidden="true"
+                  className={`pointer-events-none absolute top-2 left-2 z-20 px-2.5 py-1 font-sans text-[11px] font-medium shadow-sm transition-opacity ${
+                    isSelected
+                      ? 'bg-[#B53555] text-white opacity-100'
+                      : 'bg-[#122A55]/90 text-white opacity-0 group-hover/canvas:opacity-100'
+                  }`}
+                >
+                  {label} {isSelected ? '· Editing' : '· Click to edit'}
+                </span>
+                <div className="pointer-events-none">{rendered}</div>
+              </div>
+            </SectionErrorBoundary>
+          );
+        }
 
         return (
           <SectionErrorBoundary
@@ -141,13 +225,7 @@ export const PageRenderer: React.FC<PageRendererProps> = ({ elements }) => {
             instanceId={instance.id}
             componentKey={instance.componentKey}
           >
-            <SectionReveal immediate={idx === 0}>
-              <Component
-                instanceId={instance.id}
-                content={safeContent}
-                settings={safeSettings}
-              />
-            </SectionReveal>
+            <SectionReveal immediate={disableReveal || idx === 0}>{rendered}</SectionReveal>
           </SectionErrorBoundary>
         );
       })}
