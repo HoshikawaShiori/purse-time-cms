@@ -1,7 +1,7 @@
 import { env } from '../../config/env';
 import { deleteMediaBlob, isIndexedDbMediaUrl, saveMediaBlob } from '../../shared/mediaBlobStore';
 import type { CustomFontAsset, CustomFontFormat } from '../../types/site';
-import { httpClient } from '../api/httpClient';
+import { uploadAssetToLiveApi } from './presignedUpload';
 
 const MAX_FONT_BYTES = 10 * 1024 * 1024; // 10 MB
 
@@ -106,15 +106,14 @@ export async function uploadFontFile(
   const id = `font-${Date.now().toString(36)}-${Math.random().toString(36).slice(2, 6)}`;
 
   if (!env.apiStaticJson) {
-    const formData = new FormData();
-    formData.append('file', file);
-    formData.append('kind', 'font');
-    formData.append('name', name);
-    const { data } = await httpClient.post<{ url: string }>('/media/upload', formData, {
-      headers: { 'Content-Type': 'multipart/form-data' },
+    const data = await uploadAssetToLiveApi({
+      file,
+      kind: 'font',
+      name,
+      alt: name,
     });
     return {
-      id,
+      id: data.id || id,
       name,
       sourceType: 'url',
       url: data.url,

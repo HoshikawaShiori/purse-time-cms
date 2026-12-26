@@ -2,7 +2,7 @@ import { env } from '../../config/env';
 import type { MediaAsset, MediaKind } from '../../providers/types';
 import { adminApiProvider } from '../../admin/providers/adminApiProvider';
 import { saveMediaBlob } from '../../shared/mediaBlobStore';
-import { httpClient } from '../api/httpClient';
+import { uploadAssetToLiveApi } from './presignedUpload';
 
 const ALLOWED_VIDEO_TYPES = new Set(['video/mp4', 'video/webm', 'video/ogg']);
 const MAX_IMAGE_BYTES = 25 * 1024 * 1024; // 25 MB
@@ -107,20 +107,15 @@ export const mediaUploadService = {
     options?.onProgress?.(10);
 
     if (!env.apiStaticJson) {
-      const formData = new FormData();
-      formData.append('file', file);
-      formData.append('alt', alt);
-      formData.append('kind', kind);
-
-      const { data } = await httpClient.post<MediaAsset>('/media/upload', formData, {
-        headers: { 'Content-Type': 'multipart/form-data' },
-        onUploadProgress: (evt) => {
-          if (evt.total && options?.onProgress) {
-            options.onProgress(Math.min(99, Math.round((evt.loaded / evt.total) * 100)));
-          }
-        },
+      const dimensions = kind === 'image' ? await readImageDimensions(file) : {};
+      const data = await uploadAssetToLiveApi({
+        file,
+        kind,
+        alt,
+        width: dimensions.width,
+        height: dimensions.height,
+        onProgress: options?.onProgress,
       });
-      options?.onProgress?.(100);
       return {
         ...data,
         kind: data.kind ?? kind,
