@@ -153,6 +153,8 @@ export interface GraphqlRuntimeContext {
   searchParams?: URLSearchParams | null;
   page?: number;
   pageSize?: number;
+  /** Set false when the caller fetches the full flat list and paginates client-side. */
+  includePaginationVars?: boolean;
   filters?: CatalogFilterParams;
 }
 
@@ -243,11 +245,16 @@ export function buildProductsGraphqlRequest(
     variables[map.ids] = selectedIds;
     declaredTypes[map.ids] = 'string_list';
   }
-  if (map.page && (ctx?.page !== undefined || dataSource?.enablePagination)) {
+  const includePagination = ctx?.includePaginationVars !== false;
+  if (includePagination && map.page && (ctx?.page !== undefined || dataSource?.enablePagination)) {
     variables[map.page] = ctx?.page ?? 1;
     declaredTypes[map.page] = 'number';
   }
-  if (map.pageSize && (ctx?.pageSize !== undefined || dataSource?.enablePagination)) {
+  if (
+    includePagination &&
+    map.pageSize &&
+    (ctx?.pageSize !== undefined || dataSource?.enablePagination)
+  ) {
     variables[map.pageSize] = ctx?.pageSize ?? dataSource?.pageSize ?? 6;
     declaredTypes[map.pageSize] = 'number';
   }

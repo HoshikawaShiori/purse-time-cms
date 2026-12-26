@@ -129,23 +129,13 @@ export const CustomElementSection: React.FC<CustomElementSectionProps> = ({
             {
               routeSlug: pageDynamic.slugParam,
               searchParams: inAdminPreview ? null : searchParams,
-              page: localPage,
-              pageSize: Number(settings?.pageSize ?? dataSource?.pageSize ?? 6) || 6,
+              includePaginationVars: false,
               filters: collectionFilters,
             },
             false
           ) ?? undefined)
         : undefined,
-    [
-      mode,
-      dataSource,
-      pageDynamic.slugParam,
-      inAdminPreview,
-      searchParams,
-      localPage,
-      settings?.pageSize,
-      collectionFilters,
-    ]
+    [mode, dataSource, pageDynamic.slugParam, inAdminPreview, searchParams, collectionFilters]
   );
 
   const { items: collectionItems } = useProductsQuery(

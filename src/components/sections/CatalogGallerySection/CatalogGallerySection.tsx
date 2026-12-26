@@ -183,23 +183,12 @@ export const CatalogGallerySection: React.FC<
         {
           routeSlug: pageDynamic.slugParam,
           searchParams: inAdminPreview ? null : searchParams,
-          page: canSyncUrl ? (urlQuery.page ?? localPage) : localPage,
-          pageSize,
+          includePaginationVars: false,
           filters: effectiveFilters,
         },
         true
       ) ?? undefined,
-    [
-      dataSource,
-      pageDynamic.slugParam,
-      inAdminPreview,
-      searchParams,
-      canSyncUrl,
-      urlQuery.page,
-      localPage,
-      pageSize,
-      effectiveFilters,
-    ]
+    [dataSource, pageDynamic.slugParam, inAdminPreview, searchParams, effectiveFilters]
   );
 
   const { items, loading, error, refetch } = useProductsQuery(
