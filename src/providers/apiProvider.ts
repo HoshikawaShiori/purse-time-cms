@@ -1,9 +1,11 @@
 import { env } from '../config/env';
-import { ApiRequestError, httpClient } from '../services/api/httpClient';
+import { httpClient, ApiRequestError } from '../services/api/httpClient';
+import { readMockOverlay } from '../shared/mockStore';
 import type { CatalogFilterParams, ProductRecord } from '../types/catalog';
 import type {
   ElementPreset,
   ElementTypeDefinition,
+  GlobalElementRecord,
   PageElementInstance,
   PageRecord,
   PageRevision,
@@ -11,6 +13,8 @@ import type {
 } from '../types/cms';
 import type { InquiryPayload, InquiryResult, NavigationConfig, SiteSettings } from '../types/site';
 import { applyProductQuery, normalizeSlug } from '../utils/catalogQuery';
+import { isDynamicSlugPattern, matchDynamicPageSlug } from '../utils/dynamicRouteMatch';
+import { applyExtraGraphqlVariables } from '../utils/graphqlVariables';
 import type { DataProvider, MediaAsset } from './types';
 
 const isBrowser = typeof window !== 'undefined';
@@ -18,10 +22,40 @@ const pageCache = new Map<string, ResolvedPage | null>();
 const pageInFlight = new Map<string, Promise<ResolvedPage | null>>();
 let productsRawCache: ProductRecord[] | null = null;
 let productsRawInFlight: Promise<ProductRecord[]> | null = null;
+let globalElementsCache: GlobalElementRecord[] | null = null;
+
+export function invalidateApiCache(): void {
+  pageCache.clear();
+  pageInFlight.clear();
+  productsRawCache = null;
+  productsRawInFlight = null;
+  globalElementsCache = null;
+}
 
 export function peekCachedPageBySlug(slug: string): ResolvedPage | null | undefined {
   if (!isBrowser) return undefined;
-  return pageCache.get(normalizeSlug(slug));
+  const normalized = normalizeSlug(slug);
+  if (env.apiStaticJson) {
+    const overlay = readMockOverlay();
+    const overridden = overlay.resolvedPages?.[normalized];
+    if (overridden) {
+      return overridden.page.status === 'published' ? overridden : null;
+    }
+    if (overlay.resolvedPages) {
+      for (const [pattern, resolved] of Object.entries(overlay.resolvedPages)) {
+        if (resolved.page.status !== 'published' || !isDynamicSlugPattern(pattern)) continue;
+        const matched = matchDynamicPageSlug(pattern, normalized);
+        if (matched) {
+          return {
+            ...resolved,
+            matchedParams: matched.params,
+            matchedSlugValue: matched.slugValue,
+          };
+        }
+      }
+    }
+  }
+  return pageCache.get(normalized);
 }
 
 function endpoint(path: string): string {
@@ -29,8 +63,12 @@ function endpoint(path: string): string {
 }
 
 async function fetchAllProductsStatic(): Promise<ProductRecord[]> {
-  if (isBrowser && productsRawCache) return productsRawCache;
-  if (isBrowser && productsRawInFlight) return productsRawInFlight;
+  if (isBrowser) {
+    const overlay = readMockOverlay();
+    if (overlay.products) return overlay.products;
+    if (productsRawCache) return productsRawCache;
+    if (productsRawInFlight) return productsRawInFlight;
+  }
   const req = httpClient
     .get<ProductRecord[]>('/products.json')
     .then(({ data }) => {
@@ -44,6 +82,40 @@ async function fetchAllProductsStatic(): Promise<ProductRecord[]> {
   return req;
 }
 
+const REQUIRED_GLOBAL_SLOTS = ['header', 'menu', 'footer', 'modal'] as const;
+
+export async function fetchGlobalElements(): Promise<GlobalElementRecord[]> {
+  const path = env.apiStaticJson ? '/admin/global-elements.json' : '/global-elements';
+  if (isBrowser && env.apiStaticJson) {
+    const overlay = readMockOverlay();
+    if (overlay.globalElements) {
+      const missingSlots = REQUIRED_GLOBAL_SLOTS.filter(
+        (slot) => !overlay.globalElements!.some((item) => item.slot === slot)
+      );
+      if (missingSlots.length === 0) {
+        return overlay.globalElements;
+      }
+      try {
+        const { data } = await httpClient.get<GlobalElementRecord[]>(path);
+        const toAdd = data.filter((item) =>
+          missingSlots.includes(item.slot as (typeof REQUIRED_GLOBAL_SLOTS)[number])
+        );
+        return [...overlay.globalElements, ...toAdd];
+      } catch {
+        return overlay.globalElements;
+      }
+    }
+  }
+  if (isBrowser && globalElementsCache) return globalElementsCache;
+  try {
+    const { data } = await httpClient.get<GlobalElementRecord[]>(path);
+    if (isBrowser) globalElementsCache = data;
+    return data;
+  } catch {
+    return [];
+  }
+}
+
 /**
  * Single production-ready Axios provider.
  * - With `VITE_API_STATIC_JSON=true` (temporary mock production): fetches static JSON
@@ -52,6 +124,10 @@ async function fetchAllProductsStatic(): Promise<ProductRecord[]> {
  */
 export const apiProvider: DataProvider = {
   async listPublishedPages() {
+    if (isBrowser && env.apiStaticJson) {
+      const overlay = readMockOverlay();
+      if (overlay.pages) return overlay.pages.filter((p) => p.status === 'published');
+    }
     const { data } = await httpClient.get<PageRecord[]>(endpoint('/pages'), {
       params: env.apiStaticJson ? undefined : { status: 'published' },
     });
@@ -60,6 +136,26 @@ export const apiProvider: DataProvider = {
 
   async getPublishedPageBySlug(slug: string) {
     const normalized = normalizeSlug(slug);
+    if (isBrowser && env.apiStaticJson) {
+      const overlay = readMockOverlay();
+      const overridden = overlay.resolvedPages?.[normalized];
+      if (overridden) {
+        return overridden.page.status === 'published' ? overridden : null;
+      }
+      if (overlay.resolvedPages) {
+        for (const [pattern, resolved] of Object.entries(overlay.resolvedPages)) {
+          if (resolved.page.status !== 'published' || !isDynamicSlugPattern(pattern)) continue;
+          const matched = matchDynamicPageSlug(pattern, normalized);
+          if (matched) {
+            return {
+              ...resolved,
+              matchedParams: matched.params,
+              matchedSlugValue: matched.slugValue,
+            };
+          }
+        }
+      }
+    }
     if (isBrowser && pageCache.has(normalized)) {
       return pageCache.get(normalized) ?? null;
     }
@@ -67,7 +163,14 @@ export const apiProvider: DataProvider = {
       return pageInFlight.get(normalized)!;
     }
 
-    const slugSegment = normalized === '/' ? 'home' : encodeURIComponent(normalized.replace(/^\//, ''));
+    const slugSegment =
+      normalized === '/'
+        ? 'home'
+        : normalized
+            .replace(/^\//, '')
+            .split('/')
+            .map((part) => encodeURIComponent(part))
+            .join('/');
     const req = (async (): Promise<ResolvedPage | null> => {
       try {
         const { data } = await httpClient.get<ResolvedPage>(endpoint(`/pages/${slugSegment}`), {
@@ -78,6 +181,27 @@ export const apiProvider: DataProvider = {
         return result;
       } catch (err) {
         if (err instanceof ApiRequestError && err.status === 404) {
+          // Fallback: match published dynamic `:slug` pages (e.g. `/testpage/:slug`)
+          try {
+            const publishedPages = await apiProvider.listPublishedPages();
+            for (const candidate of publishedPages) {
+              if (!isDynamicSlugPattern(candidate.slug)) continue;
+              const matched = matchDynamicPageSlug(candidate.slug, normalized);
+              if (!matched) continue;
+              const base = await apiProvider.getPublishedPageBySlug(candidate.slug);
+              if (base) {
+                const dynResult: ResolvedPage = {
+                  ...base,
+                  matchedParams: matched.params,
+                  matchedSlugValue: matched.slugValue,
+                };
+                if (isBrowser) pageCache.set(normalized, dynResult);
+                return dynResult;
+              }
+            }
+          } catch {
+            /* ignore fallback lookup failure */
+          }
           if (isBrowser) pageCache.set(normalized, null);
           return null;
         }
@@ -151,9 +275,21 @@ export const apiProvider: DataProvider = {
   async listProducts(filters?: CatalogFilterParams) {
     if (env.apiStaticJson) {
       const data = await fetchAllProductsStatic();
-      return applyProductQuery(data, filters);
+      const baseFiltered = applyProductQuery(data, filters);
+      return applyExtraGraphqlVariables(baseFiltered, filters?.graphql?.variables);
     }
-    const { data } = await httpClient.get<ProductRecord[]>('/products', { params: filters });
+    if (env.graphqlEndpoint && filters?.graphql) {
+      const { data } = await httpClient.post<{
+        data?: { products?: ProductRecord[] };
+        errors?: Array<{ message: string }>;
+      }>(env.graphqlEndpoint, filters.graphql);
+      if (data?.errors?.length) {
+        throw new Error(data.errors[0].message);
+      }
+      return data?.data?.products ?? [];
+    }
+    const { graphql: _ignored, ...restParams } = filters ?? {};
+    const { data } = await httpClient.get<ProductRecord[]>('/products', { params: restParams });
     return data;
   },
 
@@ -194,11 +330,19 @@ export const apiProvider: DataProvider = {
   },
 
   async getNavigation() {
+    if (isBrowser && env.apiStaticJson) {
+      const overlay = readMockOverlay();
+      if (overlay.navigation) return overlay.navigation;
+    }
     const { data } = await httpClient.get<NavigationConfig>(endpoint('/navigation'));
     return data;
   },
 
   async getSiteSettings() {
+    if (isBrowser && env.apiStaticJson) {
+      const overlay = readMockOverlay();
+      if (overlay.siteSettings) return overlay.siteSettings;
+    }
     const { data } = await httpClient.get<SiteSettings>(endpoint('/site-settings'));
     return data;
   },

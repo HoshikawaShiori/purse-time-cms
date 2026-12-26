@@ -2,6 +2,7 @@ import { useCallback, useEffect, useState } from 'react';
 import { catalogService } from '../services/catalog/catalogService';
 import type { CatalogFilterParams, ProductRecord } from '../types/catalog';
 import { applyProductQuery } from '../utils/catalogQuery';
+import { applyExtraGraphqlVariables } from '../utils/graphqlVariables';
 
 interface ProductsQueryResult {
   items: ProductRecord[];
@@ -19,10 +20,25 @@ export function useProductsQuery(
   params: CatalogFilterParams,
   ssrSeed?: ProductRecord[]
 ): ProductsQueryResult {
-  const { maison, silhouette, hardware, featuredOnly, sort, limit, excludeId } = params;
+  const {
+    maison,
+    silhouette,
+    hardware,
+    search,
+    featuredOnly,
+    selectedIds,
+    sort,
+    limit,
+    excludeId,
+    graphql,
+  } = params;
+  const selectedKey = selectedIds?.join(',') ?? '';
+  const graphqlKey = graphql ? JSON.stringify(graphql) : '';
 
   const [items, setItems] = useState<ProductRecord[]>(() =>
-    ssrSeed && ssrSeed.length > 0 ? applyProductQuery(ssrSeed, params) : []
+    ssrSeed && ssrSeed.length > 0
+      ? applyExtraGraphqlVariables(applyProductQuery(ssrSeed, params), graphql?.variables)
+      : []
   );
   const [loading, setLoading] = useState(!(ssrSeed && ssrSeed.length > 0));
   const [error, setError] = useState<string | null>(null);
@@ -36,7 +52,18 @@ export function useProductsQuery(
     setError(null);
 
     catalogService
-      .listProducts({ maison, silhouette, hardware, featuredOnly, sort, limit, excludeId })
+      .listProducts({
+        maison,
+        silhouette,
+        hardware,
+        search,
+        featuredOnly,
+        selectedIds: selectedKey ? selectedKey.split(',') : undefined,
+        sort,
+        limit,
+        excludeId,
+        graphql,
+      })
       .then((data) => {
         if (!active) return;
         setItems(data);
@@ -52,7 +79,8 @@ export function useProductsQuery(
     return () => {
       active = false;
     };
-  }, [maison, silhouette, hardware, featuredOnly, sort, limit, excludeId, version]);
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, [maison, silhouette, hardware, search, featuredOnly, selectedKey, sort, limit, excludeId, graphqlKey, version]);
 
   return { items, loading, error, refetch };
 }

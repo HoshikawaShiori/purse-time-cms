@@ -1,6 +1,7 @@
 /**
- * Validates CMS-provided URLs to block unsafe schemes (e.g. javascript:, vbscript:).
- * Allows relative paths, hash anchors, http(s) URLs, and safe inline image data URIs.
+ * Validates CMS-provided URLs to block unsafe schemes (e.g. javascript:, vbscript:, data:text/html).
+ * Allows relative paths, hash anchors, http(s)/mailto URLs, IndexedDB media refs, blob URLs,
+ * and safe raster image data URIs.
  */
 export function sanitizeUrl(raw?: string | null, fallback = '#'): string {
   if (!raw || typeof raw !== 'string') return fallback;
@@ -13,6 +14,18 @@ export function sanitizeUrl(raw?: string | null, fallback = '#'): string {
     trimmed.startsWith('./') ||
     trimmed.startsWith('../')
   ) {
+    return trimmed;
+  }
+
+  if (/^idb:\/\/media\/[a-zA-Z0-9_-]+$/.test(trimmed)) {
+    return trimmed;
+  }
+
+  if (trimmed.startsWith('blob:')) {
+    return trimmed;
+  }
+
+  if (/^data:image\/(png|jpe?g|gif|webp|avif);base64,/i.test(trimmed)) {
     return trimmed;
   }
 
