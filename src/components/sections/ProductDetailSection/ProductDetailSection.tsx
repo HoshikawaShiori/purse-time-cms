@@ -1,6 +1,7 @@
 import React, { useEffect, useRef, useState } from 'react';
 import { useParams, useSearchParams } from 'react-router-dom';
 import { env } from '../../../config/env';
+import { usePageDynamicData } from '../../../context/PageDynamicDataContext';
 import { useShowroom } from '../../../context/ShowroomContext';
 import { useProductsQuery } from '../../../hooks/useProductsQuery';
 import { SeoHead } from '../../../seo/SeoHead';
@@ -8,6 +9,8 @@ import { catalogService } from '../../../services/catalog/catalogService';
 import type { ProductRecord } from '../../../types/catalog';
 import type { ProductDetailContent, ProductDetailSettings } from '../../../types/cms';
 import { ArrowLeftIcon, ArrowRightIcon, CloseIcon, ExpandIcon } from '../../common/Icons';
+import { MediaImg } from '../../common/MediaImg';
+import { RichProse } from '../../common/RichProse';
 import { SmartLink } from '../../common/SmartLink';
 import type { SectionComponentProps } from '../HeroSection/HeroSection';
 
@@ -20,19 +23,30 @@ export const ProductDetailSection: React.FC<
   SectionComponentProps<ProductDetailContent, ProductDetailSettings>
 > = ({ instanceId, content, settings }) => {
   const { ssrProducts, openInquiry } = useShowroom();
+  const pageDynamic = usePageDynamicData();
   const { slug: paramSlug } = useParams<{ slug?: string }>();
   const [searchParams] = useSearchParams();
-  const requestedSlug = (paramSlug || searchParams.get('slug') || '')
+  const itemQueryParam = settings?.dataSource?.queryVariables?.enabled
+    ? `${settings.dataSource.queryVariables.prefix ?? ''}${settings.dataSource.queryVariables.itemParam || 'slug'}`
+    : 'slug';
+  const requestedSlug = (
+    pageDynamic.slugParam ||
+    paramSlug ||
+    searchParams.get(itemQueryParam) ||
+    searchParams.get('slug') ||
+    ''
+  )
     .trim()
     .toLowerCase()
     .replace(/^\/+|\/+$/g, '');
 
   const initialPiece =
-    ssrProducts && ssrProducts.length > 0
+    pageDynamic.product ??
+    (ssrProducts && ssrProducts.length > 0
       ? ssrProducts.find((item) => item.slug.toLowerCase() === requestedSlug) ||
         ssrProducts.find((item) => item.id.toLowerCase() === requestedSlug) ||
         ssrProducts[0]
-      : null;
+      : null);
 
   const [piece, setPiece] = useState<ProductRecord | null>(initialPiece);
   const [loading, setLoading] = useState(!initialPiece);
@@ -114,7 +128,7 @@ export const ProductDetailSection: React.FC<
     return (
       <section className="pt-[calc(var(--nav-h)+56px)] pb-24" role="alert">
         <div className="mx-auto w-full max-w-[1304px] px-6 md:px-8">
-          <h1 className="font-script text-4xl font-normal text-heading">Unable to load piece</h1>
+          <h1 className="font-script text-4xl font-normal text-heading">Could not load bag</h1>
           <p className="mt-4 text-ink-2">{error}</p>
         </div>
       </section>
@@ -125,7 +139,7 @@ export const ProductDetailSection: React.FC<
     return (
       <section className="pt-[calc(var(--nav-h)+56px)] pb-24" aria-busy="true">
         <div className="mx-auto w-full max-w-[1304px] px-6 md:px-8">
-          <p className="text-base text-ink-2">Loading handbag dossier…</p>
+          <p className="text-base text-ink-2">Loading bag details…</p>
         </div>
       </section>
     );
@@ -135,13 +149,13 @@ export const ProductDetailSection: React.FC<
     return (
       <section className="pt-[calc(var(--nav-h)+56px)] pb-24">
         <div className="mx-auto w-full max-w-[1304px] px-6 md:px-8">
-          <h1 className="font-script text-4xl font-normal text-heading">Piece not found</h1>
-          <p className="mt-4 text-ink-2">This handbag is no longer in the showroom catalog.</p>
+          <h1 className="font-script text-4xl font-normal text-heading">Bag not found</h1>
+          <p className="mt-4 text-ink-2">This handbag is no longer available.</p>
           <SmartLink
             href="/gallery"
             className="mt-6 inline-flex min-h-11 items-center gap-2 font-medium text-heading underline decoration-gold decoration-[1px] underline-offset-[6px]"
           >
-            Browse available pieces
+            Browse all bags
           </SmartLink>
         </div>
       </section>
@@ -180,7 +194,7 @@ export const ProductDetailSection: React.FC<
   };
 
   const specRows: Array<[string, string]> = [
-    ['Maison', piece.maison],
+    ['Brand', piece.maison],
     ['Material', piece.material],
     ['Hardware', piece.hardware],
     ['Origin & year', piece.origin],
@@ -205,22 +219,22 @@ export const ProductDetailSection: React.FC<
 
       <section
         aria-labelledby={headingId}
-        className="pt-[calc(var(--nav-h)+32px)] pb-20 md:pt-[calc(var(--nav-h)+56px)] md:pb-24 lg:pb-32"
+        className="pt-product-detail pt-section pt-[calc(var(--nav-h)+32px)] pb-20 md:pt-[calc(var(--nav-h)+56px)] md:pb-24 lg:pb-32"
       >
-        <div className="mx-auto w-full max-w-[1304px] px-6 md:px-8">
-          <nav className="mb-6 md:mb-8" aria-label="Breadcrumb">
+        <div className="pt-container mx-auto w-full max-w-[1304px] px-6 md:px-8">
+          <nav className="pt-breadcrumb mb-6 md:mb-8" aria-label="Breadcrumb">
             <SmartLink
               href={content.backHref || '/gallery'}
               className="group inline-flex min-h-11 items-center gap-2 text-sm font-medium text-ink-2 transition-colors duration-150 hover:text-accent-ink"
             >
               <ArrowLeftIcon className="transition-transform duration-150 ease-showroom group-hover:-translate-x-1" />
-              {content.backLabel || 'Back to collection gallery'}
+              {content.backLabel || 'Back to all bags'}
             </SmartLink>
           </nav>
 
           <div className="grid grid-cols-1 items-start gap-12 lg:grid-cols-[minmax(0,7fr)_minmax(0,5fr)] lg:gap-16">
             <div
-              id="productGallery"
+              id={`${instanceId}-gallery`}
               role="region"
               aria-roledescription="image gallery"
               aria-label="Product photographs"
@@ -228,26 +242,26 @@ export const ProductDetailSection: React.FC<
               onKeyDown={handleKeyDown}
               className="grid gap-4"
             >
-              <div className="border border-hairline bg-surface p-2 md:p-3">
+              <div className="pt-gallery-main border border-hairline bg-surface p-2 md:p-3">
                 <div className="relative aspect-[4/5] overflow-hidden border border-gold/25 bg-raised">
                   {enableLightbox ? (
                     <button
                       ref={openTriggerRef}
                       type="button"
-                      id="galleryOpenLightbox"
+                      id={`${instanceId}-open-lightbox`}
                       aria-label={`Open full-screen view of ${activePhoto.alt}`}
                       onClick={() => setLightboxOpen(true)}
                       className="group relative block h-full w-full cursor-zoom-in text-left focus-visible:outline-2 focus-visible:outline-offset-[-2px] focus-visible:outline-rose"
                     >
-                      <img
-                        id="galleryMainImg"
+                      <MediaImg
+                        id={`${instanceId}-main-img`}
                         src={activePhoto.src}
                         alt={activePhoto.alt}
                         width={1400}
                         height={1750}
                         {...({ fetchpriority: 'high' } as Record<string, string>)}
                         style={activePhoto.pos ? { objectPosition: activePhoto.pos } : undefined}
-                        className="h-full w-full object-cover transition-opacity duration-150 ease-showroom"
+                        className="pt-gallery-img h-full w-full object-cover transition-opacity duration-150 ease-showroom"
                       />
                       <span
                         aria-hidden="true"
@@ -258,21 +272,21 @@ export const ProductDetailSection: React.FC<
                       </span>
                     </button>
                   ) : (
-                    <img
-                      id="galleryMainImg"
+                    <MediaImg
+                      id={`${instanceId}-main-img`}
                       src={activePhoto.src}
                       alt={activePhoto.alt}
                       width={1400}
                       height={1750}
                       {...({ fetchpriority: 'high' } as Record<string, string>)}
                       style={activePhoto.pos ? { objectPosition: activePhoto.pos } : undefined}
-                      className="h-full w-full object-cover transition-opacity duration-150 ease-showroom"
+                      className="pt-gallery-img h-full w-full object-cover transition-opacity duration-150 ease-showroom"
                     />
                   )}
-                  <div className="absolute right-4 bottom-4 flex items-center gap-2 border border-gold/35 bg-[#FAF8F5]/92 p-1.5 text-charcoal backdrop-blur-sm">
+                  <div className="pt-gallery-controls absolute right-4 bottom-4 flex items-center gap-2 border border-gold/35 bg-[#FAF8F5]/92 p-1.5 text-charcoal backdrop-blur-sm">
                     <button
                       type="button"
-                      id="galleryPrev"
+                      id={`${instanceId}-prev`}
                       aria-label="Previous photograph"
                       disabled={activeIndex === 0}
                       onClick={() => setActiveIndex((i) => Math.max(0, i - 1))}
@@ -281,7 +295,7 @@ export const ProductDetailSection: React.FC<
                       <ArrowLeftIcon />
                     </button>
                     <span
-                      id="galleryCounter"
+                      id={`${instanceId}-counter`}
                       aria-live="polite"
                       className="min-w-14 text-center text-xs font-medium text-charcoal"
                     >
@@ -289,7 +303,7 @@ export const ProductDetailSection: React.FC<
                     </span>
                     <button
                       type="button"
-                      id="galleryNext"
+                      id={`${instanceId}-next`}
                       aria-label="Next photograph"
                       disabled={activeIndex === gallery.length - 1}
                       onClick={() => setActiveIndex((i) => Math.min(gallery.length - 1, i + 1))}
@@ -302,10 +316,10 @@ export const ProductDetailSection: React.FC<
               </div>
 
               <ul
-                id="galleryThumbs"
+                id={`${instanceId}-thumbs`}
                 role="list"
                 aria-label="Select a photograph"
-                className="grid grid-cols-4 gap-3"
+                className="pt-thumbs grid grid-cols-4 gap-3"
               >
                 {gallery.map((photo, idx) => {
                   const isActive = idx === activeIndex;
@@ -316,13 +330,13 @@ export const ProductDetailSection: React.FC<
                         aria-label={`View photograph ${idx + 1} of ${gallery.length}: ${photo.alt}`}
                         aria-current={isActive ? 'true' : undefined}
                         onClick={() => setActiveIndex(idx)}
-                        className={`relative block aspect-square w-full cursor-pointer overflow-hidden border bg-raised transition-[border-color,opacity] duration-150 ease-showroom ${
+                        className={`pt-thumb relative block aspect-square w-full cursor-pointer overflow-hidden border bg-raised transition-[border-color,opacity] duration-150 ease-showroom ${
                           isActive
                             ? 'border-rose opacity-100 outline-1 outline-offset-[-2px] outline-rose'
                             : 'border-hairline opacity-70 hover:border-gold hover:opacity-100'
                         }`}
                       >
-                        <img
+                        <MediaImg
                           src={photo.thumb}
                           alt=""
                           width={400}
@@ -338,7 +352,7 @@ export const ProductDetailSection: React.FC<
             </div>
 
             <div className="lg:sticky lg:top-[calc(var(--nav-h)+24px)]">
-              <p className="mb-2 flex flex-wrap items-center gap-2 text-sm text-ink-2">
+              <p className="pt-meta mb-2 flex flex-wrap items-center gap-2 text-sm text-ink-2">
                 <span>{piece.maison}</span>
                 <span aria-hidden="true">·</span>
                 <span>{piece.origin}</span>
@@ -346,24 +360,22 @@ export const ProductDetailSection: React.FC<
 
               <h1
                 id={headingId}
-                className="pl-1 font-script text-[clamp(3rem,2.2rem+2.4vw,4.5rem)] leading-[1.04] font-normal text-heading text-balance md:pl-0"
+                className="pt-title pl-1 font-script text-[clamp(3rem,2.2rem+2.4vw,4.5rem)] leading-[1.04] font-normal text-heading text-balance md:pl-0"
               >
                 {piece.title}
               </h1>
 
-              <div className="mt-4 grid max-w-[48ch] gap-3 text-[0.9375rem] leading-[1.65] text-ink-2">
+              <div className="pt-prose mt-4 grid max-w-[48ch] gap-3 text-[0.9375rem] leading-[1.65] text-ink-2">
                 {piece.description.map((paragraph, i) => (
-                  <p key={i} className={i === 0 ? 'editorial-dropcap' : undefined}>
-                    {paragraph}
-                  </p>
+                  <RichProse key={i} value={paragraph} />
                 ))}
               </div>
 
-              <dl className="mt-6 border-t border-hairline">
+              <dl className="pt-specs mt-6 border-t border-hairline">
                 {specRows.map(([label, value]) => (
                   <div
                     key={label}
-                    className="grid grid-cols-[112px_1fr] gap-3 border-b border-hairline py-3 text-sm md:grid-cols-[140px_1fr] md:gap-4"
+                    className="pt-spec-row grid grid-cols-[112px_1fr] gap-3 border-b border-hairline py-3 text-sm md:grid-cols-[140px_1fr] md:gap-4"
                   >
                     <dt className="text-ink-3">{label}</dt>
                     <dd className="font-medium text-ink">{value}</dd>
@@ -374,16 +386,19 @@ export const ProductDetailSection: React.FC<
               <div className="mt-6 grid justify-items-stretch gap-3 md:justify-items-start">
                 <button
                   type="button"
-                  id="productInquire"
+                  id={`${instanceId}-inquire`}
                   onClick={() => openInquiry(piece)}
-                  className="inline-flex min-h-12 w-full cursor-pointer items-center justify-center bg-btn px-6 text-[0.9375rem] font-medium tracking-[0.01em] text-btn-ink transition-colors duration-150 ease-showroom hover:bg-btn-hover active:scale-[0.98] md:w-auto"
+                  className="pt-cta inline-flex min-h-12 w-full cursor-pointer items-center justify-center bg-btn px-6 text-[0.9375rem] font-medium tracking-[0.01em] text-btn-ink transition-colors duration-150 ease-showroom hover:bg-btn-hover active:scale-[0.98] md:w-auto"
                 >
-                  {content.inquireLabel || 'Inquire about this piece'}
+                  {content.inquireLabel || 'Ask about this bag'}
                 </button>
-                <p className="max-w-[42ch] text-xs text-ink-3">
-                  {content.inquireNote ||
-                    'Nothing is sold online. Your inquiry goes directly to our showroom with this piece attached.'}
-                </p>
+                <RichProse
+                  value={
+                    content.inquireNote ||
+                    'Nothing is sold online. Your message goes straight to our team by email with this bag attached.'
+                  }
+                  className="max-w-[42ch] text-xs text-ink-3"
+                />
               </div>
             </div>
           </div>
@@ -392,36 +407,36 @@ export const ProductDetailSection: React.FC<
 
       {related.length > 0 && (
         <section
-          aria-labelledby="relatedTitle"
-          className="border-t border-hairline bg-subtle py-20 md:py-24 lg:py-32"
+          aria-labelledby={`${instanceId}-related-title`}
+          className="pt-related border-t border-hairline bg-subtle py-20 md:py-24 lg:py-32"
         >
           <div className="mx-auto w-full max-w-[1304px] px-6 md:px-8">
             <div className="mb-8 flex flex-col items-start justify-between gap-4 md:mb-12 md:flex-row md:items-end md:gap-6">
               <h2
-                id="relatedTitle"
+                id={`${instanceId}-related-title`}
                 className="font-script text-[clamp(2.75rem,2rem+2.4vw,4rem)] leading-[1.08] font-normal text-heading text-balance"
               >
-                {content.relatedTitle || 'More from the showroom'}
+                {content.relatedTitle || 'More handbags'}
               </h2>
               <SmartLink
                 href={content.relatedCtaHref || '/gallery'}
                 className="group inline-flex min-h-11 items-center gap-2 font-medium text-heading underline decoration-gold decoration-[1px] underline-offset-[6px] transition-colors duration-150 ease-showroom hover:text-accent-ink hover:decoration-current"
               >
-                {content.relatedCtaLabel || 'View full collection'}
+                {content.relatedCtaLabel || 'View all bags'}
                 <ArrowRightIcon className="transition-transform duration-150 ease-showroom group-hover:translate-x-1" />
               </SmartLink>
             </div>
 
-            <ul id="relatedGrid" role="list" className="grid grid-cols-1 gap-10 md:grid-cols-3 md:gap-8">
+            <ul id={`${instanceId}-related-grid`} role="list" className="grid grid-cols-1 gap-10 md:grid-cols-3 md:gap-8">
               {related.map((item) => (
-                <li key={item.id} className="flex flex-col">
+                <li key={item.id} className="pt-card flex flex-col">
                   <SmartLink
                     href={`/product/${encodeURIComponent(item.slug)}`}
                     className="group flex h-full flex-col"
                   >
                     <div className="mb-4 border border-hairline bg-surface p-2 transition-colors duration-150 ease-showroom group-hover:border-gold">
                       <div className="aspect-[4/5] overflow-hidden bg-raised">
-                        <img
+                        <MediaImg
                           src={item.image}
                           alt={item.fullName}
                           width={900}
@@ -447,7 +462,7 @@ export const ProductDetailSection: React.FC<
       )}
       <dialog
         ref={lightboxRef}
-        id="productLightbox"
+        id={`${instanceId}-lightbox`}
         aria-label={`${piece.fullName} photograph lightbox`}
         onCancel={(e) => {
           e.preventDefault();
@@ -477,7 +492,7 @@ export const ProductDetailSection: React.FC<
             <button
               ref={lightboxCloseRef}
               type="button"
-              id="lightboxClose"
+              id={`${instanceId}-lightbox-close`}
               aria-label="Close photograph lightbox"
               onClick={closeLightbox}
               className="inline-flex h-11 min-w-11 cursor-pointer items-center justify-center gap-2 border border-white/20 px-4 text-sm font-medium text-[#FAF8F5] transition-colors duration-150 ease-showroom hover:border-rose hover:bg-rose hover:text-white"
@@ -495,7 +510,7 @@ export const ProductDetailSection: React.FC<
           >
             <button
               type="button"
-              id="lightboxPrev"
+              id={`${instanceId}-lightbox-prev`}
               aria-label="Previous photograph"
               disabled={activeIndex === 0}
               onClick={() => setActiveIndex((i) => Math.max(0, i - 1))}
@@ -505,8 +520,8 @@ export const ProductDetailSection: React.FC<
             </button>
 
             <figure className="flex max-h-full max-w-full flex-col items-center justify-center gap-3">
-              <img
-                id="lightboxImg"
+              <MediaImg
+                id={`${instanceId}-lightbox-img`}
                 src={activePhoto.src}
                 alt={activePhoto.alt}
                 className="max-h-[calc(100dvh-210px)] max-w-full border border-white/12 object-contain"
@@ -518,7 +533,7 @@ export const ProductDetailSection: React.FC<
 
             <button
               type="button"
-              id="lightboxNext"
+              id={`${instanceId}-lightbox-next`}
               aria-label="Next photograph"
               disabled={activeIndex === gallery.length - 1}
               onClick={() => setActiveIndex((i) => Math.min(gallery.length - 1, i + 1))}
@@ -563,6 +578,9 @@ export const ProductDetailSection: React.FC<
                 );
               })}
             </ul>
+            <p className="mt-2.5 text-center text-[11px] text-[#C7C0B5]/80">
+              Use ← and → keys to switch photos
+            </p>
           </div>
         </div>
       </dialog>
