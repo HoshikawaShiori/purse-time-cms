@@ -1,17 +1,17 @@
 [
   {
     "id": "page-home",
-    "name": "Homepage Showroom",
+    "name": "Homepage",
     "slug": "/",
     "title": "Purse TIME — Handbag Showroom",
-    "description": "A showroom of rare handbags from Hermès, Chanel, Bottega Veneta and Loewe. Browse the pieces and inquire about the one you want.",
+    "description": "Browse authentic designer handbags from Hermès, Chanel, Bottega Veneta, and Loewe. Look over the details, then email us about the bag you want.",
     "pageVariant": "home",
     "seoMetadata": {
       "title": "Purse TIME — Handbag Showroom",
-      "description": "A showroom of rare handbags from Hermès, Chanel, Bottega Veneta and Loewe. Browse the pieces and inquire about the one you want.",
+      "description": "Browse authentic designer handbags from Hermès, Chanel, Bottega Veneta, and Loewe. Look over the details, then email us about the bag you want.",
       "canonicalPath": "/",
       "ogTitle": "Purse TIME — Handbag Showroom",
-      "ogDescription": "A quiet multi-brand handbag showroom. Browse curated pieces and send direct inquiries.",
+      "ogDescription": "A multi-brand handbag showroom. Browse available bags and email us directly.",
       "ogImage": "https://images.unsplash.com/photo-1584917865442-de89df76afd3?auto=format&fit=crop&w=1200&q=85",
       "ogType": "website",
       "twitterCard": "summary_large_image"
@@ -23,17 +23,17 @@
   },
   {
     "id": "page-gallery",
-    "name": "Collection Gallery",
+    "name": "All Handbags",
     "slug": "/gallery",
-    "title": "Collection Gallery — Purse TIME",
-    "description": "Explore the complete Purse TIME handbag gallery. Filter by maison, silhouette, and hardware, or sort by year and title.",
+    "title": "All Handbags — Purse TIME",
+    "description": "Browse every handbag at Purse TIME. Search or filter by brand, bag style, and hardware, or sort by year and name.",
     "pageVariant": "inner",
     "seoMetadata": {
-      "title": "Collection Gallery — Purse TIME",
-      "description": "Explore the complete Purse TIME handbag gallery. Filter by maison, silhouette, and hardware, or sort by year and title.",
+      "title": "All Handbags — Purse TIME",
+      "description": "Browse every handbag at Purse TIME. Search or filter by brand, bag style, and hardware, or sort by year and name.",
       "canonicalPath": "/gallery",
-      "ogTitle": "Collection Gallery — Purse TIME",
-      "ogDescription": "Filter curated handbags by maison, silhouette, or hardware.",
+      "ogTitle": "All Handbags — Purse TIME",
+      "ogDescription": "Search and filter handbags by brand, style, or hardware.",
       "ogImage": "https://images.unsplash.com/photo-1548036328-c9fa89d128fa?auto=format&fit=crop&w=1200&q=85",
       "ogType": "website",
       "twitterCard": "summary_large_image"
@@ -45,14 +45,14 @@
   },
   {
     "id": "page-product",
-    "name": "Product Dossier",
+    "name": "Product Page",
     "slug": "/product",
-    "title": "Handbag Dossier — Purse TIME",
-    "description": "Product details, image gallery, and direct inquiry for a curated handbag at Purse TIME.",
+    "title": "Bag Details — Purse TIME",
+    "description": "Full details, photos, and direct email inquiry for a handbag at Purse TIME.",
     "pageVariant": "inner",
     "seoMetadata": {
-      "title": "Handbag Dossier — Purse TIME",
-      "description": "Product details, image gallery, and direct inquiry for a curated handbag at Purse TIME.",
+      "title": "Bag Details — Purse TIME",
+      "description": "Full details, photos, and direct email inquiry for a handbag at Purse TIME.",
       "canonicalPath": "/product",
       "ogType": "product",
       "twitterCard": "summary_large_image"
@@ -64,17 +64,17 @@
   },
   {
     "id": "page-about",
-    "name": "The Maison",
+    "name": "About Us",
     "slug": "/about",
-    "title": "The Maison — Purse TIME",
-    "description": "About Purse TIME: a quiet multi-brand handbag showroom presenting curated pieces plainly, with direct email inquiries.",
+    "title": "About Us — Purse TIME",
+    "description": "About Purse TIME: a multi-brand handbag showroom with clear photos, honest condition notes, and direct email inquiries.",
     "pageVariant": "inner",
     "seoMetadata": {
-      "title": "The Maison — Purse TIME",
-      "description": "About Purse TIME: a quiet multi-brand handbag showroom presenting curated pieces plainly, with direct email inquiries.",
+      "title": "About Us — Purse TIME",
+      "description": "About Purse TIME: a multi-brand handbag showroom with clear photos, honest condition notes, and direct email inquiries.",
       "canonicalPath": "/about",
-      "ogTitle": "The Maison — Purse TIME",
-      "ogDescription": "A quiet multi-brand handbag showroom built for collectors who prefer clear photographs and plain-spoken details.",
+      "ogTitle": "About Us — Purse TIME",
+      "ogDescription": "A multi-brand handbag showroom built for buyers who want clear photos and plain, honest details.",
       "ogImage": "https://images.unsplash.com/photo-1591561954557-26941169b49e?auto=format&fit=crop&w=1200&q=85",
       "ogType": "article",
       "twitterCard": "summary_large_image"
@@ -83,5 +83,25 @@
     "publishedAt": "2026-12-13T12:00:00Z",
     "createdAt": "2026-12-13T12:00:00Z",
     "updatedAt": "2026-12-13T12:00:00Z"
+  },
+  {
+    "id": "page-404",
+    "name": "404 — Page Not Found",
+    "slug": "/404",
+    "title": "Page Not Found — Purse TIME",
+    "description": "The page you requested could not be found in the Purse TIME showroom.",
+    "pageVariant": "inner",
+    "seoMetadata": {
+      "title": "Page Not Found — Purse TIME",
+      "description": "The page you requested could not be found in the Purse TIME showroom.",
+      "canonicalPath": "/404",
+      "robots": "noindex, nofollow",
+      "ogType": "website",
+      "twitterCard": "summary"
+    },
+    "status": "published",
+    "publishedAt": "2026-12-26T12:00:00Z",
+    "createdAt": "2026-12-26T12:00:00Z",
+    "updatedAt": "2026-12-26T12:00:00Z"
   }
 ]

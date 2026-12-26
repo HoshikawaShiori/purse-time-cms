@@ -1,17 +1,17 @@
 {
   "page": {
     "id": "page-gallery",
-    "name": "Collection Gallery",
+    "name": "All Handbags",
     "slug": "/gallery",
-    "title": "Collection Gallery — Purse TIME",
-    "description": "Explore the complete Purse TIME handbag gallery. Filter by maison, silhouette, and hardware, or sort by year and title.",
+    "title": "All Handbags — Purse TIME",
+    "description": "Browse every handbag at Purse TIME. Search or filter by brand, bag style, and hardware, or sort by year and name.",
     "pageVariant": "inner",
     "seoMetadata": {
-      "title": "Collection Gallery — Purse TIME",
-      "description": "Explore the complete Purse TIME handbag gallery. Filter by maison, silhouette, and hardware, or sort by year and title.",
+      "title": "All Handbags — Purse TIME",
+      "description": "Browse every handbag at Purse TIME. Search or filter by brand, bag style, and hardware, or sort by year and name.",
       "canonicalPath": "/gallery",
-      "ogTitle": "Collection Gallery — Purse TIME",
-      "ogDescription": "Filter curated handbags by maison, silhouette, or hardware.",
+      "ogTitle": "All Handbags — Purse TIME",
+      "ogDescription": "Search and filter handbags by brand, style, or hardware.",
       "ogImage": "https://images.unsplash.com/photo-1548036328-c9fa89d128fa?auto=format&fit=crop&w=1200&q=85",
       "ogType": "website",
       "twitterCard": "summary_large_image"
@@ -30,19 +30,35 @@
       "position": 1,
       "isEnabled": true,
       "content": {
-        "title": "The Showroom Collection",
-        "lead": "Explore every piece currently in the showroom. Filter by maison, silhouette, or hardware, then open any piece for full details or an inquiry.",
-        "emptyTitle": "No pieces match these filters",
-        "emptyCopy": "Try broadening your maison, silhouette, or hardware selection to view available pieces.",
-        "emptyResetLabel": "Show all pieces"
+        "title": "All Handbags",
+        "lead": "Browse every handbag currently available. Search or filter by brand, style, and hardware, then open any bag for full photos and details.",
+        "emptyTitle": "No bags match these filters",
+        "emptyCopy": "Try clearing your search or changing the brand, style, or hardware filters.",
+        "emptyResetLabel": "Show all bags"
       },
       "settings": {
         "anchorId": "gallery",
         "enableFilters": true,
         "enableSort": true,
+        "enablePagination": true,
+        "pageSize": 6,
         "dataSource": {
           "entity": "products",
-          "sort": "curated"
+          "sort": "curated",
+          "enablePagination": true,
+          "pageSize": 6,
+          "queryVariables": {
+            "enabled": true,
+            "syncToUrl": true,
+            "maisonParam": "maison",
+            "silhouetteParam": "silhouette",
+            "hardwareParam": "hardware",
+            "sortParam": "sort",
+            "searchParam": "q",
+            "pageParam": "page",
+            "limitParam": "limit",
+            "featuredParam": "priority"
+          }
         }
       },
       "createdAt": "2026-12-13T12:00:00Z",

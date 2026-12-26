@@ -1,0 +1,66 @@
+{
+  "rangeLabel": "Last 30 days",
+  "kpis": {
+    "totalProducts": 8,
+    "featuredProducts": 6,
+    "inquiries30d": 34,
+    "inquiriesDeltaPct": 18,
+    "publishedPages": 4,
+    "dossierViews30d": 1420,
+    "viewsDeltaPct": 12
+  },
+  "inquiriesByWeek": [
+    { "label": "Wk 1", "count": 6 },
+    { "label": "Wk 2", "count": 8 },
+    { "label": "Wk 3", "count": 9 },
+    { "label": "Wk 4", "count": 11 }
+  ],
+  "demandByMaison": [
+    { "maison": "Hermès", "key": "hermes", "inquiries": 15, "views": 610 },
+    { "maison": "Chanel", "key": "chanel", "inquiries": 9, "views": 395 },
+    { "maison": "Loewe", "key": "loewe", "inquiries": 6, "views": 245 },
+    { "maison": "Bottega Veneta", "key": "bottega", "inquiries": 4, "views": 170 }
+  ],
+  "topProducts": [
+    {
+      "id": "prod-1",
+      "slug": "hermes-kelly-25-red-calfskin",
+      "fullName": "Hermès Kelly 25",
+      "maison": "Hermès",
+      "views": 384,
+      "inquiries": 9
+    },
+    {
+      "id": "prod-2",
+      "slug": "chanel-classic-camera-bag-black",
+      "fullName": "Chanel Classic Camera Bag",
+      "maison": "Chanel",
+      "views": 276,
+      "inquiries": 6
+    },
+    {
+      "id": "prod-6",
+      "slug": "loewe-goya-flap-teal-calfskin",
+      "fullName": "Loewe Goya Flap",
+      "maison": "Loewe",
+      "views": 218,
+      "inquiries": 5
+    },
+    {
+      "id": "prod-4",
+      "slug": "hermes-mini-flap-burgundy",
+      "fullName": "Hermès Mini Flap",
+      "maison": "Hermès",
+      "views": 195,
+      "inquiries": 4
+    },
+    {
+      "id": "prod-3",
+      "slug": "bottega-veneta-woven-top-handle-orange",
+      "fullName": "Bottega Veneta Woven Top Handle",
+      "maison": "Bottega Veneta",
+      "views": 164,
+      "inquiries": 4
+    }
+  ]
+}

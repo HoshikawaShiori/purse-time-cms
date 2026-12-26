@@ -1,14 +1,14 @@
 {
   "page": {
     "id": "page-product",
-    "name": "Product Dossier",
+    "name": "Product Page",
     "slug": "/product",
-    "title": "Handbag Dossier — Purse TIME",
-    "description": "Product details, image gallery, and direct inquiry for a curated handbag at Purse TIME.",
+    "title": "Bag Details — Purse TIME",
+    "description": "Full details, photos, and direct email inquiry for a handbag at Purse TIME.",
     "pageVariant": "inner",
     "seoMetadata": {
-      "title": "Handbag Dossier — Purse TIME",
-      "description": "Product details, image gallery, and direct inquiry for a curated handbag at Purse TIME.",
+      "title": "Bag Details — Purse TIME",
+      "description": "Full details, photos, and direct email inquiry for a handbag at Purse TIME.",
       "canonicalPath": "/product",
       "ogType": "product",
       "twitterCard": "summary_large_image"
@@ -27,12 +27,12 @@
       "position": 1,
       "isEnabled": true,
       "content": {
-        "backLabel": "Back to collection gallery",
+        "backLabel": "Back to all bags",
         "backHref": "/gallery",
-        "inquireLabel": "Inquire about this piece",
-        "inquireNote": "Nothing is sold online. Your inquiry goes directly to our showroom with this piece attached.",
-        "relatedTitle": "More from the showroom",
-        "relatedCtaLabel": "View full collection",
+        "inquireLabel": "Ask about this bag",
+        "inquireNote": "Nothing is sold online. Your message goes straight to our team by email with this bag attached.",
+        "relatedTitle": "More handbags",
+        "relatedCtaLabel": "View all bags",
         "relatedCtaHref": "/gallery"
       },
       "settings": {

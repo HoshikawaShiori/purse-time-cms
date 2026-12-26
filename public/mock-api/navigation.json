@@ -1,7 +1,7 @@
 {
   "topStart": [
     {
-      "label": "Collections",
+      "label": "All Bags",
       "href": "/gallery"
     },
     {
@@ -12,7 +12,7 @@
   ],
   "topEnd": [
     {
-      "label": "The Maison",
+      "label": "About Us",
       "href": "/about"
     },
     {
@@ -23,30 +23,30 @@
   ],
   "modalPrimary": [
     {
-      "label": "Showroom",
+      "label": "Home",
       "href": "/"
     },
     {
-      "label": "Collection Gallery",
+      "label": "All Handbags",
       "href": "/gallery"
     },
     {
-      "label": "Featured Pieces",
+      "label": "Featured Handbags",
       "href": "/#featured"
     },
     {
-      "label": "The Maison",
+      "label": "About Us",
       "href": "/about"
     },
     {
-      "label": "Private Inquiry",
+      "label": "Contact Us",
       "href": "#inquiry",
       "action": "open_inquiry"
     }
   ],
   "modalGroups": [
     {
-      "heading": "Browse by Maison",
+      "heading": "Browse by Brand",
       "links": [
         {
           "label": "Hermès",
@@ -67,7 +67,7 @@
       ]
     },
     {
-      "heading": "Browse by Silhouette",
+      "heading": "Browse by Style",
       "links": [
         {
           "label": "Top Handle",
@@ -78,13 +78,13 @@
           "href": "/gallery?silhouette=flap"
         },
         {
-          "label": "Camera & Crossbody",
+          "label": "Crossbody & Camera",
           "href": "/gallery?silhouette=crossbody"
         }
       ]
     },
     {
-      "heading": "Featured Dossiers",
+      "heading": "Featured Bags",
       "links": [
         {
           "label": "Hermès Kelly 25",
@@ -103,7 +103,7 @@
   ],
   "footerGroups": [
     {
-      "heading": "Collections",
+      "heading": "Brands",
       "links": [
         {
           "label": "Hermès",
@@ -124,14 +124,14 @@
       ]
     },
     {
-      "heading": "Showroom",
+      "heading": "Purse TIME",
       "links": [
         {
-          "label": "The Maison",
+          "label": "About Us",
           "href": "/about"
         },
         {
-          "label": "Full gallery",
+          "label": "All Bags",
           "href": "/gallery"
         },
         {

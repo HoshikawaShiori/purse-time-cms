@@ -1,0 +1,60 @@
+{
+  "page": {
+    "id": "page-404",
+    "name": "404 — Page Not Found",
+    "slug": "/404",
+    "title": "Page Not Found — Purse TIME",
+    "description": "The page you requested could not be found in the Purse TIME showroom.",
+    "pageVariant": "inner",
+    "seoMetadata": {
+      "title": "Page Not Found — Purse TIME",
+      "description": "The page you requested could not be found in the Purse TIME showroom.",
+      "canonicalPath": "/404",
+      "robots": "noindex, nofollow",
+      "ogType": "website",
+      "twitterCard": "summary"
+    },
+    "status": "published",
+    "publishedAt": "2026-12-26T12:00:00Z",
+    "createdAt": "2026-12-26T12:00:00Z",
+    "updatedAt": "2026-12-26T12:00:00Z"
+  },
+  "elements": [
+    {
+      "id": "pe-404-hero",
+      "pageId": "page-404",
+      "elementTypeId": "el-type-about-hero",
+      "componentKey": "about_hero",
+      "position": 1,
+      "isEnabled": true,
+      "content": {
+        "title": "Page not found",
+        "lead": "The page you are looking for is not available or has moved.",
+        "subcopy": "Use the links below to head back to the homepage, browse all available handbags, or email us if you were searching for a specific bag.",
+        "image": "https://images.unsplash.com/photo-1591561954557-26941169b49e?auto=format&fit=crop&w=1200&q=85",
+        "imageAlt": "Purse TIME showroom handbag"
+      },
+      "settings": {
+        "anchorId": "top"
+      }
+    },
+    {
+      "id": "pe-404-contact",
+      "pageId": "page-404",
+      "elementTypeId": "el-type-contact-band",
+      "componentKey": "contact_band",
+      "position": 2,
+      "isEnabled": true,
+      "content": {
+        "title": "Looking for a specific bag?",
+        "body": "Browse all current handbags or send us a quick email and we will help you find what you need.",
+        "ctaLabel": "Browse all bags",
+        "ctaHref": "/gallery"
+      },
+      "settings": {
+        "anchorId": "contact",
+        "ctaAction": "navigate"
+      }
+    }
+  ]
+}

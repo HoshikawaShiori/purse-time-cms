@@ -1,0 +1,351 @@
+[
+  {
+    "id": "glob-header-default",
+    "name": "Default Header",
+    "slot": "header",
+    "componentKey": "site_header",
+    "content": {
+      "brandName": "Purse TIME",
+      "logo": {
+        "mode": "site_default"
+      },
+      "topStart": [
+        {
+          "label": "All Bags",
+          "href": "/gallery",
+          "children": [
+            { "label": "View All Bags", "href": "/gallery" },
+            { "label": "Hermès", "href": "/gallery?maison=hermes" },
+            { "label": "Chanel", "href": "/gallery?maison=chanel" },
+            { "label": "Bottega Veneta", "href": "/gallery?maison=bottega" },
+            { "label": "Loewe", "href": "/gallery?maison=loewe" }
+          ]
+        },
+        { "label": "Featured", "href": "/#featured", "spyTarget": "featured" }
+      ],
+      "topEnd": [
+        { "label": "About Us", "href": "/about" },
+        { "label": "Contact", "href": "#inquiry", "action": "open_inquiry" }
+      ]
+    },
+    "settings": {
+      "showMenuButton": true
+    },
+    "isDefaultForSlot": true,
+    "createdAt": "2026-12-13T12:00:00Z",
+    "updatedAt": "2026-12-26T09:00:00Z"
+  },
+  {
+    "id": "glob-header-campaign",
+    "name": "Simple Header",
+    "slot": "header",
+    "componentKey": "site_header",
+    "content": {
+      "brandName": "Purse TIME",
+      "logo": {
+        "mode": "text_only"
+      },
+      "topStart": [
+        { "label": "All Bags", "href": "/gallery" }
+      ],
+      "topEnd": [
+        { "label": "Contact", "href": "#inquiry", "action": "open_inquiry" }
+      ]
+    },
+    "settings": {
+      "showMenuButton": true
+    },
+    "isDefaultForSlot": false,
+    "createdAt": "2026-12-18T02:00:00Z",
+    "updatedAt": "2026-12-26T09:00:00Z"
+  },
+  {
+    "id": "glob-menu-default",
+    "name": "Default Menu",
+    "slot": "menu",
+    "componentKey": "site_menu",
+    "content": {
+      "brandName": "Purse TIME",
+      "logo": {
+        "mode": "site_default",
+        "showBrandText": true
+      },
+      "closeButtonLabel": "Close",
+      "introText": "Browse available handbags by brand or style, or email us directly with any questions.",
+      "cta": {
+        "enabled": true,
+        "label": "Send an inquiry",
+        "href": "#inquiry",
+        "action": "open_inquiry"
+      },
+      "primaryLinks": [
+        { "label": "Home", "href": "/" },
+        {
+          "label": "All Bags",
+          "href": "/gallery",
+          "children": [
+            { "label": "View All Bags", "href": "/gallery" },
+            { "label": "Hermès", "href": "/gallery?maison=hermes" },
+            { "label": "Chanel", "href": "/gallery?maison=chanel" },
+            { "label": "Bottega Veneta", "href": "/gallery?maison=bottega" },
+            { "label": "Loewe", "href": "/gallery?maison=loewe" }
+          ]
+        },
+        {
+          "label": "Bag Styles",
+          "href": "/gallery",
+          "children": [
+            { "label": "Top Handle", "href": "/gallery?silhouette=top-handle" },
+            { "label": "Flap Bags", "href": "/gallery?silhouette=flap" },
+            { "label": "Crossbody & Camera", "href": "/gallery?silhouette=crossbody" }
+          ]
+        },
+        { "label": "Featured Handbags", "href": "/#featured" },
+        { "label": "About Us", "href": "/about" },
+        { "label": "Contact Us", "href": "#inquiry", "action": "open_inquiry" }
+      ],
+      "groups": [
+        {
+          "heading": "Browse by Brand",
+          "links": [
+            { "label": "Hermès", "href": "/gallery?maison=hermes" },
+            { "label": "Chanel", "href": "/gallery?maison=chanel" },
+            { "label": "Bottega Veneta", "href": "/gallery?maison=bottega" },
+            { "label": "Loewe", "href": "/gallery?maison=loewe" }
+          ]
+        },
+        {
+          "heading": "Featured Bags",
+          "links": [
+            { "label": "Hermès Kelly 25", "href": "/product/hermes-kelly-25-red-calfskin" },
+            { "label": "Chanel Classic Camera Bag", "href": "/product/chanel-classic-camera-bag-black" },
+            { "label": "Loewe Goya Flap", "href": "/product/loewe-goya-flap-teal-calfskin" }
+          ]
+        }
+      ],
+      "footerLeft": "Purse TIME — Multi-brand handbag showroom",
+      "footerRight": "Direct email replies only · No online checkout"
+    },
+    "settings": {
+      "layoutStyle": "fullscreen",
+      "drawerWidth": "md",
+      "backdropStyle": "dark",
+      "menuAlignment": "left",
+      "primaryFontStyle": "script",
+      "themePreset": "navy",
+      "showSecondaryColumn": true,
+      "showFooterBar": true,
+      "expandNestedByDefault": false
+    },
+    "isDefaultForSlot": true,
+    "createdAt": "2026-12-25T14:00:00Z",
+    "updatedAt": "2026-12-26T09:00:00Z"
+  },
+  {
+    "id": "glob-menu-drawer",
+    "name": "Slide-Out Side Menu",
+    "slot": "menu",
+    "componentKey": "site_menu",
+    "content": {
+      "brandName": "Purse TIME",
+      "logo": {
+        "mode": "site_default",
+        "showBrandText": true
+      },
+      "closeButtonLabel": "Close",
+      "introText": "Multi-brand handbag showroom.",
+      "cta": {
+        "enabled": true,
+        "label": "Ask about a bag",
+        "href": "#inquiry",
+        "action": "open_inquiry"
+      },
+      "primaryLinks": [
+        { "label": "Home", "href": "/" },
+        {
+          "label": "All Bags",
+          "href": "/gallery",
+          "children": [
+            { "label": "View All Bags", "href": "/gallery" },
+            { "label": "Hermès", "href": "/gallery?maison=hermes" },
+            { "label": "Chanel", "href": "/gallery?maison=chanel" },
+            { "label": "Bottega Veneta", "href": "/gallery?maison=bottega" },
+            { "label": "Loewe", "href": "/gallery?maison=loewe" }
+          ]
+        },
+        { "label": "About Us", "href": "/about" }
+      ],
+      "groups": [
+        {
+          "heading": "Quick Filters",
+          "links": [
+            { "label": "Top Handle", "href": "/gallery?silhouette=top-handle" },
+            { "label": "Gold Hardware", "href": "/gallery?hardware=gold" }
+          ]
+        }
+      ],
+      "footerLeft": "Purse TIME",
+      "footerRight": "Direct email inquiries"
+    },
+    "settings": {
+      "layoutStyle": "drawer_right",
+      "drawerWidth": "md",
+      "backdropStyle": "blur",
+      "menuAlignment": "left",
+      "primaryFontStyle": "serif",
+      "themePreset": "obsidian",
+      "showSecondaryColumn": true,
+      "showFooterBar": true,
+      "expandNestedByDefault": false
+    },
+    "isDefaultForSlot": false,
+    "createdAt": "2026-12-25T14:00:00Z",
+    "updatedAt": "2026-12-26T09:00:00Z"
+  },
+  {
+    "id": "glob-footer-default",
+    "name": "Default Footer",
+    "slot": "footer",
+    "componentKey": "site_footer",
+    "content": {
+      "brandName": "Purse TIME",
+      "logo": {
+        "mode": "site_default",
+        "showBrandText": true
+      },
+      "footerTagline": "Handbag showroom and direct email inquiries",
+      "copyright": "© 2026 Purse TIME",
+      "disclaimer": "All brand names belong to their respective owners.",
+      "footerGroups": [
+        {
+          "heading": "Brands",
+          "links": [
+            { "label": "Hermès", "href": "/gallery?maison=hermes" },
+            { "label": "Chanel", "href": "/gallery?maison=chanel" },
+            { "label": "Bottega Veneta", "href": "/gallery?maison=bottega" },
+            { "label": "Loewe", "href": "/gallery?maison=loewe" }
+          ]
+        },
+        {
+          "heading": "Purse TIME",
+          "links": [
+            { "label": "About Us", "href": "/about" },
+            { "label": "All Bags", "href": "/gallery" },
+            { "label": "Contact", "href": "#inquiry", "action": "open_inquiry" }
+          ]
+        }
+      ]
+    },
+    "settings": {},
+    "isDefaultForSlot": true,
+    "createdAt": "2026-12-13T12:00:00Z",
+    "updatedAt": "2026-12-26T09:00:00Z"
+  },
+  {
+    "id": "glob-footer-minimal",
+    "name": "Simple Footer",
+    "slot": "footer",
+    "componentKey": "site_footer",
+    "content": {
+      "brandName": "Purse TIME",
+      "logo": {
+        "mode": "text_only",
+        "showBrandText": true
+      },
+      "footerTagline": "Multi-brand handbag showroom",
+      "copyright": "© 2026 Purse TIME",
+      "disclaimer": "Direct email replies only.",
+      "footerGroups": [
+        {
+          "heading": "Links",
+          "links": [
+            { "label": "Back to Home", "href": "/" },
+            { "label": "Contact", "href": "#inquiry", "action": "open_inquiry" }
+          ]
+        }
+      ]
+    },
+    "settings": {},
+    "isDefaultForSlot": false,
+    "createdAt": "2026-12-18T02:00:00Z",
+    "updatedAt": "2026-12-26T09:00:00Z"
+  },
+  {
+    "id": "glob-section-contact-band",
+    "name": "Contact Banner",
+    "slot": "section",
+    "componentKey": "contact_band",
+    "content": {
+      "title": "Ask about a bag",
+      "body": "Tell us which handbag you are interested in, or what you are looking for, and we will reply by email.",
+      "ctaLabel": "Send an inquiry"
+    },
+    "settings": {
+      "anchorId": "contact",
+      "ctaAction": "open_inquiry"
+    },
+    "isDefaultForSlot": false,
+    "createdAt": "2026-12-18T02:00:00Z",
+    "updatedAt": "2026-12-26T09:00:00Z"
+  },
+  {
+    "id": "glob-modal-viewing",
+    "name": "Private Viewing Request",
+    "slot": "modal",
+    "componentKey": "site_modal",
+    "content": {
+      "title": "Request a closer look",
+      "body": "<p>Want extra close-up photos, hardware measurements, or a quick email reply about a handbag in our showroom? Send a short note below.</p>",
+      "closeButtonLabel": "Close",
+      "embedForm": true,
+      "formFields": [
+        { "id": "mf-name", "name": "name", "label": "Full name", "type": "text", "placeholder": "Your name", "required": true, "width": "half" },
+        { "id": "mf-email", "name": "email", "label": "Email address", "type": "email", "placeholder": "you@example.com", "required": true, "width": "half" },
+        { "id": "mf-bag", "name": "bag", "label": "Which bag are you interested in?", "type": "text", "placeholder": "e.g. Hermès Kelly 25", "required": false, "width": "full" },
+        { "id": "mf-note", "name": "message", "label": "Questions or photo requests", "type": "textarea", "placeholder": "Let us know what details you would like to see…", "required": true, "width": "full" }
+      ],
+      "formSubmitLabel": "Send request",
+      "formSuccessMessage": "Thank you — we received your request and will reply by email with details.",
+      "primaryCta": {
+        "enabled": false,
+        "label": "Browse all bags",
+        "href": "/gallery",
+        "action": "navigate"
+      }
+    },
+    "settings": {
+      "size": "md",
+      "themePreset": "ivory",
+      "backdropStyle": "blur"
+    },
+    "isDefaultForSlot": false,
+    "createdAt": "2026-12-26T12:00:00Z",
+    "updatedAt": "2026-12-26T12:00:00Z"
+  },
+  {
+    "id": "glob-modal-care",
+    "name": "Authenticity & Condition Guide",
+    "slot": "modal",
+    "componentKey": "site_modal",
+    "content": {
+      "title": "How we inspect every handbag",
+      "body": "<p>Every bag shown at Purse TIME is checked in person before it is listed. We photograph corners, stitching, interior stamps, and hardware under even natural light so you know the exact condition before emailing us.</p><p>Have a question about a specific piece? Open our contact form anytime and we will reply directly by email.</p>",
+      "closeButtonLabel": "Close",
+      "embedForm": false,
+      "primaryCta": {
+        "enabled": true,
+        "label": "Send an inquiry",
+        "href": "#inquiry",
+        "action": "open_inquiry"
+      }
+    },
+    "settings": {
+      "size": "md",
+      "themePreset": "navy",
+      "backdropStyle": "dark"
+    },
+    "isDefaultForSlot": false,
+    "createdAt": "2026-12-26T12:00:00Z",
+    "updatedAt": "2026-12-26T12:00:00Z"
+  }
+]

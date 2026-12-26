@@ -3,33 +3,33 @@
     "id": "preset-editorial-condition",
     "elementTypeId": "el-type-editorial-split",
     "componentKey": "editorial_split",
-    "name": "Editorial — Right-Hand Feature Photo",
-    "description": "Left-aligned editorial story paired with a full-height photograph on the right.",
+    "name": "Text + Right-Side Photo",
+    "description": "Text on the left paired with a large photo on the right.",
     "content": {
-      "title": "Condition is the first thing we look at",
+      "title": "We check condition first",
       "paragraphs": [
-        "Every piece is examined for leather, stitching and hardware before it appears here."
+        "We inspect the leather, stitching, corners, and hardware on every bag before listing it here."
       ],
       "image": "https://images.unsplash.com/photo-1594223274512-ad4803739b7c?auto=format&fit=crop&w=1800&q=85",
-      "imageAlt": "Curated handbag photograph",
-      "ctaLabel": "Browse the collection",
+      "imageAlt": "Teal leather flap bag",
+      "ctaLabel": "Browse all bags",
       "ctaHref": "/gallery"
     },
     "settings": {
       "imagePosition": "right"
     },
     "createdAt": "2026-12-13T12:00:00Z",
-    "updatedAt": "2026-12-13T12:00:00Z"
+    "updatedAt": "2026-12-26T09:00:00Z"
   },
   {
     "id": "preset-contact-inquiry",
     "elementTypeId": "el-type-contact-band",
     "componentKey": "contact_band",
-    "name": "Deep Navy Inquiry Invitation",
-    "description": "Brand navy contact band triggering the full-screen inquiry modal.",
+    "name": "Navy Contact Banner",
+    "description": "Full-width navy section that opens the contact form modal.",
     "content": {
-      "title": "Ask about a piece",
-      "body": "Tell us which handbag interests you, or what you are looking for, and we will reply by email.",
+      "title": "Ask about a bag",
+      "body": "Tell us which handbag you are interested in, or what you are looking for, and we will reply by email.",
       "ctaLabel": "Send an inquiry"
     },
     "settings": {
@@ -37,6 +37,84 @@
       "ctaAction": "open_inquiry"
     },
     "createdAt": "2026-12-13T12:00:00Z",
-    "updatedAt": "2026-12-13T12:00:00Z"
+    "updatedAt": "2026-12-26T09:00:00Z"
+  },
+  {
+    "id": "preset-hero-seasonal-edit",
+    "elementTypeId": "el-type-split-showcase-hero",
+    "componentKey": "split_showcase_hero",
+    "name": "Seasonal Edit Split Hero",
+    "description": "Half-and-half campaign hero with image on the left and dual Browse / Inquire buttons.",
+    "content": {
+      "title": "Selected bags for this season",
+      "body": "Explore Hermès, Chanel, Bottega Veneta, and Loewe pieces photographed in natural light.",
+      "image": "https://images.unsplash.com/photo-1584917865442-de89df76afd3?auto=format&fit=crop&w=1400&q=85",
+      "imageAlt": "Red calfskin top-handle bag",
+      "ctaLabel": "Browse all bags",
+      "ctaHref": "/gallery",
+      "secondaryLabel": "Request a closer look",
+      "secondaryHref": "#modal"
+    },
+    "settings": {
+      "imagePosition": "left",
+      "ctaAction": "navigate",
+      "secondaryCtaAction": "open_modal",
+      "secondaryCtaModalId": "glob-modal-viewing"
+    },
+    "createdAt": "2026-12-26T12:30:00Z",
+    "updatedAt": "2026-12-26T12:30:00Z"
+  },
+  {
+    "id": "preset-catalog-new-arrivals",
+    "elementTypeId": "el-type-new-arrivals-grid",
+    "componentKey": "new_arrivals_grid",
+    "name": "4-Column New Arrivals Grid",
+    "description": "Live 4-column handbag showcase with instant brand filter tabs.",
+    "content": {
+      "title": "New in the showroom",
+      "lead": "Recently checked and photographed handbags available for email inquiry.",
+      "ctaLabel": "View all bags",
+      "ctaHref": "/gallery"
+    },
+    "settings": {
+      "columns": 4,
+      "showBrandTabs": true,
+      "limit": 4,
+      "dataSource": {
+        "entity": "products",
+        "selectionMode": "dynamic",
+        "sort": "year-desc",
+        "limit": 4
+      }
+    },
+    "createdAt": "2026-12-26T12:30:00Z",
+    "updatedAt": "2026-12-26T12:30:00Z"
+  },
+  {
+    "id": "preset-conversion-vip-form",
+    "elementTypeId": "el-type-custom-form",
+    "componentKey": "custom_form",
+    "name": "VIP Bag Request Form",
+    "description": "Ready-to-use 2-column bag request form with brand selector and email updates checkbox.",
+    "content": {
+      "title": "Request a bag",
+      "intro": "<p>Tell us which brand, style, or color you are searching for and we will email you when a match arrives.</p>",
+      "fields": [
+        { "id": "pf-1", "name": "name", "label": "Full name", "type": "text", "placeholder": "Your name", "required": true, "width": "half" },
+        { "id": "pf-2", "name": "email", "label": "Email address", "type": "email", "placeholder": "you@example.com", "required": true, "width": "half" },
+        { "id": "pf-3", "name": "brand", "label": "Preferred brand", "type": "select", "placeholder": "Any brand", "width": "half", "options": ["Hermès", "Chanel", "Bottega Veneta", "Loewe"] },
+        { "id": "pf-4", "name": "style", "label": "Bag style", "type": "text", "placeholder": "e.g. Top handle, mini flap", "width": "half" },
+        { "id": "pf-5", "name": "notes", "label": "Details & condition preference", "type": "textarea", "placeholder": "Color, hardware finish, or size notes…", "width": "full" }
+      ],
+      "submitLabel": "Send request",
+      "successTitle": "Request received",
+      "successMessage": "Thank you — we will keep an eye out and reply to your email directly."
+    },
+    "settings": {
+      "layout": "split_intro",
+      "anchorId": "request-form"
+    },
+    "createdAt": "2026-12-26T12:30:00Z",
+    "updatedAt": "2026-12-26T12:30:00Z"
   }
 ]

@@ -1,18 +1,18 @@
 [
   {
     "id": "el-type-hero",
-    "name": "Full-Bleed Hero",
+    "name": "Hero Banner",
     "slug": "hero",
     "componentKey": "hero",
     "category": "hero",
-    "description": "Full-viewport campaign hero with masked focal photography, negative-space typography, and brass-hairline scroll cue.",
+    "description": "Full-screen top banner with a large photo, headline, short intro, and main button.",
     "defaultConfig": {
       "content": {
-        "title": "Sculpted in rarity",
-        "intro": "A curated handbag showroom.",
+        "title": "Designer handbags, shown clearly",
+        "intro": "Browse available handbags from well-known brands, then email us about the one you want.",
         "image": "https://images.unsplash.com/photo-1584917865442-de89df76afd3?auto=format&fit=crop&w=2000&q=85",
-        "imageAlt": "Featured handbag photograph",
-        "scrollCueLabel": "Explore the showroom",
+        "imageAlt": "Featured handbag photo",
+        "scrollCueLabel": "See how it works",
         "scrollCueHref": "#about"
       },
       "settings": {
@@ -77,17 +77,17 @@
   },
   {
     "id": "el-type-centered-about",
-    "name": "Centered About Trio",
+    "name": "Centered About Section",
     "slug": "centered-about",
     "componentKey": "centered_about",
     "category": "editorial",
-    "description": "Balanced 3-column composition with left heading, centered archival-matted 4:5 portrait, and right narrative + CTA.",
+    "description": "Three-column layout with a heading on the left, framed photo in the middle, and text with link on the right.",
     "defaultConfig": {
       "content": {
-        "title": "A showroom for handbags worth keeping",
+        "title": "Handbags worth keeping",
         "image": "https://images.unsplash.com/photo-1591561954557-26941169b49e?auto=format&fit=crop&w=1000&q=85",
-        "imageAlt": "Editorial handbag portrait",
-        "body": "Editorial introduction copy.",
+        "imageAlt": "Handbag detail photo",
+        "body": "Short introduction paragraph.",
         "ctaLabel": "Read more",
         "ctaHref": "/about"
       },
@@ -147,15 +147,15 @@
   },
   {
     "id": "el-type-collection-nav",
-    "name": "Gallery Collection Navigation",
+    "name": "Browse by Brand Grid",
     "slug": "collection-nav",
     "componentKey": "collection_nav",
     "category": "navigation",
-    "description": "Sticky intro block paired with a 12-column asymmetric gallery of maison exploration tiles.",
+    "description": "Side intro paired with a staggered photo grid so visitors can browse by brand.",
     "defaultConfig": {
       "content": {
-        "title": "Browse by maison",
-        "lead": "Choose a house.",
+        "title": "Browse by brand",
+        "lead": "Pick a brand to filter the bags below.",
         "maisons": []
       },
       "settings": {
@@ -188,7 +188,7 @@
         },
         {
           "key": "maisons",
-          "label": "Maison items",
+          "label": "Brand items",
           "type": "list",
           "required": true
         }
@@ -223,16 +223,16 @@
   },
   {
     "id": "el-type-featured-carousel",
-    "name": "Featured Pieces Carousel",
+    "name": "Featured Handbags Slider",
     "slug": "featured-carousel",
     "componentKey": "featured_carousel",
     "category": "catalog",
-    "description": "Dynamic horizontal snap-scrolling editorial handbag showcase with archival mat cards, range counter, and full-screen inquiry trigger.",
+    "description": "Horizontal scrolling showcase of handbags with next/previous buttons and direct inquiry actions.",
     "defaultConfig": {
       "content": {
-        "title": "Featured pieces",
-        "lead": "Handbags currently featured in the showroom.",
-        "resetLabel": "Show all maisons"
+        "title": "Featured handbags",
+        "lead": "Handbags currently available to inquire about.",
+        "resetLabel": "Show all brands"
       },
       "settings": {
         "anchorId": "featured",
@@ -277,7 +277,7 @@
         },
         {
           "key": "enableMaisonFilter",
-          "label": "Sync with Collection Nav filter",
+          "label": "Sync with Browse by Brand filter",
           "type": "boolean"
         }
       ]
@@ -289,19 +289,19 @@
   },
   {
     "id": "el-type-editorial-split",
-    "name": "Full-Width Editorial Split",
+    "name": "Text & Photo Split",
     "slug": "editorial-split",
     "componentKey": "editorial_split",
     "category": "editorial",
-    "description": "Two-column full-width band pairing monograph drop-cap editorial copy with a large edge-to-edge photograph.",
+    "description": "Full-width two-column section pairing a short story with a large photo.",
     "defaultConfig": {
       "content": {
-        "title": "Condition is the first thing we look at",
+        "title": "We check condition first",
         "paragraphs": [
-          "Editorial story paragraph."
+          "Write a short paragraph here."
         ],
         "image": "https://images.unsplash.com/photo-1594223274512-ad4803739b7c?auto=format&fit=crop&w=1800&q=85",
-        "imageAlt": "Editorial photograph"
+        "imageAlt": "Feature photo"
       },
       "settings": {
         "anchorId": "condition",
@@ -375,15 +375,15 @@
   },
   {
     "id": "el-type-contact-band",
-    "name": "Contact Invitation Band",
+    "name": "Contact Banner",
     "slug": "contact-band",
     "componentKey": "contact_band",
     "category": "conversion",
-    "description": "Deep navy full-width contact invitation triggering the branded full-screen Purse TIME inquiry modal.",
+    "description": "Full-width navy banner inviting visitors to open the email inquiry form.",
     "defaultConfig": {
       "content": {
-        "title": "Ask about a piece",
-        "body": "Tell us which handbag interests you, and we will reply by email.",
+        "title": "Ask about a bag",
+        "body": "Tell us which handbag you are interested in, and we will reply by email.",
         "ctaLabel": "Send an inquiry"
       },
       "settings": {
@@ -447,11 +447,11 @@
   },
   {
     "id": "el-type-about-hero",
-    "name": "Editorial Page Hero",
+    "name": "About Page Hero",
     "slug": "about-hero",
     "componentKey": "about_hero",
     "category": "hero",
-    "description": "Two-column opening editorial statement paired with an archival-matted 4:5 portrait.",
+    "description": "Two-column page header with intro text on the left and a framed photo on the right.",
     "defaultConfig": {
       "content": {
         "title": "About Purse TIME",
@@ -519,14 +519,14 @@
   },
   {
     "id": "el-type-principles-grid",
-    "name": "Editorial Principles Grid",
+    "name": "Values Grid",
     "slug": "principles-grid",
     "componentKey": "principles_grid",
     "category": "editorial",
-    "description": "Hairline-ruled multi-column typographic principles section.",
+    "description": "Simple multi-column section highlighting how you work.",
     "defaultConfig": {
       "content": {
-        "title": "How we present each piece",
+        "title": "How we list each bag",
         "items": []
       },
       "settings": {
@@ -578,14 +578,14 @@
   },
   {
     "id": "el-type-houses-index",
-    "name": "Houses Directory Index",
+    "name": "Brands List",
     "slug": "houses-index",
     "componentKey": "houses_index",
     "category": "navigation",
-    "description": "Hairline-divided directory of represented houses linking to filtered gallery views.",
+    "description": "Clean list of brands linking to filtered views in the handbag gallery.",
     "defaultConfig": {
       "content": {
-        "title": "Houses in the showroom",
+        "title": "Brands we carry",
         "houses": []
       },
       "settings": {}
@@ -630,25 +630,41 @@
   },
   {
     "id": "el-type-catalog-gallery",
-    "name": "Filterable Catalog Gallery",
+    "name": "Searchable Bag Gallery",
     "slug": "catalog-gallery",
     "componentKey": "catalog_gallery",
     "category": "catalog",
-    "description": "Dynamic showroom grid with archival mat cards, maison chips, silhouette/hardware filters, sorting, and URL query sync.",
+    "description": "Full product grid with search, brand/style/hardware filters, sorting, pagination, and shareable URL filters.",
     "defaultConfig": {
       "content": {
-        "title": "The Showroom Collection",
-        "lead": "Explore every piece currently in the showroom.",
-        "emptyTitle": "No pieces match these filters",
-        "emptyCopy": "Try broadening your selection to view available pieces.",
-        "emptyResetLabel": "Show all pieces"
+        "title": "All Handbags",
+        "lead": "Browse every handbag currently available.",
+        "emptyTitle": "No bags match these filters",
+        "emptyCopy": "Try clearing your search or changing the filters.",
+        "emptyResetLabel": "Show all bags"
       },
       "settings": {
         "enableFilters": true,
         "enableSort": true,
+        "enablePagination": true,
+        "pageSize": 6,
         "dataSource": {
           "entity": "products",
-          "sort": "curated"
+          "sort": "curated",
+          "enablePagination": true,
+          "pageSize": 6,
+          "queryVariables": {
+            "enabled": true,
+            "syncToUrl": true,
+            "maisonParam": "maison",
+            "silhouetteParam": "silhouette",
+            "hardwareParam": "hardware",
+            "sortParam": "sort",
+            "searchParam": "q",
+            "pageParam": "page",
+            "limitParam": "limit",
+            "featuredParam": "priority"
+          }
         }
       }
     },
@@ -686,6 +702,16 @@
           "key": "enableSort",
           "label": "Show sort dropdown",
           "type": "boolean"
+        },
+        {
+          "key": "enablePagination",
+          "label": "Enable pagination",
+          "type": "boolean"
+        },
+        {
+          "key": "pageSize",
+          "label": "Items per page",
+          "type": "number"
         }
       ]
     },
@@ -696,19 +722,19 @@
   },
   {
     "id": "el-type-product-detail",
-    "name": "Product Detail Dossier",
+    "name": "Product Details",
     "slug": "product-detail",
     "componentKey": "product_detail",
     "category": "catalog",
-    "description": "Dynamic slug-resolved handbag dossier with archival-matted 4-photo gallery, full-screen lightbox, drop-cap prose, specs, full-screen inquiry CTA, and related pieces.",
+    "description": "Full handbag page with 4-photo gallery, full-screen zoom view, condition notes, inquiry button, and related bags.",
     "defaultConfig": {
       "content": {
-        "backLabel": "Back to collection gallery",
+        "backLabel": "Back to all bags",
         "backHref": "/gallery",
-        "inquireLabel": "Inquire about this piece",
-        "inquireNote": "Nothing is sold online. Your inquiry goes directly to our showroom with this piece attached.",
-        "relatedTitle": "More from the showroom",
-        "relatedCtaLabel": "View full collection",
+        "inquireLabel": "Ask about this bag",
+        "inquireNote": "Nothing is sold online. Your message goes straight to our team by email with this bag attached.",
+        "relatedTitle": "More handbags",
+        "relatedCtaLabel": "View all bags",
         "relatedCtaHref": "/gallery"
       },
       "settings": {
@@ -766,5 +792,782 @@
     "version": 1,
     "createdAt": "2026-12-13T12:00:00Z",
     "updatedAt": "2026-12-13T12:00:00Z"
+  },
+  {
+    "id": "el-type-custom-element",
+    "name": "Custom Element",
+    "slug": "custom-element",
+    "componentKey": "custom_element",
+    "category": "editorial",
+    "description": "Fully custom HTML & scoped CSS element with optional live data source binding (static, catalog listings collection with pagination & query variables, or a specific listing).",
+    "defaultConfig": {
+      "content": {
+        "title": "Featured Handbags",
+        "htmlTemplate": "<section class=\"custom-band\">\n  <div class=\"custom-inner\">\n    <h2 class=\"custom-heading\">{{sectionTitle}}</h2>\n    <p class=\"custom-copy\">Build a custom section with your own HTML, CSS, and live handbag data.</p>\n  </div>\n</section>",
+        "emptyHtml": "<p class=\"custom-empty\">No matching bags found.</p>"
+      },
+      "settings": {
+        "dataSourceMode": "none",
+        "customCss": "& .custom-band {\n  padding: 4rem 1.5rem;\n  background: #FAF8F4;\n  border-top: 1px solid #E5DFD5;\n  border-bottom: 1px solid #E5DFD5;\n}\n& .custom-inner {\n  max-width: 1200px;\n  margin: 0 auto;\n}\n& .custom-heading {\n  font-family: var(--font-script), serif;\n  font-size: clamp(2.5rem, 4vw, 3.75rem);\n  color: #122A55;\n  line-height: 1.08;\n}\n& .custom-copy {\n  margin-top: 1rem;\n  max-width: 52ch;\n  color: #4A4743;\n}"
+      }
+    },
+    "configurationSchema": {
+      "content": [],
+      "settings": [
+        {
+          "key": "anchorId",
+          "label": "Section anchor ID",
+          "type": "text"
+        }
+      ]
+    },
+    "isActive": true,
+    "version": 1,
+    "createdAt": "2026-12-25T12:00:00Z",
+    "updatedAt": "2026-12-25T12:00:00Z"
+  },
+  {
+    "id": "el-type-custom-form",
+    "name": "Form Block",
+    "slug": "form-block",
+    "componentKey": "custom_form",
+    "category": "conversion",
+    "description": "Easy visual form builder for contact forms, bag inquiries, waitlists, or callback requests.",
+    "defaultConfig": {
+      "content": {
+        "title": "Send us a message",
+        "intro": "<p>Questions about a handbag, condition details, or availability? Leave your note and we will reply by email.</p>",
+        "fields": [
+          {
+            "id": "f-name",
+            "name": "name",
+            "label": "Full name",
+            "type": "text",
+            "placeholder": "Your name",
+            "required": true,
+            "width": "half"
+          },
+          {
+            "id": "f-email",
+            "name": "email",
+            "label": "Email address",
+            "type": "email",
+            "placeholder": "you@example.com",
+            "required": true,
+            "width": "half"
+          },
+          {
+            "id": "f-topic",
+            "name": "topic",
+            "label": "Topic",
+            "type": "select",
+            "placeholder": "Choose a topic…",
+            "required": false,
+            "width": "full",
+            "options": [
+              "General question",
+              "Ask about a specific bag",
+              "Measurements & condition",
+              "VIP waitlist request"
+            ]
+          },
+          {
+            "id": "f-message",
+            "name": "message",
+            "label": "Message",
+            "type": "textarea",
+            "placeholder": "Write your question here…",
+            "required": true,
+            "width": "full"
+          }
+        ],
+        "submitLabel": "Send message",
+        "successTitle": "Message received",
+        "successMessage": "Thank you for reaching out. We will reply to your email shortly."
+      },
+      "settings": {
+        "layout": "two_column",
+        "anchorId": "form"
+      }
+    },
+    "configurationSchema": {
+      "content": [
+        { "key": "title", "label": "Form Heading", "type": "text", "required": true },
+        { "key": "intro", "label": "Intro Copy", "type": "richtext" },
+        { "key": "fields", "label": "Form Fields", "type": "list" },
+        { "key": "submitLabel", "label": "Submit Button Label", "type": "text", "required": true },
+        { "key": "successTitle", "label": "Success Heading", "type": "text" },
+        { "key": "successMessage", "label": "Success Message", "type": "textarea" }
+      ],
+      "settings": [
+        {
+          "key": "layout",
+          "label": "Form Layout",
+          "type": "select",
+          "options": [
+            { "label": "Single column", "value": "single" },
+            { "label": "Two-column fields", "value": "two_column" },
+            { "label": "Split intro & form", "value": "split_intro" }
+          ]
+        },
+        { "key": "anchorId", "label": "Section anchor ID", "type": "text" }
+      ]
+    },
+    "isActive": true,
+    "version": 1,
+    "createdAt": "2026-12-26T12:00:00Z",
+    "updatedAt": "2026-12-26T12:00:00Z"
+  },
+  {
+    "id": "el-type-split-showcase-hero",
+    "name": "Split Showcase Hero",
+    "slug": "split-showcase-hero",
+    "componentKey": "split_showcase_hero",
+    "category": "hero",
+    "description": "Half-and-half editorial opening pairing a headline and two actions with a full-height handbag photo.",
+    "defaultConfig": {
+      "content": {
+        "title": "Selected handbags, photographed clearly",
+        "body": "Browse available designer pieces from Hermès, Chanel, Bottega Veneta, and Loewe with plain condition notes and direct email replies.",
+        "image": "https://images.unsplash.com/photo-1584917865442-de89df76afd3?auto=format&fit=crop&w=1400&q=85",
+        "imageAlt": "Red smooth calfskin top-handle handbag",
+        "ctaLabel": "Browse all bags",
+        "ctaHref": "/gallery",
+        "secondaryLabel": "Send an inquiry",
+        "secondaryHref": "#inquiry"
+      },
+      "settings": {
+        "anchorId": "top",
+        "imagePosition": "right",
+        "ctaAction": "navigate",
+        "secondaryCtaAction": "open_inquiry"
+      }
+    },
+    "configurationSchema": {
+      "content": [
+        { "key": "title", "label": "Heading", "type": "text", "required": true },
+        { "key": "body", "label": "Intro copy", "type": "richtext" },
+        { "key": "image", "label": "Hero photo", "type": "image", "required": true },
+        { "key": "imageAlt", "label": "Photo alt text", "type": "text" },
+        { "key": "ctaLabel", "label": "Primary button label", "type": "text" },
+        { "key": "secondaryLabel", "label": "Secondary link label", "type": "text" }
+      ],
+      "settings": [
+        {
+          "key": "imagePosition",
+          "label": "Image placement",
+          "type": "select",
+          "options": [
+            { "label": "Right", "value": "right" },
+            { "label": "Left", "value": "left" }
+          ]
+        },
+        { "key": "anchorId", "label": "Section anchor ID", "type": "text" }
+      ]
+    },
+    "isActive": true,
+    "version": 1,
+    "createdAt": "2026-12-26T12:30:00Z",
+    "updatedAt": "2026-12-26T12:30:00Z"
+  },
+  {
+    "id": "el-type-minimal-banner-hero",
+    "name": "Minimal Page Header",
+    "slug": "minimal-banner-hero",
+    "componentKey": "minimal_banner_hero",
+    "category": "hero",
+    "description": "Clean typography-led header for brand guides, FAQs, lookbooks, or informational pages.",
+    "defaultConfig": {
+      "content": {
+        "title": "Condition & care guide",
+        "lead": "How we inspect corners, stitching, hardware, and interior stamps before photographing each handbag.",
+        "ctaLabel": "Browse available bags",
+        "ctaHref": "/gallery"
+      },
+      "settings": {
+        "anchorId": "top",
+        "alignment": "left",
+        "ctaAction": "navigate"
+      }
+    },
+    "configurationSchema": {
+      "content": [
+        { "key": "title", "label": "Page heading", "type": "text", "required": true },
+        { "key": "lead", "label": "Summary copy", "type": "richtext" },
+        { "key": "ctaLabel", "label": "Action link label", "type": "text" }
+      ],
+      "settings": [
+        {
+          "key": "alignment",
+          "label": "Text alignment",
+          "type": "select",
+          "options": [
+            { "label": "Left aligned", "value": "left" },
+            { "label": "Centered", "value": "center" }
+          ]
+        },
+        { "key": "anchorId", "label": "Section anchor ID", "type": "text" }
+      ]
+    },
+    "isActive": true,
+    "version": 1,
+    "createdAt": "2026-12-26T12:30:00Z",
+    "updatedAt": "2026-12-26T12:30:00Z"
+  },
+  {
+    "id": "el-type-editorial-film-hero",
+    "name": "Full-Width Campaign Frame",
+    "slug": "editorial-film-hero",
+    "componentKey": "editorial_film_hero",
+    "category": "hero",
+    "description": "Full-bleed dark-scrimmed photo or looping video banner for seasonal edits and featured highlights.",
+    "defaultConfig": {
+      "content": {
+        "title": "Autumn leather edit",
+        "body": "Deep burgundy, smooth calfskin, and warm woven pieces inspected in person and ready for direct email inquiries.",
+        "image": "https://images.unsplash.com/photo-1548036328-c9fa89d128fa?auto=format&fit=crop&w=1800&q=85",
+        "imageAlt": "Black quilted leather camera bag on dark surface",
+        "videoUrl": "",
+        "ctaLabel": "Explore the edit",
+        "ctaHref": "/gallery"
+      },
+      "settings": {
+        "anchorId": "top",
+        "alignment": "left",
+        "ctaAction": "navigate"
+      }
+    },
+    "configurationSchema": {
+      "content": [
+        { "key": "title", "label": "Campaign heading", "type": "text", "required": true },
+        { "key": "body", "label": "Supporting copy", "type": "richtext" },
+        { "key": "image", "label": "Background photo / poster", "type": "image", "required": true },
+        { "key": "videoUrl", "label": "Optional background video URL (.mp4/.webm)", "type": "url" },
+        { "key": "imageAlt", "label": "Photo alt text", "type": "text" },
+        { "key": "ctaLabel", "label": "Button label", "type": "text" }
+      ],
+      "settings": [
+        {
+          "key": "alignment",
+          "label": "Content alignment",
+          "type": "select",
+          "options": [
+            { "label": "Left aligned", "value": "left" },
+            { "label": "Centered", "value": "center" }
+          ]
+        },
+        { "key": "anchorId", "label": "Section anchor ID", "type": "text" }
+      ]
+    },
+    "isActive": true,
+    "version": 1,
+    "createdAt": "2026-12-26T12:30:00Z",
+    "updatedAt": "2026-12-26T12:30:00Z"
+  },
+  {
+    "id": "el-type-lookbook-gallery",
+    "name": "Lookbook Photo Grid",
+    "slug": "lookbook-gallery",
+    "componentKey": "lookbook_gallery",
+    "category": "editorial",
+    "description": "Asymmetric 4-photo editorial lookbook for highlighting leather grains, stitching, and clasps.",
+    "defaultConfig": {
+      "content": {
+        "title": "Detail photography",
+        "lead": "Every piece is photographed under even natural light so leather finish, corners, and hardware stay clear.",
+        "photos": [
+          {
+            "image": "https://images.unsplash.com/photo-1584917865442-de89df76afd3?auto=format&fit=crop&w=1200&q=85",
+            "alt": "Red calfskin top-handle bag",
+            "caption": "Smooth red calfskin with palladium clasp."
+          },
+          {
+            "image": "https://images.unsplash.com/photo-1591561954557-26941169b49e?auto=format&fit=crop&w=1000&q=85",
+            "alt": "Structured leather handbag detail",
+            "caption": "Neat top-handle stitching and upright gussets."
+          },
+          {
+            "image": "https://images.unsplash.com/photo-1548036328-c9fa89d128fa?auto=format&fit=crop&w=1000&q=85",
+            "alt": "Black quilted camera bag",
+            "caption": "Soft chevron quilting and woven chain strap."
+          },
+          {
+            "image": "https://images.unsplash.com/photo-1594223274512-ad4803739b7c?auto=format&fit=crop&w=1200&q=85",
+            "alt": "Teal calfskin flap bag",
+            "caption": "Clean front flap geometry with gold-tone closure."
+          }
+        ]
+      },
+      "settings": { "anchorId": "lookbook" }
+    },
+    "configurationSchema": {
+      "content": [
+        { "key": "title", "label": "Heading", "type": "text", "required": true },
+        { "key": "lead", "label": "Intro copy", "type": "richtext" },
+        { "key": "photos", "label": "Lookbook photos", "type": "list" }
+      ],
+      "settings": [{ "key": "anchorId", "label": "Section anchor ID", "type": "text" }]
+    },
+    "isActive": true,
+    "version": 1,
+    "createdAt": "2026-12-26T12:30:00Z",
+    "updatedAt": "2026-12-26T12:30:00Z"
+  },
+  {
+    "id": "el-type-faq-accordion",
+    "name": "Questions & Answers",
+    "slug": "faq-accordion",
+    "componentKey": "faq_accordion",
+    "category": "editorial",
+    "description": "Expandable FAQ section answering common buyer questions about condition, authenticity, and inquiries.",
+    "defaultConfig": {
+      "content": {
+        "title": "Common questions",
+        "lead": "Straight answers about how our showroom lists bags and responds to email inquiries.",
+        "ctaLabel": "Ask another question",
+        "ctaHref": "#inquiry",
+        "items": [
+          {
+            "question": "How do I inquire about a specific handbag?",
+            "answer": "Open any bag's details page and click Ask about this bag. The email form automatically includes the exact piece you were viewing."
+          },
+          {
+            "question": "Can I request extra close-up photos or measurements?",
+            "answer": "Yes. Mention what angles or measurements you would like in your note and we will send natural-light photos directly by email."
+          },
+          {
+            "question": "Do I need an account to browse or contact you?",
+            "answer": "No. Purse TIME is a showcase and inquiry showroom—there is no registration, cart, or online checkout required."
+          },
+          {
+            "question": "How are condition notes written?",
+            "answer": "We inspect corners, straps, interior lining, and hardware in person and describe any light marks plainly on each listing."
+          }
+        ]
+      },
+      "settings": { "anchorId": "faq", "ctaAction": "open_inquiry" }
+    },
+    "configurationSchema": {
+      "content": [
+        { "key": "title", "label": "Heading", "type": "text", "required": true },
+        { "key": "lead", "label": "Intro copy", "type": "richtext" },
+        { "key": "ctaLabel", "label": "Action link label", "type": "text" },
+        { "key": "items", "label": "Questions & Answers", "type": "list" }
+      ],
+      "settings": [{ "key": "anchorId", "label": "Section anchor ID", "type": "text" }]
+    },
+    "isActive": true,
+    "version": 1,
+    "createdAt": "2026-12-26T12:30:00Z",
+    "updatedAt": "2026-12-26T12:30:00Z"
+  },
+  {
+    "id": "el-type-style-category-strip",
+    "name": "Browse by Bag Style",
+    "slug": "style-category-strip",
+    "componentKey": "style_category_strip",
+    "category": "navigation",
+    "description": "Four visual style cards (Top Handle, Flap, Crossbody, Evening) with live catalog bag counts.",
+    "defaultConfig": {
+      "content": {
+        "title": "Browse by bag style",
+        "lead": "Jump straight to the silhouette that suits how you carry your bag every day.",
+        "items": [
+          {
+            "label": "Top Handle",
+            "silhouetteKey": "top-handle",
+            "note": "Structured everyday classics with firm handles.",
+            "image": "https://images.unsplash.com/photo-1584917865442-de89df76afd3?auto=format&fit=crop&w=800&q=85",
+            "href": "/gallery?silhouette=top-handle"
+          },
+          {
+            "label": "Flap Bags",
+            "silhouetteKey": "flap",
+            "note": "Clean front closures for shoulder or crossbody wear.",
+            "image": "https://images.unsplash.com/photo-1594223274512-ad4803739b7c?auto=format&fit=crop&w=800&q=85",
+            "href": "/gallery?silhouette=flap"
+          },
+          {
+            "label": "Crossbody & Camera",
+            "silhouetteKey": "crossbody",
+            "note": "Hands-free zip shapes with chain or leather straps.",
+            "image": "https://images.unsplash.com/photo-1548036328-c9fa89d128fa?auto=format&fit=crop&w=800&q=85",
+            "href": "/gallery?silhouette=crossbody"
+          },
+          {
+            "label": "Woven & Evening",
+            "silhouetteKey": "evening",
+            "note": "Compact evening pieces and soft woven textures.",
+            "image": "https://images.unsplash.com/photo-1591561954557-26941169b49e?auto=format&fit=crop&w=800&q=85",
+            "href": "/gallery?silhouette=evening"
+          }
+        ]
+      },
+      "settings": { "anchorId": "styles" }
+    },
+    "configurationSchema": {
+      "content": [
+        { "key": "title", "label": "Heading", "type": "text", "required": true },
+        { "key": "lead", "label": "Intro copy", "type": "textarea" },
+        { "key": "items", "label": "Style cards", "type": "list" }
+      ],
+      "settings": [{ "key": "anchorId", "label": "Section anchor ID", "type": "text" }]
+    },
+    "isActive": true,
+    "version": 1,
+    "createdAt": "2026-12-26T12:30:00Z",
+    "updatedAt": "2026-12-26T12:30:00Z"
+  },
+  {
+    "id": "el-type-quick-jump-bar",
+    "name": "Section Anchor Bar",
+    "slug": "quick-jump-bar",
+    "componentKey": "quick_jump_bar",
+    "category": "navigation",
+    "description": "Horizontal quick-jump bar for navigating smoothly between sections on a page or opening modals.",
+    "defaultConfig": {
+      "content": {
+        "label": "On this page",
+        "links": [
+          { "label": "About", "sectionId": "about", "action": "scroll_section" },
+          { "label": "Brands", "sectionId": "collections", "action": "scroll_section" },
+          { "label": "Featured Bags", "sectionId": "featured", "action": "scroll_section" },
+          { "label": "Condition Guide", "modalId": "glob-modal-care", "action": "open_modal" },
+          { "label": "Contact", "sectionId": "contact", "action": "scroll_section" }
+        ]
+      },
+      "settings": { "sticky": false }
+    },
+    "configurationSchema": {
+      "content": [
+        { "key": "label", "label": "Bar label", "type": "text" },
+        { "key": "links", "label": "Jump links", "type": "list" }
+      ],
+      "settings": [
+        { "key": "sticky", "label": "Stick below navigation bar on scroll", "type": "boolean" },
+        { "key": "anchorId", "label": "Section anchor ID", "type": "text" }
+      ]
+    },
+    "isActive": true,
+    "version": 1,
+    "createdAt": "2026-12-26T12:30:00Z",
+    "updatedAt": "2026-12-26T12:30:00Z"
+  },
+  {
+    "id": "el-type-editorial-link-directory",
+    "name": "Curated Link Directory",
+    "slug": "editorial-link-directory",
+    "componentKey": "editorial_link_directory",
+    "category": "navigation",
+    "description": "Multi-column index of bordered showroom links for brand pages, guides, and modal popups.",
+    "defaultConfig": {
+      "content": {
+        "title": "Explore the showroom",
+        "lead": "Go straight to a brand collection, read our inspection guide, or request a closer look.",
+        "items": [
+          {
+            "title": "Hermès Collection",
+            "description": "Structured Kelly top-handles and compact flap bags.",
+            "href": "/gallery?maison=hermes",
+            "action": "navigate"
+          },
+          {
+            "title": "Chanel Collection",
+            "description": "Quilted leather camera bags and evening flaps.",
+            "href": "/gallery?maison=chanel",
+            "action": "navigate"
+          },
+          {
+            "title": "Authenticity & Condition Guide",
+            "description": "How we photograph corners, stitching, and clasps.",
+            "modalId": "glob-modal-care",
+            "action": "open_modal"
+          },
+          {
+            "title": "Request a Closer Look",
+            "description": "Ask for extra photos or measurements on any bag.",
+            "modalId": "glob-modal-viewing",
+            "action": "open_modal"
+          }
+        ]
+      },
+      "settings": { "columns": 2, "anchorId": "directory" }
+    },
+    "configurationSchema": {
+      "content": [
+        { "key": "title", "label": "Heading", "type": "text", "required": true },
+        { "key": "lead", "label": "Intro copy", "type": "textarea" },
+        { "key": "items", "label": "Directory links", "type": "list" }
+      ],
+      "settings": [
+        {
+          "key": "columns",
+          "label": "Desktop columns",
+          "type": "select",
+          "options": [
+            { "label": "2 columns", "value": "2" },
+            { "label": "3 columns", "value": "3" }
+          ]
+        },
+        { "key": "anchorId", "label": "Section anchor ID", "type": "text" }
+      ]
+    },
+    "isActive": true,
+    "version": 1,
+    "createdAt": "2026-12-26T12:30:00Z",
+    "updatedAt": "2026-12-26T12:30:00Z"
+  },
+  {
+    "id": "el-type-spotlight-piece",
+    "name": "Single Bag Spotlight",
+    "slug": "spotlight-piece",
+    "componentKey": "spotlight_piece",
+    "category": "catalog",
+    "description": "Dynamic feature pulling one live handbag from the catalog with specs and direct inquiry button.",
+    "defaultConfig": {
+      "content": {
+        "heading": "Featured piece",
+        "summaryOverride": "",
+        "inquireLabel": "Ask about this bag",
+        "detailsLabel": "View full details"
+      },
+      "settings": {
+        "anchorId": "spotlight",
+        "imagePosition": "left",
+        "productId": "prod-1",
+        "singleProductSource": {
+          "entity": "product",
+          "lookupMode": "specific",
+          "productId": "prod-1",
+          "productSlug": "hermes-kelly-25-red-calfskin",
+          "queryParam": "piece"
+        }
+      }
+    },
+    "configurationSchema": {
+      "content": [
+        { "key": "heading", "label": "Small section label", "type": "text" },
+        { "key": "summaryOverride", "label": "Custom description (optional — overrides bag description)", "type": "richtext" },
+        { "key": "inquireLabel", "label": "Inquiry button label", "type": "text" },
+        { "key": "detailsLabel", "label": "Details link label", "type": "text" }
+      ],
+      "settings": [
+        {
+          "key": "imagePosition",
+          "label": "Image placement",
+          "type": "select",
+          "options": [
+            { "label": "Left", "value": "left" },
+            { "label": "Right", "value": "right" }
+          ]
+        },
+        { "key": "anchorId", "label": "Section anchor ID", "type": "text" }
+      ]
+    },
+    "isActive": true,
+    "version": 1,
+    "createdAt": "2026-12-26T12:30:00Z",
+    "updatedAt": "2026-12-26T12:30:00Z"
+  },
+  {
+    "id": "el-type-new-arrivals-grid",
+    "name": "Curated Bag Showcase Grid",
+    "slug": "new-arrivals-grid",
+    "componentKey": "new_arrivals_grid",
+    "category": "catalog",
+    "description": "Dynamic 2-, 3-, or 4-column handbag grid pulling live listings with optional brand filter tabs.",
+    "defaultConfig": {
+      "content": {
+        "title": "Latest handbags",
+        "lead": "Recently photographed pieces currently available for email inquiry.",
+        "ctaLabel": "See all bags",
+        "ctaHref": "/gallery"
+      },
+      "settings": {
+        "anchorId": "arrivals",
+        "columns": 4,
+        "showBrandTabs": true,
+        "limit": 4,
+        "dataSource": {
+          "entity": "products",
+          "selectionMode": "dynamic",
+          "sort": "year-desc",
+          "limit": 4
+        }
+      }
+    },
+    "configurationSchema": {
+      "content": [
+        { "key": "title", "label": "Heading", "type": "text", "required": true },
+        { "key": "lead", "label": "Intro copy", "type": "textarea" },
+        { "key": "ctaLabel", "label": "Header link label", "type": "text" }
+      ],
+      "settings": [
+        {
+          "key": "columns",
+          "label": "Desktop columns",
+          "type": "select",
+          "options": [
+            { "label": "2 columns", "value": "2" },
+            { "label": "3 columns", "value": "3" },
+            { "label": "4 columns", "value": "4" }
+          ]
+        },
+        { "key": "showBrandTabs", "label": "Show quick brand filter tabs", "type": "boolean" },
+        { "key": "limit", "label": "Max bags shown", "type": "number" },
+        { "key": "anchorId", "label": "Section anchor ID", "type": "text" }
+      ]
+    },
+    "isActive": true,
+    "version": 1,
+    "createdAt": "2026-12-26T12:30:00Z",
+    "updatedAt": "2026-12-26T12:30:00Z"
+  },
+  {
+    "id": "el-type-concierge-cta-split",
+    "name": "Private Sourcing Split",
+    "slug": "concierge-cta-split",
+    "componentKey": "concierge_cta_split",
+    "category": "conversion",
+    "description": "Two-column showroom callout with framed photo and direct modal or email sourcing button.",
+    "defaultConfig": {
+      "content": {
+        "title": "Looking for a specific handbag?",
+        "body": "Tell us the brand, size, leather, or hardware finish you want. We will let you know what is available and send clear photos by email.",
+        "note": "Direct email reply · No account or payment required",
+        "image": "https://images.unsplash.com/photo-1591561954557-26941169b49e?auto=format&fit=crop&w=1200&q=85",
+        "imageAlt": "Showroom handbag close-up",
+        "ctaLabel": "Request a closer look",
+        "ctaHref": "#modal",
+        "secondaryLabel": "Browse all bags",
+        "secondaryHref": "/gallery"
+      },
+      "settings": {
+        "anchorId": "sourcing",
+        "imagePosition": "right",
+        "ctaAction": "open_modal",
+        "ctaModalId": "glob-modal-viewing"
+      }
+    },
+    "configurationSchema": {
+      "content": [
+        { "key": "title", "label": "Heading", "type": "text", "required": true },
+        { "key": "body", "label": "Body copy", "type": "richtext", "required": true },
+        { "key": "note", "label": "Small note below buttons", "type": "text" },
+        { "key": "image", "label": "Photo", "type": "image", "required": true },
+        { "key": "imageAlt", "label": "Photo alt text", "type": "text" },
+        { "key": "ctaLabel", "label": "Primary button label", "type": "text", "required": true },
+        { "key": "secondaryLabel", "label": "Secondary link label", "type": "text" },
+        { "key": "secondaryHref", "label": "Secondary link URL", "type": "url" }
+      ],
+      "settings": [
+        {
+          "key": "imagePosition",
+          "label": "Image placement",
+          "type": "select",
+          "options": [
+            { "label": "Right", "value": "right" },
+            { "label": "Left", "value": "left" }
+          ]
+        },
+        { "key": "anchorId", "label": "Section anchor ID", "type": "text" }
+      ]
+    },
+    "isActive": true,
+    "version": 1,
+    "createdAt": "2026-12-26T12:30:00Z",
+    "updatedAt": "2026-12-26T12:30:00Z"
+  },
+  {
+    "id": "el-type-showroom-steps",
+    "name": "How Inquiries Work",
+    "slug": "showroom-steps",
+    "componentKey": "showroom_steps",
+    "category": "conversion",
+    "description": "Clean 3-step overview explaining how visitors browse bags, email inquiries, and receive photos.",
+    "defaultConfig": {
+      "content": {
+        "title": "How inquiries work",
+        "lead": "Three plain steps—no online cart, account sign-up, or checkout pressure.",
+        "steps": [
+          {
+            "title": "Browse available bags",
+            "body": "Filter by brand, style, or hardware and inspect each piece's photos and condition notes."
+          },
+          {
+            "title": "Send a direct note",
+            "body": "Click Ask about this bag on any listing and tell us what photos, measurements, or details you need."
+          },
+          {
+            "title": "Receive an email reply",
+            "body": "We answer directly by email with any additional photos and plain answers about availability."
+          }
+        ],
+        "ctaLabel": "Send an inquiry",
+        "ctaHref": "#inquiry"
+      },
+      "settings": { "anchorId": "how-it-works", "ctaAction": "open_inquiry" }
+    },
+    "configurationSchema": {
+      "content": [
+        { "key": "title", "label": "Heading", "type": "text", "required": true },
+        { "key": "lead", "label": "Intro copy", "type": "richtext" },
+        { "key": "steps", "label": "Steps", "type": "list" },
+        { "key": "ctaLabel", "label": "Button label", "type": "text" }
+      ],
+      "settings": [{ "key": "anchorId", "label": "Section anchor ID", "type": "text" }]
+    },
+    "isActive": true,
+    "version": 1,
+    "createdAt": "2026-12-26T12:30:00Z",
+    "updatedAt": "2026-12-26T12:30:00Z"
+  },
+  {
+    "id": "el-type-trust-statement-band",
+    "name": "Authenticity & Inspection Band",
+    "slug": "trust-statement-band",
+    "componentKey": "trust_statement_band",
+    "category": "conversion",
+    "description": "High-contrast navy statement block summarizing in-person inspection and opening the guide modal.",
+    "defaultConfig": {
+      "content": {
+        "title": "Every bag checked in person",
+        "body": "We photograph and inspect every handbag ourselves before adding it to Purse TIME, so you see true leather color, corners, and hardware condition upfront.",
+        "ctaLabel": "Read our inspection guide",
+        "ctaHref": "#modal",
+        "facts": [
+          {
+            "title": "Hands-on inspection",
+            "detail": "Stitching, interior stamps, edges, and clasps reviewed in person."
+          },
+          {
+            "title": "Natural-light photos",
+            "detail": "Clear front, handle, corner, and clasp views with no heavy filters."
+          },
+          {
+            "title": "Direct email answers",
+            "detail": "Ask about any detail and receive an honest reply straight to your inbox."
+          }
+        ]
+      },
+      "settings": {
+        "anchorId": "inspection",
+        "ctaAction": "open_modal",
+        "ctaModalId": "glob-modal-care"
+      }
+    },
+    "configurationSchema": {
+      "content": [
+        { "key": "title", "label": "Statement heading", "type": "text", "required": true },
+        { "key": "body", "label": "Summary copy", "type": "richtext", "required": true },
+        { "key": "ctaLabel", "label": "Link label", "type": "text" },
+        { "key": "facts", "label": "Key points", "type": "list" }
+      ],
+      "settings": [{ "key": "anchorId", "label": "Section anchor ID", "type": "text" }]
+    },
+    "isActive": true,
+    "version": 1,
+    "createdAt": "2026-12-26T12:30:00Z",
+    "updatedAt": "2026-12-26T12:30:00Z"
   }
 ]

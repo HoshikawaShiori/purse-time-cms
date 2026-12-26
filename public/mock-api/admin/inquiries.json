@@ -1,0 +1,51 @@
+[
+  {
+    "id": "inq-101",
+    "referenceId": "INQ-PROD1-8F2A",
+    "pieceId": "prod-1",
+    "pieceSlug": "hermes-kelly-25-red-calfskin",
+    "pieceName": "Hermès Kelly 25",
+    "name": "Camille Laurent",
+    "email": "camille.laurent@example.com",
+    "message": "Could you share close-up photos of the inside stamp and confirm whether the lock keys are original?",
+    "status": "new",
+    "notes": "",
+    "receivedAt": "2026-12-24T15:20:00Z"
+  },
+  {
+    "id": "inq-102",
+    "referenceId": "INQ-PROD2-4C9B",
+    "pieceId": "prod-2",
+    "pieceSlug": "chanel-classic-camera-bag-black",
+    "pieceName": "Chanel Classic Camera Bag",
+    "name": "Elena Rostova",
+    "email": "elena.r@example.com",
+    "message": "Interested in the strap drop length for crossbody wear.",
+    "status": "replied",
+    "notes": "Sent strap drop measurement (54cm) and additional chain close-ups.",
+    "receivedAt": "2026-12-23T09:45:00Z"
+  },
+  {
+    "id": "inq-103",
+    "referenceId": "INQ-GEN-7E1D",
+    "name": "Marcus Chen",
+    "email": "m.chen@example.com",
+    "message": "Looking for a structured Hermès top-handle in neutral gold or etoupe calfskin.",
+    "status": "new",
+    "notes": "",
+    "receivedAt": "2026-12-22T18:10:00Z"
+  },
+  {
+    "id": "inq-104",
+    "referenceId": "INQ-PROD6-2A0F",
+    "pieceId": "prod-6",
+    "pieceSlug": "loewe-goya-flap-teal-calfskin",
+    "pieceName": "Loewe Goya Flap",
+    "name": "Sofia Alverez",
+    "email": "sofia.alverez@example.com",
+    "message": "Is the teal Goya Flap still available?",
+    "status": "archived",
+    "notes": "Followed up via email on Dec 21.",
+    "receivedAt": "2026-12-20T11:30:00Z"
+  }
+]
