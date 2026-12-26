@@ -9,6 +9,7 @@ import {
   Image as ImageIcon,
   Layers,
   LayoutTemplate,
+  LogOut,
   Mail,
   Menu,
   MessageSquare,
@@ -29,7 +30,7 @@ interface AdminLayoutProps {
 }
 
 export const AdminLayout: React.FC<AdminLayoutProps> = ({ basePath }) => {
-  const { user, setRole } = useAdminAuth();
+  const { user, setRole, isLiveAuth, logout } = useAdminAuth();
   const location = useLocation();
   const [mobileNavOpen, setMobileNavOpen] = useState(false);
   const [quickJumpOpen, setQuickJumpOpen] = useState(false);
@@ -250,22 +251,39 @@ export const AdminLayout: React.FC<AdminLayoutProps> = ({ basePath }) => {
         <div className="flex items-center justify-between gap-2 pt-1">
           <div className="min-w-0">
             <p className="truncate font-sans text-xs font-medium text-white">{user.name}</p>
-            <p className="truncate font-sans text-[11px] text-[#D4DCE8]/75">Demo session</p>
+            <p className="truncate font-sans text-[11px] capitalize text-[#D4DCE8]/75">
+              {isLiveAuth ? `${user.role} · Signed in` : 'Demo session'}
+            </p>
           </div>
-          <label className="sr-only" htmlFor="adminRoleSwitch">
-            Access level
-          </label>
-          <select
-            id="adminRoleSwitch"
-            value={user.role}
-            onChange={(e) => setRole(e.target.value as AdminRole)}
-            className="h-8 cursor-pointer border border-white/20 bg-[#0D1E3E] px-2 font-sans text-[11px] text-white focus:border-[#DFB572] focus:outline-none"
-            title="Switch team permission level"
-          >
-            <option value="admin">Admin</option>
-            <option value="editor">Editor</option>
-            <option value="viewer">Viewer</option>
-          </select>
+          {isLiveAuth ? (
+            <button
+              type="button"
+              onClick={() => void logout()}
+              title="Sign out"
+              aria-label="Sign out"
+              className="inline-flex h-8 shrink-0 cursor-pointer items-center gap-1 border border-white/20 bg-[#0D1E3E] px-2 font-sans text-[11px] text-white hover:border-[#DFB572] hover:bg-[#B53555]"
+            >
+              <LogOut className="h-3.5 w-3.5" aria-hidden="true" />
+              <span>Out</span>
+            </button>
+          ) : (
+            <>
+              <label className="sr-only" htmlFor="adminRoleSwitch">
+                Access level
+              </label>
+              <select
+                id="adminRoleSwitch"
+                value={user.role}
+                onChange={(e) => setRole(e.target.value as AdminRole)}
+                className="h-8 cursor-pointer border border-white/20 bg-[#0D1E3E] px-2 font-sans text-[11px] text-white focus:border-[#DFB572] focus:outline-none"
+                title="Switch team permission level"
+              >
+                <option value="admin">Admin</option>
+                <option value="editor">Editor</option>
+                <option value="viewer">Viewer</option>
+              </select>
+            </>
+          )}
         </div>
       </div>
     </div>
