@@ -1,0 +1,79 @@
+name: CI/CD — Deploy Purse TIME CMS to AWS S3 & CloudFront
+
+on:
+  push:
+    branches:
+      - main
+  pull_request:
+    branches:
+      - main
+  workflow_dispatch:
+
+permissions:
+  id-token: write
+  contents: read
+
+concurrency:
+  group: purse-time-cms-${{ github.ref }}
+  cancel-in-progress: ${{ github.ref != 'refs/heads/main' }}
+
+jobs:
+  build-and-deploy:
+    name: Typecheck, Build & Deploy to AWS
+    runs-on: ubuntu-latest
+    env:
+      AWS_REGION: ap-northeast-1
+      AWS_DEPLOY_ROLE_ARN: ${{ vars.AWS_DEPLOY_ROLE_ARN || 'arn:aws:iam::399855128534:role/PurseTimeGitHubDeployRole' }}
+      CMS_S3_BUCKET: ${{ vars.CMS_S3_BUCKET || 'purse-time-cms-399855128534' }}
+      CMS_CLOUDFRONT_ID: ${{ vars.CMS_CLOUDFRONT_ID || 'E177CAJI7CUH4W' }}
+      VITE_API_STATIC_JSON: 'false'
+      VITE_API_BASE_URL: ${{ vars.VITE_API_BASE_URL || 'https://dwmdpxemrxo2x.cloudfront.net/api' }}
+      VITE_GRAPHQL_ENDPOINT: ${{ vars.VITE_GRAPHQL_ENDPOINT || 'https://dwmdpxemrxo2x.cloudfront.net/graphql' }}
+      VITE_SITE_URL: ${{ vars.VITE_SITE_URL || 'https://d3h1uwd7awzy2f.cloudfront.net' }}
+      VITE_API_WITH_CREDENTIALS: 'false'
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Set up Node.js 22
+        uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+          cache: 'npm'
+
+      - name: Install dependencies
+        run: npm ci
+
+      - name: Typecheck & build production SPA bundle
+        run: |
+          npm run typecheck
+          npm run build:client
+          rm -rf dist/mock-api
+
+      - name: Configure AWS credentials via GitHub OIDC
+        if: github.event_name != 'pull_request' && github.ref == 'refs/heads/main'
+        uses: aws-actions/configure-aws-credentials@v4
+        with:
+          role-to-assume: ${{ env.AWS_DEPLOY_ROLE_ARN }}
+          aws-region: ${{ env.AWS_REGION }}
+
+      - name: Sync build artifacts to S3 & invalidate CloudFront
+        if: github.event_name != 'pull_request' && github.ref == 'refs/heads/main'
+        run: |
+          aws s3 sync dist/assets/ "s3://${CMS_S3_BUCKET}/assets/" \
+            --cache-control "public, max-age=31536000, immutable" \
+            --delete
+
+          aws s3 sync dist/ "s3://${CMS_S3_BUCKET}/" \
+            --exclude "assets/*" \
+            --cache-control "public, max-age=60, must-revalidate" \
+            --delete
+
+          aws cloudfront create-invalidation \
+            --distribution-id "$CMS_CLOUDFRONT_ID" \
+            --paths "/*"
+
+      - name: Verify live CloudFront HTTPS storefront
+        if: github.event_name != 'pull_request' && github.ref == 'refs/heads/main'
+        run: |
+          curl -fsSI "$VITE_SITE_URL/" | head -n 5
