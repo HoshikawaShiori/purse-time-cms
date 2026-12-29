@@ -1,5 +1,28 @@
 import DOMPurify from 'dompurify';
 
+let hooksInstalled = false;
+
+function ensureDomPurifyHooks(): void {
+  if (hooksInstalled || typeof window === 'undefined' || typeof DOMPurify?.addHook !== 'function') {
+    return;
+  }
+  hooksInstalled = true;
+  DOMPurify.addHook('afterSanitizeAttributes', (node) => {
+    if ('target' in node && node.getAttribute('target') === '_blank') {
+      node.setAttribute('rel', 'noopener noreferrer');
+    }
+    for (const attr of ['href', 'src', 'action', 'formaction']) {
+      const val = node.getAttribute(attr);
+      if (val) {
+        const clean = val.replace(/[\u0000-\u001F\u007F]/g, '').trim();
+        if (/^(?:javascript|vbscript|data\s*:\s*text\/html):/i.test(clean) || /^[/\\]{2,}/.test(clean)) {
+          node.removeAttribute(attr);
+        }
+      }
+    }
+  });
+}
+
 const ALLOWED_TAGS = [
   'p',
   'br',
@@ -163,6 +186,7 @@ export function paragraphsToHtml(paragraphs: string[] | undefined | null): strin
 export function sanitizeRichHtml(raw: string): string {
   if (!raw) return '';
   if (typeof window !== 'undefined' && typeof DOMPurify?.sanitize === 'function') {
+    ensureDomPurifyHooks();
     return DOMPurify.sanitize(raw, {
       ALLOWED_TAGS,
       ALLOWED_ATTR,
@@ -183,6 +207,7 @@ export function sanitizeRichHtml(raw: string): string {
 export function sanitizeCustomElementHtml(raw: string): string {
   if (!raw) return '';
   if (typeof window !== 'undefined' && typeof DOMPurify?.sanitize === 'function') {
+    ensureDomPurifyHooks();
     return DOMPurify.sanitize(raw, {
       ALLOWED_TAGS: CUSTOM_ELEMENT_TAGS,
       ALLOWED_ATTR: CUSTOM_ELEMENT_ATTR,

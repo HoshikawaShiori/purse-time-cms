@@ -66,6 +66,20 @@ export interface SiteColorSettings {
   darkMutedText?: string;
 }
 
+export type CrmProviderKey = 'custom' | 'hubspot' | 'segment' | 'salesforce' | 'zoho';
+
+export interface SiteTrackingSettings {
+  firstPartyEnabled?: boolean;
+  pixelFallbackEnabled?: boolean;
+  respectDnt?: boolean;
+  ga4MeasurementId?: string;
+  gtmContainerId?: string;
+  metaPixelId?: string;
+  crmProvider?: CrmProviderKey;
+  crmWebhookUrl?: string;
+  crmWebhookSecret?: string;
+}
+
 export interface SiteSettings {
   brandName: string;
   tagline: string;
@@ -81,6 +95,7 @@ export interface SiteSettings {
   };
   typography?: SiteTypographySettings;
   colors?: SiteColorSettings;
+  tracking?: SiteTrackingSettings;
 }
 
 export interface InquiryPayload {

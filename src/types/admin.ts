@@ -36,6 +36,11 @@ export interface AnalyticsOverview {
     publishedPages: number;
     dossierViews30d: number;
     viewsDeltaPct: number;
+    pageViews30d?: number;
+    pageViewsDeltaPct?: number;
+    uniqueSessions30d?: number;
+    inquiryOpens30d?: number;
+    conversionRatePct?: number;
   };
   inquiriesByWeek: Array<{ label: string; count: number }>;
   demandByMaison: Array<{ maison: string; key: string; inquiries: number; views: number }>;
@@ -47,6 +52,9 @@ export interface AnalyticsOverview {
     views: number;
     inquiries: number;
   }>;
+  eventCounts30d?: Record<string, number>;
+  topPages?: Array<{ path: string; views: number }>;
+  topSources?: Array<{ source: string; visits: number }>;
 }
 
 export interface ExtendedSiteSettings extends SiteSettings {

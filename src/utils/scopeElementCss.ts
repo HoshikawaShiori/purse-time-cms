@@ -18,7 +18,11 @@ function stripUnsafeCss(raw: string): string {
   return raw
     .replace(/<\/style/gi, '')
     .replace(/@import\b[^;]*;?/gi, '')
-    .replace(/expression\s*\(/gi, '');
+    .replace(/@charset\b[^;]*;?/gi, '')
+    .replace(/expression\s*\(/gi, '')
+    .replace(/behavior\s*:[^;}\n]*/gi, '')
+    .replace(/-moz-binding\s*:[^;}\n]*/gi, '')
+    .replace(/url\s*\(\s*['"]?\s*(?:javascript|vbscript|data\s*:\s*text\/html)[^)]*\)/gi, 'none');
 }
 
 function splitSelectors(selectorList: string): string[] {

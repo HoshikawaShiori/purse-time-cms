@@ -5,6 +5,7 @@ import { usePageDynamicData } from '../../../context/PageDynamicDataContext';
 import { useShowroom } from '../../../context/ShowroomContext';
 import { useProductsQuery } from '../../../hooks/useProductsQuery';
 import { SeoHead } from '../../../seo/SeoHead';
+import { trackProductView } from '../../../services/analytics/tracker';
 import { catalogService } from '../../../services/catalog/catalogService';
 import type { ProductRecord } from '../../../types/catalog';
 import type { ProductDetailContent, ProductDetailSettings } from '../../../types/cms';
@@ -113,6 +114,11 @@ export const ProductDetailSection: React.FC<
       active = false;
     };
   }, [requestedSlug]);
+
+  useEffect(() => {
+    if (!piece) return;
+    trackProductView(piece, `/product/${encodeURIComponent(piece.slug)}`);
+  }, [piece]);
 
   const relatedLimit = settings?.dataSource?.relatedLimit ?? settings?.relatedCount ?? 3;
   const { items: related } = useProductsQuery(

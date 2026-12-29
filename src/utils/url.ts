@@ -1,12 +1,19 @@
 /**
- * Validates CMS-provided URLs to block unsafe schemes (e.g. javascript:, vbscript:, data:text/html).
+ * Validates CMS-provided URLs to block unsafe schemes (e.g. javascript:, vbscript:, data:text/html),
+ * control characters, and protocol-relative open redirects (//evil.com or /\evil.com).
  * Allows relative paths, hash anchors, http(s)/mailto URLs, IndexedDB media refs, blob URLs,
  * and safe raster image data URIs.
  */
 export function sanitizeUrl(raw?: string | null, fallback = '#'): string {
   if (!raw || typeof raw !== 'string') return fallback;
-  const trimmed = raw.trim();
+  // Strip ASCII control characters (including tabs/newlines used in open-redirect bypasses)
+  const trimmed = raw.replace(/[\u0000-\u001F\u007F]/g, '').trim();
   if (!trimmed) return fallback;
+
+  // Explicitly block protocol-relative URLs (//host) and backslash variants (/\host, \/host)
+  if (/^[/\\]{2,}/.test(trimmed) || /^\/\\/.test(trimmed)) {
+    return fallback;
+  }
 
   if (
     trimmed.startsWith('/') ||

@@ -13,6 +13,7 @@ import {
   resolveQueryVariableNames,
 } from '../../../utils/queryVariables';
 import { catalogService } from '../../../services/catalog/catalogService';
+import { trackLeadGenerated } from '../../../services/analytics/tracker';
 import { scrollToSectionOrNavigate } from '../../../utils/actionNavigation';
 import { PaginationBar } from '../../common/PaginationBar';
 import type { SectionComponentProps } from '../HeroSection/HeroSection';
@@ -291,6 +292,11 @@ export const CustomElementSection: React.FC<CustomElementSectionProps> = ({
         message: extras.join('\n') || 'Custom HTML form submission',
       })
       .then((res) => {
+        trackLeadGenerated({
+          referenceId: res.referenceId,
+          product: resolvedSingleProduct,
+          leadSource: 'custom_form',
+        });
         setFormNotice({
           tone: 'success',
           message: `${successMsg} (Ref: ${res.referenceId})`,

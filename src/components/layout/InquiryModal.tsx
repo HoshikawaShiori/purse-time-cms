@@ -1,5 +1,6 @@
 import React, { useEffect, useRef, useState } from 'react';
 import { useShowroom } from '../../context/ShowroomContext';
+import { trackLeadGenerated } from '../../services/analytics/tracker';
 import { catalogService } from '../../services/catalog/catalogService';
 import { BrandHeadingText } from '../common/BrandHeadingText';
 import { CloseIcon } from '../common/Icons';
@@ -67,13 +68,19 @@ export const InquiryModal: React.FC = () => {
 
     setSubmitting(true);
     try {
-      await catalogService.submitInquiry({
+      const result = await catalogService.submitInquiry({
         pieceId: inquiryPiece?.id,
         pieceSlug: inquiryPiece?.slug,
         pieceName: inquiryPiece?.fullName,
         name: name.trim(),
         email: email.trim(),
         message: message.trim() || undefined,
+      });
+
+      trackLeadGenerated({
+        referenceId: result.referenceId,
+        product: inquiryPiece,
+        leadSource: 'inquiry_modal',
       });
 
       const first = name.trim().split(/\s+/)[0];

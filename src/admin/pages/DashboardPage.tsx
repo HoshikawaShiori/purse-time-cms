@@ -1,8 +1,10 @@
 import React, { useEffect, useState } from 'react';
 import { Link } from 'react-router-dom';
 import {
+  Activity,
   ArrowRight,
   FileText,
+  Globe,
   LayoutTemplate,
   Mail,
   PanelRight,
@@ -201,6 +203,74 @@ export const DashboardPage: React.FC<DashboardPageProps> = ({ basePath }) => {
           </p>
           <p className="mt-1 text-xs text-ink-2">Editable in Page Builder</p>
         </Link>
+      </div>
+
+      {/* Live Website Pixel & Event Telemetry Strip (GA4 + First-Party Pixel) */}
+      <div className="mt-4 grid grid-cols-1 gap-4 lg:grid-cols-3">
+        <div className="border border-hairline bg-surface p-5">
+          <div className="flex items-center justify-between">
+            <p className="inline-flex items-center gap-1.5 text-xs font-medium text-ink-3">
+              <Activity className="h-3.5 w-3.5 text-gold-ink" aria-hidden="true" />
+              Website Page Views (30 days)
+            </p>
+            <Link
+              to={`${prefix}/settings`}
+              className="text-[11px] font-medium text-accent-ink hover:underline"
+            >
+              GA4 / CRM
+            </Link>
+          </div>
+          <p className="mt-2 font-sans text-2xl font-semibold tabular-nums text-heading">
+            {(analytics.kpis.pageViews30d ?? 0).toLocaleString()}
+          </p>
+          <p className="mt-1 text-xs text-ink-2">
+            {(analytics.kpis.uniqueSessions30d ?? 0).toLocaleString()} sessions ·{' '}
+            {analytics.kpis.inquiryOpens30d ?? 0} inquiry opens ·{' '}
+            {analytics.kpis.conversionRatePct ?? 0}% conv.
+          </p>
+        </div>
+
+        <div className="border border-hairline bg-surface p-5">
+          <p className="inline-flex items-center gap-1.5 text-xs font-medium text-ink-3">
+            <FileText className="h-3.5 w-3.5 text-gold-ink" aria-hidden="true" />
+            Top Visited Pages
+          </p>
+          {analytics.topPages && analytics.topPages.length > 0 ? (
+            <ul className="mt-2.5 grid gap-1.5 text-xs" role="list">
+              {analytics.topPages.slice(0, 3).map((pg) => (
+                <li key={pg.path} className="flex items-center justify-between gap-2">
+                  <span className="truncate font-mono text-heading">{pg.path}</span>
+                  <span className="shrink-0 font-mono text-ink-2">{pg.views}</span>
+                </li>
+              ))}
+            </ul>
+          ) : (
+            <p className="mt-2.5 text-xs text-ink-3">
+              Live page_view events appear here as visitors browse the storefront.
+            </p>
+          )}
+        </div>
+
+        <div className="border border-hairline bg-surface p-5">
+          <p className="inline-flex items-center gap-1.5 text-xs font-medium text-ink-3">
+            <Globe className="h-3.5 w-3.5 text-gold-ink" aria-hidden="true" />
+            Traffic Sources &amp; UTM
+          </p>
+          {analytics.topSources && analytics.topSources.length > 0 ? (
+            <ul className="mt-2.5 grid gap-1.5 text-xs" role="list">
+              {analytics.topSources.slice(0, 3).map((src) => (
+                <li key={src.source} className="flex items-center justify-between gap-2">
+                  <span className="truncate text-heading">{src.source}</span>
+                  <span className="shrink-0 font-mono text-ink-2">{src.visits}</span>
+                </li>
+              ))}
+            </ul>
+          ) : (
+            <p className="mt-2.5 text-xs text-ink-3">
+              Tracks direct visits, referrers, and UTM campaign tags automatically.
+            </p>
+          )}
+        </div>
       </div>
 
       {/* Main Analytics Row: Asymmetric 2/3 + 1/3 */}

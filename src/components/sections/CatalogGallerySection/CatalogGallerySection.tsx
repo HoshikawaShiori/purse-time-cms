@@ -3,6 +3,7 @@ import { useLocation, useSearchParams } from 'react-router-dom';
 import { usePageDynamicData } from '../../../context/PageDynamicDataContext';
 import { useShowroom } from '../../../context/ShowroomContext';
 import { useProductsQuery } from '../../../hooks/useProductsQuery';
+import { trackProductSelect } from '../../../services/analytics/tracker';
 import type {
   CatalogSortKey,
   HardwareKey,
@@ -501,10 +502,11 @@ export const CatalogGallerySection: React.FC<
               role="list"
               className="pt-grid grid grid-cols-1 gap-x-8 gap-y-12 md:grid-cols-2 lg:grid-cols-3"
             >
-              {displayedItems.map((item) => (
+              {displayedItems.map((item, idx) => (
                 <li key={item.id} className="pt-card flex flex-col">
                   <SmartLink
                     href={`/product/${encodeURIComponent(item.slug)}`}
+                    onClick={() => trackProductSelect(item, 'Catalog Gallery', idx)}
                     className="group block"
                   >
                     <div className="pt-card-media mb-4 border border-hairline bg-surface p-2 transition-colors duration-150 ease-showroom group-hover:border-gold">

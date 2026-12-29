@@ -1,6 +1,7 @@
 import React, { createContext, useCallback, useContext, useEffect, useState } from 'react';
 import { SiteThemeInjector } from '../components/common/SiteThemeInjector';
 import { fetchGlobalElements } from '../providers/apiProvider';
+import { configureTracker, trackBeginInquiry } from '../services/analytics/tracker';
 import { navigationService } from '../services/navigation/navigationService';
 import { siteSettingsService } from '../services/siteSettings/siteSettingsService';
 import type {
@@ -103,6 +104,10 @@ export const ShowroomProvider: React.FC<{
   }, []);
 
   useEffect(() => {
+    configureTracker(siteSettings?.tracking);
+  }, [siteSettings?.tracking]);
+
+  useEffect(() => {
     if (typeof window === 'undefined') return;
     const onSettingsUpdated = () => {
       void siteSettingsService.getSiteSettings().then((s) => setSiteSettings(s));
@@ -134,6 +139,7 @@ export const ShowroomProvider: React.FC<{
     setActiveModalId(null);
     setInquiryPiece(piece ?? null);
     setInquiryOpen(true);
+    trackBeginInquiry(piece ?? null);
   }, []);
 
   const closeInquiry = useCallback(() => {

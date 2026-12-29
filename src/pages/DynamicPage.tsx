@@ -6,6 +6,7 @@ import { PageDynamicDataProvider } from '../context/PageDynamicDataContext';
 import { useShowroom } from '../context/ShowroomContext';
 import { PageRenderer } from '../renderer/PageRenderer';
 import { SeoHead } from '../seo/SeoHead';
+import { trackPageView, trackProductView } from '../services/analytics/tracker';
 import { catalogService } from '../services/catalog/catalogService';
 import { pageService } from '../services/pages/pageService';
 import { resolvePageShell } from '../shared/resolvePageShell';
@@ -216,6 +217,30 @@ export const DynamicPage: React.FC<DynamicPageProps> = ({ slugOverride, ssrPage 
       topObserver.disconnect();
     };
   }, [resolved, setActiveSpyId]);
+
+  /* First-party + GA4/CRM page_view tracking on storefront routes */
+  useEffect(() => {
+    if (loading || notFound || dynamicMissing || !resolved || resolvedTarget !== targetSlug) return;
+    const title = dynamicProduct
+      ? dynamicProduct.metaTitle || `${dynamicProduct.fullName} | Purse TIME`
+      : resolved.page.seoMetadata.title || resolved.page.title;
+    trackPageView(location.pathname || '/', title);
+  }, [
+    loading,
+    notFound,
+    dynamicMissing,
+    resolved,
+    resolvedTarget,
+    targetSlug,
+    location.pathname,
+    dynamicProduct,
+  ]);
+
+  /* Track dynamic product page views (for custom `:slug` pages that may not mount ProductDetailSection) */
+  useEffect(() => {
+    if (!isDynamicPage || !dynamicProduct) return;
+    trackProductView(dynamicProduct, location.pathname || undefined);
+  }, [isDynamicPage, dynamicProduct, location.pathname]);
 
   /* Only show full-page loading placeholder when there is no previous page to hold layout */
   if (loading && !resolved) {

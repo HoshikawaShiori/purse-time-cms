@@ -3,6 +3,7 @@ import { useLocation, useSearchParams } from 'react-router-dom';
 import { usePageDynamicData } from '../../../context/PageDynamicDataContext';
 import { useShowroom } from '../../../context/ShowroomContext';
 import { useProductsQuery } from '../../../hooks/useProductsQuery';
+import { trackProductSelect } from '../../../services/analytics/tracker';
 import type { FeaturedCarouselContent, FeaturedCarouselSettings } from '../../../types/cms';
 import { buildProductsGraphqlRequest } from '../../../utils/graphqlVariables';
 import {
@@ -312,7 +313,7 @@ export const FeaturedCarouselSection: React.FC<
             role="list"
             className="pt-carousel-track flex w-max gap-4 px-[max(20px,calc((100%-1240px)/2))] pb-2 md:gap-8 md:px-[max(32px,calc((100%-1240px)/2))]"
           >
-            {items.map((item) => (
+            {items.map((item, idx) => (
               <li
                 key={item.id}
                 data-carousel-item
@@ -320,6 +321,7 @@ export const FeaturedCarouselSection: React.FC<
               >
                 <SmartLink
                   href={`/product/${encodeURIComponent(item.slug)}`}
+                  onClick={() => trackProductSelect(item, 'Featured Carousel', idx)}
                   className="group block"
                 >
                   <div className="pt-card-media mb-4 border border-hairline bg-surface p-2 transition-colors duration-150 ease-showroom group-hover:border-gold">

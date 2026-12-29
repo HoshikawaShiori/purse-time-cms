@@ -61,7 +61,7 @@ export const GlobalSettingsPage: React.FC<GlobalSettingsPageProps> = ({ basePath
   const toast = useAdminToast();
   const [settings, setSettings] = useState<ExtendedSiteSettings | null>(null);
   const [navJson, setNavJson] = useState('');
-  const [tab, setTab] = useState<'brand' | 'navigation' | 'seo' | 'scripts'>('brand');
+  const [tab, setTab] = useState<'brand' | 'navigation' | 'seo' | 'analytics' | 'scripts'>('brand');
   const [logoPickerVariant, setLogoPickerVariant] = useState<'black' | 'white' | 'color' | null>(null);
   const [brandPreviewTheme, setBrandPreviewTheme] = useState<PreviewThemeMode>('both');
 
@@ -317,6 +317,7 @@ export const GlobalSettingsPage: React.FC<GlobalSettingsPageProps> = ({ basePath
             ['brand', 'Brand, Colors & Fonts'],
             ['navigation', 'Navigation & Footer'],
             ['seo', 'SEO Defaults'],
+            ['analytics', 'Analytics & CRM'],
             ['scripts', 'Custom JS'],
           ] as const
         ).map(([key, label]) => (
@@ -1245,6 +1246,229 @@ export const GlobalSettingsPage: React.FC<GlobalSettingsPageProps> = ({ basePath
             />
           </div>
         )}
+
+        {tab === 'analytics' &&
+          (!canEditCustomJs ? (
+            <div className="flex items-start gap-2.5 border border-hairline bg-subtle p-4 text-xs text-ink-2">
+              <Lock className="mt-0.5 h-4 w-4 shrink-0 text-gold-ink" />
+              <p>
+                Analytics, Pixel, and CRM integrations are restricted to the <strong>Admin</strong>{' '}
+                role.
+              </p>
+            </div>
+          ) : (
+            <div className="grid gap-5">
+              <div className="border border-hairline bg-subtle p-4 text-xs leading-relaxed text-ink-2">
+                <p className="font-semibold text-heading">
+                  First-Party Pixel + GA4 &amp; CRM Event Bridge
+                </p>
+                <p className="mt-1">
+                  Storefront events (<code className="font-mono">page_view</code>,{' '}
+                  <code className="font-mono">view_item</code>,{' '}
+                  <code className="font-mono">select_item</code>,{' '}
+                  <code className="font-mono">begin_inquiry</code>,{' '}
+                  <code className="font-mono">generate_lead</code>) are automatically dispatched to
+                  your Overview dashboard, <code className="font-mono">window.dataLayer</code> /{' '}
+                  <code className="font-mono">gtag</code> (GA4), Meta Pixel{' '}
+                  <code className="font-mono">fbq</code>, HubSpot{' '}
+                  <code className="font-mono">_hsq</code>, Segment{' '}
+                  <code className="font-mono">analytics.track</code>, and{' '}
+                  <code className="font-mono">window.PurseTimeEvents</code> without sending PII to
+                  third-party ad layers.
+                </p>
+              </div>
+
+              <div className="grid gap-3">
+                <label className="flex cursor-pointer items-center justify-between border border-hairline bg-subtle p-3.5 text-xs">
+                  <span className="font-medium text-heading">
+                    Enable first-party event tracking (powers Admin Overview analytics)
+                  </span>
+                  <input
+                    type="checkbox"
+                    checked={settings.tracking?.firstPartyEnabled ?? true}
+                    onChange={(e) =>
+                      setSettings({
+                        ...settings,
+                        tracking: {
+                          ...settings.tracking,
+                          firstPartyEnabled: e.target.checked,
+                        },
+                      })
+                    }
+                    className="h-4 w-4 accent-[#B53555]"
+                  />
+                </label>
+
+                <label className="flex cursor-pointer items-center justify-between border border-hairline bg-subtle p-3.5 text-xs">
+                  <span className="font-medium text-heading">
+                    Enable 1×1 GIF pixel fallback (/api/analytics/pixel.gif)
+                  </span>
+                  <input
+                    type="checkbox"
+                    checked={settings.tracking?.pixelFallbackEnabled ?? true}
+                    onChange={(e) =>
+                      setSettings({
+                        ...settings,
+                        tracking: {
+                          ...settings.tracking,
+                          pixelFallbackEnabled: e.target.checked,
+                        },
+                      })
+                    }
+                    className="h-4 w-4 accent-[#B53555]"
+                  />
+                </label>
+
+                <label className="flex cursor-pointer items-center justify-between border border-hairline bg-subtle p-3.5 text-xs">
+                  <span className="font-medium text-heading">
+                    Respect browser Do Not Track (DNT) header
+                  </span>
+                  <input
+                    type="checkbox"
+                    checked={Boolean(settings.tracking?.respectDnt)}
+                    onChange={(e) =>
+                      setSettings({
+                        ...settings,
+                        tracking: {
+                          ...settings.tracking,
+                          respectDnt: e.target.checked,
+                        },
+                      })
+                    }
+                    className="h-4 w-4 accent-[#B53555]"
+                  />
+                </label>
+              </div>
+
+              <div className="grid grid-cols-1 gap-4 border-t border-hairline pt-4 md:grid-cols-3">
+                <div className="grid gap-1.5">
+                  <label className="text-xs font-medium text-heading">GA4 Measurement ID</label>
+                  <input
+                    value={settings.tracking?.ga4MeasurementId ?? ''}
+                    onChange={(e) =>
+                      setSettings({
+                        ...settings,
+                        tracking: {
+                          ...settings.tracking,
+                          ga4MeasurementId: e.target.value,
+                        },
+                      })
+                    }
+                    placeholder="G-XXXXXXXXXX"
+                    className={inputCls}
+                  />
+                </div>
+                <div className="grid gap-1.5">
+                  <label className="text-xs font-medium text-heading">
+                    Google Tag Manager ID
+                  </label>
+                  <input
+                    value={settings.tracking?.gtmContainerId ?? ''}
+                    onChange={(e) =>
+                      setSettings({
+                        ...settings,
+                        tracking: {
+                          ...settings.tracking,
+                          gtmContainerId: e.target.value,
+                        },
+                      })
+                    }
+                    placeholder="GTM-XXXXXXX"
+                    className={inputCls}
+                  />
+                </div>
+                <div className="grid gap-1.5">
+                  <label className="text-xs font-medium text-heading">Meta Pixel ID</label>
+                  <input
+                    value={settings.tracking?.metaPixelId ?? ''}
+                    onChange={(e) =>
+                      setSettings({
+                        ...settings,
+                        tracking: {
+                          ...settings.tracking,
+                          metaPixelId: e.target.value,
+                        },
+                      })
+                    }
+                    placeholder="123456789012345"
+                    className={inputCls}
+                  />
+                </div>
+              </div>
+
+              <div className="grid grid-cols-1 gap-4 border-t border-hairline pt-4 md:grid-cols-3">
+                <div className="grid gap-1.5">
+                  <label className="text-xs font-medium text-heading">CRM Provider</label>
+                  <select
+                    value={settings.tracking?.crmProvider ?? 'custom'}
+                    onChange={(e) =>
+                      setSettings({
+                        ...settings,
+                        tracking: {
+                          ...settings.tracking,
+                          crmProvider: e.target.value as
+                            | 'custom'
+                            | 'hubspot'
+                            | 'segment'
+                            | 'salesforce'
+                            | 'zoho',
+                        },
+                      })
+                    }
+                    className={inputCls}
+                  >
+                    <option value="custom">Custom Webhook / Event Bus</option>
+                    <option value="hubspot">HubSpot</option>
+                    <option value="segment">Segment / RudderStack</option>
+                    <option value="salesforce">Salesforce</option>
+                    <option value="zoho">Zoho CRM</option>
+                  </select>
+                </div>
+                <div className="grid gap-1.5 md:col-span-2">
+                  <label className="text-xs font-medium text-heading">
+                    Server-Side CRM Webhook URL (HTTPS only, hidden from public API)
+                  </label>
+                  <input
+                    type="url"
+                    value={settings.tracking?.crmWebhookUrl ?? ''}
+                    onChange={(e) =>
+                      setSettings({
+                        ...settings,
+                        tracking: {
+                          ...settings.tracking,
+                          crmWebhookUrl: e.target.value,
+                        },
+                      })
+                    }
+                    placeholder="https://hooks.your-crm.com/pursetime-events"
+                    className={inputCls}
+                  />
+                </div>
+              </div>
+
+              <div className="grid gap-1.5">
+                <label className="text-xs font-medium text-heading">
+                  CRM Webhook HMAC-SHA256 Signing Secret (optional)
+                </label>
+                <input
+                  type="password"
+                  autoComplete="new-password"
+                  value={settings.tracking?.crmWebhookSecret ?? ''}
+                  onChange={(e) =>
+                    setSettings({
+                      ...settings,
+                      tracking: {
+                        ...settings.tracking,
+                        crmWebhookSecret: e.target.value,
+                      },
+                    })
+                  }
+                  placeholder="Used to sign X-PurseTime-Signature headers on outbound CRM payloads"
+                  className={inputCls}
+                />
+              </div>
+            </div>
+          ))}
 
         {tab === 'scripts' &&
           (!canEditCustomJs ? (
