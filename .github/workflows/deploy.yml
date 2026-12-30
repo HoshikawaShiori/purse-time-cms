@@ -30,8 +30,8 @@ jobs:
       CMS_S3_BUCKET: ${{ vars.CMS_S3_BUCKET || 'purse-time-cms-399855128534' }}
       CMS_CLOUDFRONT_ID: ${{ vars.CMS_CLOUDFRONT_ID || 'E177CAJI7CUH4W' }}
       VITE_API_STATIC_JSON: 'false'
-      VITE_API_BASE_URL: ${{ vars.VITE_API_BASE_URL || 'https://dwmdpxemrxo2x.cloudfront.net/api' }}
-      VITE_GRAPHQL_ENDPOINT: ${{ vars.VITE_GRAPHQL_ENDPOINT || 'https://dwmdpxemrxo2x.cloudfront.net/graphql' }}
+      VITE_API_BASE_URL: ${{ vars.VITE_API_BASE_URL || 'https://d3h1uwd7awzy2f.cloudfront.net/api' }}
+      VITE_GRAPHQL_ENDPOINT: ${{ vars.VITE_GRAPHQL_ENDPOINT || 'https://d3h1uwd7awzy2f.cloudfront.net/graphql' }}
       VITE_SITE_URL: ${{ vars.VITE_SITE_URL || 'https://d3h1uwd7awzy2f.cloudfront.net' }}
       VITE_API_WITH_CREDENTIALS: 'false'
     steps:
